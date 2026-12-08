@@ -161,7 +161,7 @@
 
     .materials-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       gap: 10px;
       margin-top: 8px;
     }
@@ -178,6 +178,11 @@
       user-select: none;
     }
 
+    .material-item.checked {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+
     .material-item input[type="checkbox"] {
       width: 20px;
       height: 20px;
@@ -185,9 +190,23 @@
       cursor: pointer;
     }
 
-    .material-item span {
+    .material-item span.mat-name {
       flex: 1;
       font-size: 0.95rem;
+    }
+
+    .mat-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #fee2e2;
+      color: var(--danger);
+    }
+
+    .material-item.checked .mat-badge {
+      background: #dcfce7;
+      color: var(--success);
     }
 
     .btn-remove-mat {
@@ -342,7 +361,7 @@
     <div class="card">
       <h1 id="mainTitle" class="fmt-bold">Control de Materiales por Grado y Sección</h1>
       <p id="mainSubtitle" class="subtitle">
-        Selecciona grado y sección, escribe el nombre del alumno, marca materiales y genera PDF o actualiza después.
+        Escribe el nombre del maestro y del alumno, selecciona grado y sección, marca si lo trajo y genera PDF o actualiza después.
       </p>
 
       <div class="style-toolbar">
@@ -388,6 +407,16 @@
     <form id="materialForm" class="card">
       <div class="row">
         <div class="field">
+          <label id="lblTeacher" for="teacherName">Nombre del maestro</label>
+          <input
+            type="text"
+            id="teacherName"
+            placeholder="Ej. Profe. Luis Ramírez"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="field">
           <label id="lblGrade" for="gradeSelect">Grado</label>
           <select id="gradeSelect" required>
             <option value="">-- Selecciona un grado --</option>
@@ -431,7 +460,7 @@
       </div>
 
       <div style="margin-top: 18px;">
-        <label id="lblMaterials">Materiales</label>
+        <label id="lblMaterials">Materiales (marca si lo trajo)</label>
         <div id="materialsContainer" class="materials-grid"></div>
       </div>
 
@@ -448,7 +477,7 @@
 
       <div class="actions">
         <button type="submit" class="action-btn btn-primary">Guardar / Actualizar registro</button>
-        <button type="button" id="exportPdfBtn" class="action-btn btn-success">Descargar / Imprimir PDF</button>
+        <button type="button" id="exportPdfBtn" class="action-btn btn-success">Generar / Imprimir PDF</button>
         <button type="button" id="clearFormBtn" class="action-btn btn-secondary">Limpiar formulario</button>
       </div>
 
@@ -459,7 +488,7 @@
       <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
         <div>
           <h2 id="listHeading" class="fmt-bold">Listado por Grado y Sección</h2>
-          <p class="subtitle">Filtra por grado o sección para revisar o actualizar cualquier alumno.</p>
+          <p class="subtitle">Filtra por grado o sección para revisar qué trajo o actualizar cualquier alumno.</p>
         </div>
         <div class="row">
           <button type="button" id="exportJsonBtn" class="action-btn btn-secondary">Respaldo (.json)</button>
@@ -497,6 +526,7 @@
   <section id="pdfSheet" class="pdf-sheet" aria-hidden="true">
     <div class="pdf-header">
       <h1>Comprobante de Entrega de Materiales</h1>
+      <p><strong>Maestro:</strong> <span id="pdfTeacherName"></span></p>
       <p><strong>Alumno:</strong> <span id="pdfStudentName"></span></p>
       <p><strong>Grado y Sección:</strong> <span id="pdfGradeSection"></span></p>
       <p><strong>Última actualización:</strong> <span id="pdfUpdatedAt"></span></p>
@@ -505,7 +535,7 @@
       <thead>
         <tr>
           <th>Material</th>
-          <th>Estado</th>
+          <th>¿Lo trajo?</th>
         </tr>
       </thead>
       <tbody id="pdfMaterialsBody"></tbody>
@@ -522,9 +552,9 @@
       "Sexto Primaria": ["A", "B", "C"]
     };
 
-    const STORAGE_RECORDS = "materiales_primaria_records_v1";
-    const STORAGE_CATALOG = "materiales_primaria_catalog_v1";
-    const STORAGE_PREFS = "materiales_primaria_prefs_v1";
+    const STORAGE_RECORDS = "materiales_primaria_records_v2";
+    const STORAGE_CATALOG = "materiales_primaria_catalog_v2";
+    const STORAGE_PREFS = "materiales_primaria_prefs_v2";
 
     const DEFAULT_MATERIALS = [
       "Cuaderno profesional",
@@ -547,6 +577,7 @@
       studentStyles: []
     });
 
+    const teacherNameInput = document.getElementById("teacherName");
     const gradeSelect = document.getElementById("gradeSelect");
     const sectionSelect = document.getElementById("sectionSelect");
     const studentNameInput = document.getElementById("studentName");
@@ -712,8 +743,9 @@
 
       names.forEach((matName, idx) => {
         const id = `mat_${idx}`;
+        const isChecked = Boolean(checkedMap[matName]);
         const wrapper = document.createElement("label");
-        wrapper.className = "material-item";
+        wrapper.className = `material-item ${isChecked ? "checked" : ""}`;
         wrapper.setAttribute("for", id);
         (prefs.labelStyles || []).forEach((c) => wrapper.classList.add(c));
 
@@ -721,10 +753,20 @@
         checkbox.type = "checkbox";
         checkbox.id = id;
         checkbox.dataset.material = matName;
-        checkbox.checked = Boolean(checkedMap[matName]);
+        checkbox.checked = isChecked;
 
         const span = document.createElement("span");
+        span.className = "mat-name";
         span.textContent = matName;
+
+        const badge = document.createElement("span");
+        badge.className = "mat-badge";
+        badge.textContent = isChecked ? "Sí lo trajo" : "No lo trajo";
+
+        checkbox.addEventListener("change", () => {
+          wrapper.classList.toggle("checked", checkbox.checked);
+          badge.textContent = checkbox.checked ? "Sí lo trajo" : "No lo trajo";
+        });
 
         const removeBtn = document.createElement("button");
         removeBtn.type = "button";
@@ -741,6 +783,7 @@
 
         wrapper.appendChild(checkbox);
         wrapper.appendChild(span);
+        wrapper.appendChild(badge);
         wrapper.appendChild(removeBtn);
         materialsContainer.appendChild(wrapper);
       });
@@ -807,8 +850,9 @@
             secBox.innerHTML += `<div class="saved-meta">Sin alumnos registrados en esta sección.</div>`;
           } else {
             matching.forEach((rec) => {
-              const delivered = Object.values(rec.materials || {}).filter(Boolean).length;
-              const total = getAllMaterialNames(rec.materials).length;
+              const allMats = getAllMaterialNames(rec.materials);
+              const broughtList = allMats.filter((m) => Boolean(rec.materials?.[m]));
+              const missingList = allMats.filter((m) => !Boolean(rec.materials?.[m]));
 
               const row = document.createElement("div");
               row.className = "saved-item";
@@ -818,7 +862,13 @@
                 <div>
                   <strong>${escapeHtml(rec.name)}</strong>
                   <div class="saved-meta">
-                    Entregados: ${delivered}/${total} · Actualizado: ${escapeHtml(rec.updatedLabel || "")}
+                    Maestro: ${escapeHtml(rec.teacher || "Sin especificar")} · Trajo: ${broughtList.length}/${allMats.length} · Actualizado: ${escapeHtml(rec.updatedLabel || "")}
+                  </div>
+                  <div class="saved-meta">
+                    <strong>Sí lo trajo:</strong> ${broughtList.length ? escapeHtml(broughtList.join(", ")) : "Ninguno"}
+                  </div>
+                  <div class="saved-meta">
+                    <strong>No lo trajo:</strong> ${missingList.length ? escapeHtml(missingList.join(", ")) : "Ninguno"}
                   </div>
                 </div>
               `;
@@ -871,6 +921,7 @@
     function loadStudentIntoForm(key) {
       const rec = records[key];
       if (!rec) return;
+      teacherNameInput.value = rec.teacher || "";
       gradeSelect.value = rec.grade || "";
       populateSections(sectionSelect, rec.grade, "-- Selecciona una sección --", rec.section || "");
       studentNameInput.value = rec.name;
@@ -881,6 +932,7 @@
     }
 
     function saveCurrentRecord() {
+      const teacher = teacherNameInput.value.trim().replace(/\s+/g, " ");
       const grade = gradeSelect.value;
       const section = sectionSelect.value;
       const name = studentNameInput.value.trim().replace(/\s+/g, " ");
@@ -907,6 +959,7 @@
 
       const record = {
         key,
+        teacher,
         name,
         grade,
         section,
@@ -933,6 +986,7 @@
       const checkedMap = getCurrentCheckedMap();
       const allMaterials = getAllMaterialNames(checkedMap);
 
+      document.getElementById("pdfTeacherName").textContent = saved.teacher || "Sin especificar";
       document.getElementById("pdfStudentName").textContent = saved.name;
       document.getElementById("pdfGradeSection").textContent = `${saved.grade} — Sección ${saved.section}`;
       document.getElementById("pdfUpdatedAt").textContent = saved.updatedLabel;
@@ -941,11 +995,11 @@
       tbody.innerHTML = "";
 
       allMaterials.forEach((mat) => {
-        const entregado = Boolean(checkedMap[mat]);
+        const brought = Boolean(checkedMap[mat]);
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td>${escapeHtml(mat)}</td>
-          <td>${entregado ? "Entregado" : "Pendiente"}</td>
+          <td>${brought ? "Sí lo trajo" : "No lo trajo"}</td>
         `;
         tbody.appendChild(tr);
       });
@@ -1000,6 +1054,7 @@
     exportPdfBtn.addEventListener("click", generatePdfForCurrent);
 
     clearFormBtn.addEventListener("click", () => {
+      teacherNameInput.value = "";
       gradeSelect.value = "";
       populateSections(sectionSelect, "", "-- Selecciona una sección --");
       studentNameInput.value = "";
