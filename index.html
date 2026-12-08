@@ -3,19 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Control de Materiales por Grado y Sección</title>
+  <title>Control de Útiles y Libros — Primaria 2027</title>
   <style>
     :root {
-      --bg-color: #f4f6f9;
-      --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --card: #ffffff;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --success: #15803d;
-      --danger: #b91c1c;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #d1d5db;
+      --bg-page: #eef5fc;
+      --bg-card: #ffffff;
+      --bg-soft: #f4f9ff;
+      --bg-accent-light: #dcebfa;
+      --blue-dark: #0d3b66;
+      --blue-primary: #1565c0;
+      --blue-mid: #1e88e5;
+      --blue-border: #b6d4f2;
+      --text-main: #0f2942;
+      --text-muted: #3b5b7a;
+      --success-bg: #e6f7ed;
+      --success-border: #2e7d32;
+      --success-text: #1b5e20;
+      --warn-bg: #fff4e5;
+      --warn-border: #d84315;
+      --warn-text: #8d2b0b;
+      --font-cg: "Century Gothic", "Tw Cen MT", "Futura", "Trebuchet MS", sans-serif;
     }
 
     * {
@@ -24,598 +31,900 @@
 
     body {
       margin: 0;
-      font-family: var(--font-family);
-      background-color: var(--bg-color);
-      color: var(--text);
-      padding: 20px;
+      padding: 24px 16px 48px;
+      font-family: var(--font-cg);
+      background: linear-gradient(180deg, #dcebfa 0%, var(--bg-page) 220px, #f7fbff 100%);
+      color: var(--text-main);
+      line-height: 1.5;
     }
 
-    .fmt-bold {
-      font-weight: 700 !important;
-    }
-    .fmt-italic {
-      font-style: italic !important;
-    }
-    .fmt-underline {
-      text-decoration: underline !important;
-    }
-
-    .container {
-      max-width: 940px;
+    .app-container {
+      max-width: 1040px;
       margin: 0 auto;
-      display: grid;
-      gap: 18px;
+    }
+
+    .hero-header {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-primary) 70%, var(--blue-mid) 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 24px 28px;
+      box-shadow: 0 8px 24px rgba(13, 59, 102, 0.16);
+      border: 2px solid #90caf9;
+      margin-bottom: 22px;
+    }
+
+    .hero-header h1 {
+      margin: 0 0 6px;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-header p {
+      margin: 0;
+      font-size: 0.98rem;
+      color: #e3f2fd;
     }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      background: var(--bg-card);
+      border: 1.5px solid var(--blue-border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(21, 101, 192, 0.07);
     }
 
-    h1 {
-      margin: 0 0 6px;
-      font-size: 1.5rem;
-    }
-
-    h2 {
-      margin: 0 0 12px;
-      font-size: 1.15rem;
-    }
-
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
-    .row {
+    .section-title {
+      margin: 0 0 16px;
+      font-size: 1.2rem;
+      color: var(--blue-dark);
+      border-bottom: 2px solid var(--blue-border);
+      padding-bottom: 8px;
       display: flex;
-      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .field {
-      flex: 1;
-      min-width: 210px;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 6px;
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-
-    input[type="text"],
-    select {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 1rem;
-      font-family: inherit;
-      background: #fff;
-      color: var(--text);
-    }
-
-    input[type="text"]:focus,
-    select:focus {
-      outline: 2px solid rgba(29, 78, 216, 0.25);
-      border-color: var(--primary);
-    }
-
-    input[type="color"] {
-      width: 48px;
-      height: 38px;
-      padding: 2px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: #fff;
-      cursor: pointer;
-    }
-
-    .style-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-      margin-top: 10px;
-    }
-
-    .style-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      padding: 6px 10px;
-      border-radius: 8px;
-    }
-
-    .style-group-title {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-right: 4px;
-    }
-
-    .fmt-btn {
-      padding: 5px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-size: 0.9rem;
-      cursor: pointer;
-      min-width: 34px;
-    }
-
-    .fmt-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .materials-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    .material-item {
-      display: flex;
-      align-items: center;
       gap: 8px;
-      padding: 11px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #fafafa;
-      cursor: pointer;
-      user-select: none;
     }
 
-    .material-item.checked {
-      background: #eff6ff;
-      border-color: #93c5fd;
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
     }
 
-    .material-item input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--primary);
-      cursor: pointer;
-    }
-
-    .material-item span.mat-name {
-      flex: 1;
-      font-size: 0.95rem;
-    }
-
-    .mat-badge {
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: #fee2e2;
-      color: var(--danger);
-    }
-
-    .material-item.checked .mat-badge {
-      background: #dcfce7;
-      color: var(--success);
-    }
-
-    .btn-remove-mat {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 1.05rem;
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-
-    .btn-remove-mat:hover {
-      color: var(--danger);
-      background: #fee2e2;
-    }
-
-    .actions {
+    .field-group {
       display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 18px;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    button.action-btn {
-      padding: 11px 16px;
-      border-radius: 8px;
-      border: 1px solid transparent;
+    .field-group label {
       font-size: 0.95rem;
-      font-weight: 600;
-      font-family: inherit;
+      color: var(--blue-dark);
+    }
+
+    .field-group input,
+    .field-group select {
+      font-family: var(--font-cg);
+      font-size: 0.96rem;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1.5px solid #8bbbe8;
+      background-color: #ffffff;
+      color: var(--text-main);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .field-group input:focus,
+    .field-group select:focus {
+      outline: none;
+      border-color: var(--blue-primary);
+      box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.16);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-soft);
+      border: 1px solid var(--blue-border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .progress-info {
+      font-size: 0.96rem;
+      color: var(--blue-dark);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    button {
+      font-family: var(--font-cg);
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 9px;
+      border: none;
       cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
     }
 
     .btn-primary {
-      background: var(--primary);
-      color: #fff;
+      background: var(--blue-primary);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(21, 101, 192, 0.25);
     }
 
     .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-success {
-      background: var(--success);
-      color: #fff;
-    }
-
-    .btn-success:hover {
-      background: #166534;
+      background: var(--blue-dark);
     }
 
     .btn-secondary {
-      background: #f3f4f6;
-      color: var(--text);
-      border-color: var(--border) !important;
+      background: #e3f2fd;
+      color: var(--blue-dark);
+      border: 1.5px solid #90caf9;
     }
 
     .btn-secondary:hover {
-      background: #e5e7eb;
+      background: #bbdefb;
     }
 
-    .btn-danger-outline {
-      background: #fff;
-      color: var(--danger);
-      border-color: #fca5a5 !important;
+    .btn-success {
+      background: #1b5e20;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(27, 94, 32, 0.22);
     }
 
-    .status {
-      margin-top: 12px;
-      font-size: 0.92rem;
-      color: var(--success);
-      min-height: 22px;
-      font-weight: 600;
+    .btn-success:hover {
+      background: #144718;
     }
 
-    .status.error {
-      color: var(--danger);
+    .btn-danger-soft {
+      background: #ffebee;
+      color: #b71c1c;
+      border: 1.5px solid #ef9a9a;
     }
 
-    .saved-list {
-      display: grid;
-      gap: 10px;
-      margin-top: 12px;
+    .btn-danger-soft:hover {
+      background: #ffcdd2;
     }
 
-    .saved-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
+    .category-block {
+      margin-bottom: 22px;
+    }
+
+    .category-header {
+      background: var(--bg-accent-light);
+      color: var(--blue-dark);
+      padding: 10px 14px;
       border-radius: 8px;
-      background: #fcfcfd;
+      border-left: 5px solid var(--blue-primary);
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+
+    .checklist-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    .checklist-table th {
+      background: var(--blue-dark);
+      color: #ffffff;
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 700;
+    }
+
+    .checklist-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #dcebfa;
+      vertical-align: middle;
+    }
+
+    .checklist-table tr:nth-child(even) td {
+      background: #f9fcff;
+    }
+
+    .checklist-table tr.checked-row td {
+      background: #eef9f2;
+    }
+
+    .check-cell {
+      width: 72px;
+      text-align: center !important;
+    }
+
+    input[type="checkbox"].item-check {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--blue-primary);
+      cursor: pointer;
+    }
+
+    .badge-format {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: #e3f2fd;
+      color: var(--blue-dark);
+      border: 1px solid #90caf9;
+    }
+
+    .summary-box {
+      display: none;
+    }
+
+    .summary-box.active {
+      display: block;
+    }
+
+    .meta-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px 18px;
+      background: var(--bg-soft);
+      border: 1.5px solid var(--blue-border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      font-size: 0.96rem;
+    }
+
+    .status-complete {
+      background: var(--success-bg);
+      border: 2px solid var(--success-border);
+      color: var(--success-text);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      font-size: 1.05rem;
+    }
+
+    .status-missing {
+      background: var(--warn-bg);
+      border: 2px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+
+    .missing-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .missing-panel {
+      background: #ffffff;
+      border: 1.5px solid #f5b7a1;
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .missing-panel h4 {
+      margin: 0 0 10px;
+      color: var(--warn-border);
+      font-size: 1.02rem;
+    }
+
+    .missing-panel ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .missing-panel li {
+      margin-bottom: 6px;
+      font-size: 0.93rem;
+    }
+
+    .brought-panel {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--blue-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+
+    .brought-panel h4 {
+      margin: 0 0 8px;
+      color: var(--blue-dark);
+      font-size: 1rem;
+    }
+
+    .brought-panel ul {
+      margin: 0;
+      padding-left: 20px;
+      columns: 2;
+      column-gap: 24px;
+    }
+
+    .brought-panel li {
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+      break-inside: avoid;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-item {
+      display: flex;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-soft);
+      border: 1px solid var(--blue-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.93rem;
     }
 
-    .saved-meta {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .pdf-sheet {
+    .alert-banner {
+      background: #fff3cd;
+      border: 1.5px solid #ffca2c;
+      color: #664d03;
+      padding: 10px 14px;
+      border-radius: 9px;
+      margin-bottom: 14px;
+      font-size: 0.94rem;
       display: none;
     }
 
     @media print {
       body {
-        background: #fff !important;
-        padding: 0;
+        background: #ffffff !important;
+        padding: 0 !important;
+        color: #000000 !important;
       }
-
       .no-print {
         display: none !important;
       }
-
-      .pdf-sheet {
-        display: block;
-        padding: 16px;
+      .card {
+        box-shadow: none !important;
+        border: 1px solid #90caf9 !important;
+        padding: 14px !important;
+        margin-bottom: 12px !important;
       }
-
-      .pdf-header {
-        border-bottom: 2px solid #111827;
-        padding-bottom: 10px;
-        margin-bottom: 18px;
+      .hero-header {
+        background: #0d3b66 !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
-
-      .pdf-table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 12px;
+      .status-complete, .status-missing, .missing-panel, .brought-panel, .meta-summary-grid, .checklist-table th {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
-
-      .pdf-table th,
-      .pdf-table td {
-        border: 1px solid #9ca3af;
-        padding: 8px 10px;
-        text-align: left;
-        font-size: 0.95rem;
+      .brought-panel ul {
+        columns: 2;
       }
+    }
 
-      .pdf-table th {
-        background: #f3f4f6;
+    @media (max-width: 640px) {
+      .brought-panel ul {
+        columns: 1;
+      }
+      .checklist-table th:nth-child(3),
+      .checklist-table td:nth-child(3),
+      .checklist-table th:nth-child(4),
+      .checklist-table td:nth-child(4) {
+        display: none;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container no-print">
-    <div class="card">
-      <h1 id="mainTitle" class="fmt-bold">Control de Materiales por Grado y Sección</h1>
-      <p id="mainSubtitle" class="subtitle">
-        Escribe el nombre del maestro y del alumno, selecciona grado y sección, marca si lo trajo y genera PDF o actualiza después.
-      </p>
+  <div class="app-container">
+    <header class="hero-header">
+      <h1><u>Control de Materiales y Libros — Primaria 2027</u></h1>
+      <p><strong>Registro por alumno</strong> — <em>Revisión rápida en aula, detección automática de faltantes y exportación a PDF</em>.</p>
+    </header>
 
-      <div class="style-toolbar">
-        <div class="style-group">
-          <span class="style-group-title">Fondo:</span>
-          <input type="color" id="bgColorPicker" value="#f4f6f9" title="Color de fondo" />
+    <section class="card no-print" id="datos-section">
+      <h2 class="section-title">
+        <span><strong>1. Datos del Registro</strong></span>
+        <span style="font-size: 0.88rem; font-weight: 400;"><em>Tipografía: Century Gothic</em></span>
+      </h2>
+
+      <div id="validation-alert" class="alert-banner"></div>
+
+      <div class="form-grid">
+        <div class="field-group">
+          <label for="teacherName"><strong>Nombre del maestro(a):</strong> <u>*</u></label>
+          <input type="text" id="teacherName" placeholder="Ej. Lic. María López" />
         </div>
 
-        <div class="style-group">
-          <span class="style-group-title">Tipografía:</span>
-          <select id="fontSelect" style="width: auto; padding: 6px 10px; font-size: 0.88rem;">
-            <option value='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'>Sistema (Sans)</option>
-            <option value='Georgia, Cambria, "Times New Roman", Times, serif'>Serif (Clásica)</option>
-            <option value='"Courier New", Courier, monospace'>Monospace</option>
-            <option value='"Trebuchet MS", Helvetica, sans-serif'>Trebuchet</option>
-            <option value='Verdana, Geneva, sans-serif'>Verdana</option>
+        <div class="field-group">
+          <label for="studentName"><strong>Nombre del estudiante:</strong> <u>*</u></label>
+          <input type="text" id="studentName" placeholder="Ej. Juan Carlos Pérez" />
+        </div>
+
+        <div class="field-group">
+          <label for="gradeSelect"><strong>Grado:</strong></label>
+          <select id="gradeSelect">
+            <option value="1 PRIMARIA">1° Primaria</option>
+            <option value="2 PRIMARIA">2° Primaria</option>
+            <option value="3 PRIMARIA">3° Primaria</option>
+            <option value="4 PRIMARIA">4° Primaria</option>
+            <option value="5 PRIMARIA">5° Primaria</option>
+            <option value="6 PRIMARIA">6° Primaria</option>
           </select>
         </div>
 
-        <div class="style-group">
-          <span class="style-group-title">Título:</span>
-          <button type="button" class="fmt-btn active" data-target="mainTitle" data-style="fmt-bold"><strong>N</strong></button>
-          <button type="button" class="fmt-btn" data-target="mainTitle" data-style="fmt-italic"><em>K</em></button>
-          <button type="button" class="fmt-btn" data-target="mainTitle" data-style="fmt-underline"><u>S</u></button>
-        </div>
-
-        <div class="style-group">
-          <span class="style-group-title">Etiquetas:</span>
-          <button type="button" class="fmt-btn" data-target-group="labels" data-style="fmt-bold"><strong>N</strong></button>
-          <button type="button" class="fmt-btn" data-target-group="labels" data-style="fmt-italic"><em>K</em></button>
-          <button type="button" class="fmt-btn" data-target-group="labels" data-style="fmt-underline"><u>S</u></button>
-        </div>
-
-        <div class="style-group">
-          <span class="style-group-title">Alumno:</span>
-          <button type="button" class="fmt-btn" data-target="studentName" data-style="fmt-bold"><strong>N</strong></button>
-          <button type="button" class="fmt-btn" data-target="studentName" data-style="fmt-italic"><em>K</em></button>
-          <button type="button" class="fmt-btn" data-target="studentName" data-style="fmt-underline"><u>S</u></button>
-        </div>
-      </div>
-    </div>
-
-    <form id="materialForm" class="card">
-      <div class="row">
-        <div class="field">
-          <label id="lblTeacher" for="teacherName">Nombre del maestro</label>
-          <input
-            type="text"
-            id="teacherName"
-            placeholder="Ej. Profe. Luis Ramírez"
-            autocomplete="off"
-          />
-        </div>
-
-        <div class="field">
-          <label id="lblGrade" for="gradeSelect">Grado</label>
-          <select id="gradeSelect" required>
-            <option value="">-- Selecciona un grado --</option>
-            <option value="Primero Primaria">Primero Primaria</option>
-            <option value="Segundo Primaria">Segundo Primaria</option>
-            <option value="Tercero Primaria">Tercero Primaria</option>
-            <option value="Cuarto Primaria">Cuarto Primaria</option>
-            <option value="Quinto Primaria">Quinto Primaria</option>
-            <option value="Sexto Primaria">Sexto Primaria</option>
+        <div class="field-group">
+          <label for="sectionSelect"><strong>Sección:</strong></label>
+          <select id="sectionSelect">
+            <option value="A">Sección A</option>
+            <option value="B">Sección B</option>
+            <option value="C">Sección C</option>
+            <option value="D">Sección D</option>
           </select>
         </div>
 
-        <div class="field">
-          <label id="lblSection" for="sectionSelect">Sección</label>
-          <select id="sectionSelect" required>
-            <option value="">-- Selecciona una sección --</option>
-          </select>
+        <div class="field-group">
+          <label for="checkDate"><strong>Fecha de revisión <em>(automática)</em>:</strong></label>
+          <input type="date" id="checkDate" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card no-print" id="checklist-section">
+      <h2 class="section-title">
+        <span><strong>2. Listado de Materiales y Libros</strong> — <span id="current-grade-label"><u>1 PRIMARIA</u></span></span>
+        <span id="counter-pill" style="font-size: 0.92rem;"><em>0 / 0 marcados</em></span>
+      </h2>
+
+      <div class="toolbar">
+        <div class="progress-info" id="progress-summary">
+          <strong>Estado actual:</strong> <em>Marque únicamente los ítems que el alumno trajo.</em>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn-secondary" id="btnCheckAll">Marcar todos</button>
+          <button type="button" class="btn-danger-soft" id="btnUncheckAll">Limpiar selección</button>
+          <button type="button" class="btn-primary" id="btnShowSummary">Ver Vista Final y Faltantes</button>
         </div>
       </div>
 
-      <div class="row" style="margin-top: 14px;">
-        <div class="field">
-          <label id="lblStudent" for="studentName">Nombre del alumno</label>
-          <input
-            type="text"
-            id="studentName"
-            list="studentsDatalist"
-            placeholder="Ej. Ana Lucía Morales"
-            autocomplete="off"
-            required
-          />
-          <datalist id="studentsDatalist"></datalist>
+      <div class="category-block">
+        <div class="category-header">
+          <strong><u>Libros y Programas</u></strong> <em>(Marcar si el alumno lo trajo)</em>
         </div>
-
-        <div class="field">
-          <label id="lblQuickSelect" for="quickSelectStudent">Seleccionar alumno guardado para actualizar</label>
-          <select id="quickSelectStudent">
-            <option value="">-- Nuevo alumno --</option>
-          </select>
+        <div style="overflow-x: auto;">
+          <table class="checklist-table" id="libros-table">
+            <thead>
+              <tr>
+                <th class="check-cell">Trajo</th>
+                <th>Código</th>
+                <th>Libro / Programa</th>
+                <th>Editorial</th>
+                <th>Formato</th>
+              </tr>
+            </thead>
+            <tbody id="libros-tbody"></tbody>
+          </table>
         </div>
       </div>
 
-      <div style="margin-top: 18px;">
-        <label id="lblMaterials">Materiales (marca si lo trajo)</label>
-        <div id="materialsContainer" class="materials-grid"></div>
-      </div>
-
-      <div class="row" style="margin-top: 14px;">
-        <div class="field">
-          <input
-            type="text"
-            id="newMaterialInput"
-            placeholder="Agregar otro material (ej. Tijeras, Compás...)"
-          />
+      <div class="category-block">
+        <div class="category-header">
+          <strong><u>Materiales</u></strong> <em>(Marcar si el alumno lo trajo)</em>
         </div>
-        <button type="button" id="addMaterialBtn" class="action-btn btn-secondary">+ Agregar material</button>
-      </div>
-
-      <div class="actions">
-        <button type="submit" class="action-btn btn-primary">Guardar / Actualizar registro</button>
-        <button type="button" id="exportPdfBtn" class="action-btn btn-success">Generar / Imprimir PDF</button>
-        <button type="button" id="clearFormBtn" class="action-btn btn-secondary">Limpiar formulario</button>
-      </div>
-
-      <div id="statusMsg" class="status" role="status"></div>
-    </form>
-
-    <div class="card">
-      <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
-        <div>
-          <h2 id="listHeading" class="fmt-bold">Listado por Grado y Sección</h2>
-          <p class="subtitle">Filtra por grado o sección para revisar qué trajo o actualizar cualquier alumno.</p>
-        </div>
-        <div class="row">
-          <button type="button" id="exportJsonBtn" class="action-btn btn-secondary">Respaldo (.json)</button>
-          <button type="button" id="importJsonBtn" class="action-btn btn-secondary">Importar</button>
-          <input type="file" id="importJsonFile" accept="application/json" style="display: none;" />
+        <div style="overflow-x: auto;">
+          <table class="checklist-table" id="materiales-table">
+            <thead>
+              <tr>
+                <th class="check-cell">Trajo</th>
+                <th>Código</th>
+                <th>Material</th>
+                <th>Cantidad</th>
+              </tr>
+            </thead>
+            <tbody id="materiales-tbody"></tbody>
+          </table>
         </div>
       </div>
 
-      <div class="row" style="margin-bottom: 12px;">
-        <div class="field">
-          <label id="lblFilterGrade" for="filterGrade">Filtrar por grado</label>
-          <select id="filterGrade">
-            <option value="">Todos los grados</option>
-            <option value="Primero Primaria">Primero Primaria</option>
-            <option value="Segundo Primaria">Segundo Primaria</option>
-            <option value="Tercero Primaria">Tercero Primaria</option>
-            <option value="Cuarto Primaria">Cuarto Primaria</option>
-            <option value="Quinto Primaria">Quinto Primaria</option>
-            <option value="Sexto Primaria">Sexto Primaria</option>
-          </select>
+      <div class="category-block" id="requisitos-block" style="display: none;">
+        <div class="category-header">
+          <strong><u>Requisito del Grado</u></strong> <em>(Marcar si cumple/trajo)</em>
         </div>
-
-        <div class="field">
-          <label id="lblFilterSection" for="filterSection">Filtrar por sección</label>
-          <select id="filterSection">
-            <option value="">Todas las secciones</option>
-          </select>
+        <div style="overflow-x: auto;">
+          <table class="checklist-table" id="requisitos-table">
+            <thead>
+              <tr>
+                <th class="check-cell">Trajo</th>
+                <th>Requisito</th>
+              </tr>
+            </thead>
+            <tbody id="requisitos-tbody"></tbody>
+          </table>
         </div>
       </div>
 
-      <div id="groupedStudentsContainer" class="saved-list"></div>
-    </div>
+      <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 18px; flex-wrap: wrap;">
+        <button type="button" class="btn-primary" id="btnShowSummaryBottom">Generar Vista Final / Revisar Faltantes</button>
+      </div>
+    </section>
+
+    <section class="card summary-box" id="summary-section">
+      <h2 class="section-title">
+        <span><strong>3. Vista Final del Alumno</strong> — <u>Reporte de Entrega 2027</u></span>
+        <div class="btn-group no-print">
+          <button type="button" class="btn-secondary" id="btnBackToEdit">Volver a editar</button>
+          <button type="button" class="btn-success" id="btnDownloadPdf">Descargar / Guardar en PDF</button>
+          <button type="button" class="btn-primary" id="btnSaveAndNext">Guardar y Nuevo Alumno</button>
+        </div>
+      </h2>
+
+      <div class="meta-summary-grid" id="summary-meta"></div>
+
+      <div id="status-message-container"></div>
+
+      <div class="brought-panel" id="brought-panel">
+        <h4><strong><u>Ítems que el alumno SÍ trajo</u></strong></h4>
+        <ul id="brought-list"></ul>
+      </div>
+    </section>
+
+    <section class="card no-print" id="history-section">
+      <h2 class="section-title">
+        <span><strong>4. Listados Revisados en Esta Sesión</strong></span>
+        <button type="button" class="btn-danger-soft" id="btnClearHistory" style="padding: 6px 12px; font-size: 0.85rem;">Borrar historial</button>
+      </h2>
+      <div id="history-container" class="history-list">
+        <p style="color: var(--text-muted); margin: 0;"><em>Aún no se han guardado revisiones de alumnos en esta sesión.</em></p>
+      </div>
+    </section>
   </div>
 
-  <section id="pdfSheet" class="pdf-sheet" aria-hidden="true">
-    <div class="pdf-header">
-      <h1>Comprobante de Entrega de Materiales</h1>
-      <p><strong>Maestro:</strong> <span id="pdfTeacherName"></span></p>
-      <p><strong>Alumno:</strong> <span id="pdfStudentName"></span></p>
-      <p><strong>Grado y Sección:</strong> <span id="pdfGradeSection"></span></p>
-      <p><strong>Última actualización:</strong> <span id="pdfUpdatedAt"></span></p>
-    </div>
-    <table class="pdf-table">
-      <thead>
-        <tr>
-          <th>Material</th>
-          <th>¿Lo trajo?</th>
-        </tr>
-      </thead>
-      <tbody id="pdfMaterialsBody"></tbody>
-    </table>
-  </section>
-
   <script>
-    const GRADE_SECTIONS = {
-      "Primero Primaria": ["A", "B", "C"],
-      "Segundo Primaria": ["A", "B", "C"],
-      "Tercero Primaria": ["A", "B", "C"],
-      "Cuarto Primaria": ["A", "B", "C"],
-      "Quinto Primaria": ["A", "B", "C", "D"],
-      "Sexto Primaria": ["A", "B", "C"]
+    const LISTAS_2027 = {"1 PRIMARIA":{"titulo":"1 PRIMARIA","libros":[{"codigo":"IS005","nombre":"ROBOTIC LEGO KITS","editorial":"M.C.","formato":"LABORATORIO"},{"codigo":"BK018","nombre":"EJERCICIOS DE CALIGRAFIA 1","editorial":"ALFA EDIC.","formato":"FISICO"},{"codigo":"BK010","nombre":"COMUNICACION Y LENGUAJE 1. CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK049","nombre":"HABILIDADES LECTORAS 1 CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK072","nombre":"MEDIO SOCIAL 1","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK151","nombre":"GRAMMAR RIGHT LEVEL A","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK152","nombre":"SOUNDS RIGHT A","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK128","nombre":"PHENOMENAL SCIENCE LEVEL 1: STUDENT BOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK173","nombre":"PHENOMENAL SCIENCE LEVEL 1: WORKBOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"IS004","nombre":"READING CORNER LIBRARY","editorial":"M.C.","formato":"FÍSICO"},{"codigo":"BK037","nombre":"ENVISION - NUMERO 2 VOLUMEN 1 Y 2","editorial":"SAVVAS","formato":"FISICO"},{"codigo":"IS002A","nombre":"COMMUNICATION TOOLS / VIRTUAL LEARNING","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS003","nombre":"COMPUTER SOFTWARE","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS008","nombre":"TECHNOLOGY TOOLS","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"BK071A","nombre":"MATIFIC","editorial":"MATIFIC","formato":"DIGITAL"},{"codigo":"BK165A","nombre":"COMPETITIVIDAD DIGITAL CURSO I.A. 1","editorial":"IBERITEC","formato":"DIGITAL"}],"materiales":[{"codigo":"SP253","nombre":"ACUARELAS 12 COLORES","cantidad":1},{"codigo":"SP002","nombre":"AGENDA ESCOLAR MONTANO COLLEGE","cantidad":1},{"codigo":"SP005","nombre":"AUDIFONOS CON DIADEMA","cantidad":1},{"codigo":"SP254","nombre":"BARRA DE CARBONCILLO","cantidad":1},{"codigo":"SP201","nombre":"BOLIGRAFO ROJO M.C.","cantidad":1},{"codigo":"SP255","nombre":"BORRADOR DE CHICLE","cantidad":1},{"codigo":"SP013","nombre":"BORRADOR DE LAPIZ","cantidad":1},{"codigo":"SP256","nombre":"CANVA O LIENZO DE 40 X 50 CM","cantidad":1},{"codigo":"SP023","nombre":"CRAYON MADERA 12 COLORES","cantidad":1},{"codigo":"SP257","nombre":"CRAYONES OLEO PASTEL 12 COLORES","cantidad":1},{"codigo":"SP258","nombre":"CUADERNO LINEAS 40 HOJAS","cantidad":1},{"codigo":"SP026","nombre":"CUADERNO DOBLE LINEA CARTA 100 HOJAS","cantidad":4},{"codigo":"SP025","nombre":"CUADERNO CUADRICULA 100 HOJAS","cantidad":1},{"codigo":"SP034","nombre":"CUADERNO SIN LINEAS  CARTA 100 HOJAS","cantidad":1},{"codigo":"SP033","nombre":"CUADERNO SCKETCH 180 GR.TAMAÑO A4 PARA DIBUJO","cantidad":1},{"codigo":"SP040","nombre":"ESTUCHE SABLON (CAJA)","cantidad":1},{"codigo":"SP138","nombre":"FASTENER PLASTICO","cantidad":5},{"codigo":"SP050","nombre":"FOLDER CARTA  ROJO","cantidad":1},{"codigo":"SP047","nombre":"FOLDER CARTA AMARILLO","cantidad":1},{"codigo":"SP049","nombre":"FOLDER CARTA NARANJA","cantidad":1},{"codigo":"SP051","nombre":"FOLDER CARTA VERDE","cantidad":1},{"codigo":"SP052","nombre":"FOLDER CARTA AZUL","cantidad":1},{"codigo":"SP059","nombre":"GOMA EN BARRA 20 GR.","cantidad":1},{"codigo":"SP058","nombre":"GOMA BLANCA 8 ONZ.","cantidad":1},{"codigo":"SP060","nombre":"GOMA SILICON  100 ML","cantidad":1},{"codigo":"SP260","nombre":"HOJA DE ACETATO CARTA","cantidad":2},{"codigo":"SP063","nombre":"HOJAS BOND CARTA EN BLANCO (CIENTO)","cantidad":1},{"codigo":"SP066","nombre":"HOJAS CARTA 120 GR (CIENTO)","cantidad":1},{"codigo":"SP065","nombre":"HOJAS CARTA CUADRICULA GRANDE (CIENTO)","cantidad":1},{"codigo":"SP068","nombre":"HOJAS DOBLE LINEA TAMAÑO CARTA (CIENTO)","cantidad":1},{"codigo":"SP070","nombre":"HOJA FOAMY LISO","cantidad":1},{"codigo":"SP072","nombre":"HOJA FOAMY CON TEXTURA","cantidad":1},{"codigo":"SP082","nombre":"LAPIZ No. 2","cantidad":12},{"codigo":"SP077","nombre":"LANA EN BOLA","cantidad":2},{"codigo":"SP085","nombre":"LIMPIA PIPAS","cantidad":6},{"codigo":"SP086","nombre":"MARCADOR DELGADO 12 COLORES","cantidad":1},{"codigo":"SP261","nombre":"MARCADOR GRUESO PUNTA BISELADA 12 COLORES","cantidad":1},{"codigo":"SP086","nombre":"MARCADOR PERMANENTE DELGADO NEGRO SHARPIE","cantidad":1},{"codigo":"SP093","nombre":"MASKING TAPE DE 2 PULGADAS","cantidad":1},{"codigo":"SP094","nombre":"MELODICA","cantidad":1},{"codigo":"SP097","nombre":"MOCHILA DIFERENTES DISEÑOS","cantidad":1},{"codigo":"SP100","nombre":"PALETAS DE COLORES PAQUETE DE 50","cantidad":1},{"codigo":"SP266","nombre":"PLIEGO DE PAPEL ACUARELA","cantidad":1},{"codigo":"SP103","nombre":"PAPEL ARIEL COVER BLOCK CARTA","cantidad":1},{"codigo":"SP105","nombre":"PAPEL CHINA PLIEGO COLORES","cantidad":6},{"codigo":"SP265","nombre":"PAPEL DE CHINA CON TEXTURA VISUAL","cantidad":1},{"codigo":"SP276","nombre":"PAQUETE DE FOAMY MOLDEABLE FAST 10G 24 COLORES","cantidad":1},{"codigo":"SP114","nombre":"PINCEL No. 4 PUNTA RENDONDA","cantidad":1},{"codigo":"SP116","nombre":"PINCEL No. 9 PUNTA REDONDA","cantidad":1},{"codigo":"SP112","nombre":"PINCEL No. 10 PUNTA CUADRADA","cantidad":1},{"codigo":"SP113","nombre":"PINCEL No. 4 PUNTA CUADRADA","cantidad":1},{"codigo":"SP118","nombre":"PLASTICINA BARRAS DIFERENTES COLORES - CAJA","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLORES","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLOR NEGRO","cantidad":1},{"codigo":"SP261","nombre":"PLIEGO DE PAPEL KRAFT GRUESO","cantidad":3},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR VERDE","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR ROJO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR AZUL","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR MORADO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR NARANJA","cantidad":1},{"codigo":"SP263","nombre":"PLIEGO DE TEXCOTE FEDRIGONI 210G 72X102 CM BLANCO","cantidad":1},{"codigo":"SP175","nombre":"REGLA DE 30 CMS","cantidad":1},{"codigo":"SP176","nombre":"RESALTADOR AMARILLO","cantidad":1},{"codigo":"SP126","nombre":"SACAPUNTAS SENCILLO CON DEPOSITO","cantidad":1},{"codigo":"SP130","nombre":"SOBRE PLASTICO CON CIERRE TAMAÑO CARTA","cantidad":1},{"codigo":"SP264","nombre":"SUJETA DOCUMENTOS MEDIANO NEGRO","cantidad":1},{"codigo":"SP185","nombre":"TEMPERAS DE 12 COLORES","cantidad":1},{"codigo":"SP134","nombre":"TIJERAS PUNTA REDONDA","cantidad":1}],"requisitos":["iPAD 64 GB - 8a. GENERACION 10.2 PULGADAS - WIFI - (Mínimo)"]},"2 PRIMARIA":{"titulo":"2 PRIMARIA","libros":[{"codigo":"IS005","nombre":"ROBOTIC LEGO KITS","editorial":"M.C.","formato":"LABORATORIO"},{"codigo":"BK019","nombre":"EJERCICIOS  DE CALIGRAFIA 2","editorial":"ALFA EDIC.","formato":"FISICO"},{"codigo":"BK011","nombre":"COMUNICACION Y LENGUAJE 2 -","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK050","nombre":"HABILIDADES LECTORAS 2 CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK073","nombre":"MEDIO SOCIAL 2 CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK153","nombre":"GRAMMAR RIGHT LEVEL B","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK154","nombre":"SOUNDS RIGHT B","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK129","nombre":"PHENOMENAL SCIENCE LEVEL 2: STUDENT BOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK174","nombre":"PHENOMENAL SCIENCE LEVEL 2: WORKBOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"IS004","nombre":"READING CORNER LIBRARY","editorial":"M.C.","formato":"FÍSICO"},{"codigo":"BK038","nombre":"ENVISION 2.0 - NUMERO 3 VOLUMEN 1 Y 2","editorial":"SAVVAS","formato":"FISICO"},{"codigo":"IS002A","nombre":"COMMUNICATION TOOLS / VIRTUAL LEARNING","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS003","nombre":"COMPUTER SOFTWARE","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS008","nombre":"TECNOLOGY TOOLS","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"BK071B","nombre":"MATIFIC","editorial":"MATIFIC","formato":"DIGITAL"},{"codigo":"BK165B","nombre":"COMPETITIVIDAD DIGITAL CURSO I.A. 2","editorial":"IBERITEC","formato":"DIGITAL"}],"materiales":[{"codigo":"SP253","nombre":"ACUARELAS 12 COLORES FAST","cantidad":1},{"codigo":"SP002","nombre":"AGENDA ESCOLAR MONTANO COLLEGE","cantidad":1},{"codigo":"SP005","nombre":"AUDIFONOS CON DIADEMA","cantidad":1},{"codigo":"SP254","nombre":"BARRA DE CARBONCILLO","cantidad":1},{"codigo":"SP205","nombre":"BLOCK DOBLE OFICIO 120 GR SIN MARGEN 50 HOJAS","cantidad":1},{"codigo":"SP201","nombre":"BOLIGRAFO ROJO M.C.","cantidad":1},{"codigo":"SP255","nombre":"BORRADOR DE CHICLE","cantidad":1},{"codigo":"SP013","nombre":"BORRADOR DE LAPIZ","cantidad":1},{"codigo":"SP256","nombre":"CANVA O LIENZO DE 40 X 50 CM","cantidad":1},{"codigo":"SP023","nombre":"CRAYON MADERA 12 COLORES","cantidad":1},{"codigo":"SP257","nombre":"CRAYONES OLEO PASTEL 12 COLORES","cantidad":1},{"codigo":"SP258","nombre":"CUADERNO LINEAS 40 HOJAS","cantidad":1},{"codigo":"SP180","nombre":"CUADERNO DE LINEAS CARTA 100 HOJAS","cantidad":2},{"codigo":"SP026","nombre":"CUADERNO DOBLE LINEA CARTA 100 HOJAS","cantidad":3},{"codigo":"SP025","nombre":"CUADERNO CUADRICULA CARTA 100 HOJAS","cantidad":1},{"codigo":"SP034","nombre":"CUADERNO SIN LINEAS 100 HOJAS CARTA","cantidad":2},{"codigo":"SP039","nombre":"ESTUCHE PLASTICO CON ZIPPER","cantidad":1},{"codigo":"SP138","nombre":"FASTENER DE PLASTICO","cantidad":5},{"codigo":"SP050","nombre":"FOLDER CARTA  ROJO","cantidad":1},{"codigo":"SP047","nombre":"FOLDER CARTA AMARILLO","cantidad":1},{"codigo":"SP049","nombre":"FOLDER CARTA NARANJA","cantidad":1},{"codigo":"SP051","nombre":"FOLDER CARTA VERDE","cantidad":1},{"codigo":"SP048","nombre":"FOLDER CARTA AZUL","cantidad":1},{"codigo":"SP059","nombre":"GOMA EN BARRA 20 GR.","cantidad":1},{"codigo":"SP058","nombre":"GOMA BLANCA 8 ONZ.","cantidad":1},{"codigo":"SP060","nombre":"GOMA SILICON 100 ML","cantidad":1},{"codigo":"SP260","nombre":"HOJA DE ACETATO CARTA","cantidad":2},{"codigo":"SP063","nombre":"HOJAS BOND CARTA BLANCO (CIENTO)","cantidad":1},{"codigo":"SP066","nombre":"HOJAS CARTA 120 GR (CIENTO)","cantidad":1},{"codigo":"SP065","nombre":"HOJAS CARTA CUADRICULA GRANDE (CIENTO)","cantidad":1},{"codigo":"SP068","nombre":"HOJAS DE DOBLE LÍNEA TAMAÑO CARTA (CIENTO)","cantidad":1},{"codigo":"SP070","nombre":"HOJA FOAMY LISO","cantidad":1},{"codigo":"SP072","nombre":"HOJA FOAMY CON TEXTURA","cantidad":1},{"codigo":"SP082","nombre":"LAPIZ No. 2","cantidad":12},{"codigo":"SP077","nombre":"LANA EN BOLA","cantidad":1},{"codigo":"SP085","nombre":"LIMPIA PIPAS","cantidad":3},{"codigo":"SP086","nombre":"MARCADOR DELGADO 12 COLORES","cantidad":1},{"codigo":"SP261","nombre":"MARCADOR GRUESO PUNTA BISELADA 12 COLORES","cantidad":1},{"codigo":"SP086","nombre":"MARCADOR PERMANENTE DELGADO NEGRO SHARPIE","cantidad":1},{"codigo":"SP093","nombre":"MASKING TAPE DE 2 PULGADAS","cantidad":1},{"codigo":"SP094","nombre":"MELODICA","cantidad":1},{"codigo":"SP097","nombre":"MOCHILA DIFERENTES DISEÑOS","cantidad":1},{"codigo":"SP100","nombre":"PALETAS GRUESAS PAQUETE DE 50","cantidad":1},{"codigo":"SP103","nombre":"PAPEL ARIEL COVER BLOCK CARTA","cantidad":1},{"codigo":"SP105","nombre":"PAPEL CHINA PLIEGO COLORES","cantidad":10},{"codigo":"SP265","nombre":"PAPEL DE CHINA CON TEXTURA VISUAL","cantidad":1},{"codigo":"SP276","nombre":"PAQUETE DE FOAMY MOLDEABLE FAST 10G 24 COLORES","cantidad":1},{"codigo":"SP107","nombre":"PAPEL LUSTRE BLOCK","cantidad":1},{"codigo":"SP114","nombre":"PINCEL No. 4 PUNTA RENDONDA","cantidad":1},{"codigo":"SP116","nombre":"PINCEL No. 9 PUNTA REDONDA","cantidad":1},{"codigo":"SP112","nombre":"PINCEL No. 10 PUNTA CUADRADA","cantidad":1},{"codigo":"SP113","nombre":"PINCEL No. 4 PUNTA CUADRADA","cantidad":1},{"codigo":"SP118","nombre":"PLASTICINA BARRAS DIFERENTES COLORES - CAJA","cantidad":1},{"codigo":"SP266","nombre":"PLIEGO DE PAPEL ACUARELA","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLORES","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLOR NEGRO","cantidad":1},{"codigo":"SP261","nombre":"PLIEGO DE PAPEL KRAFT GRUESO","cantidad":3},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR VERDE","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR ROJO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR AZUL","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR MORADO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR NARANJA","cantidad":1},{"codigo":"SP263","nombre":"PLIEGO DE TEXCOTE FEDRIGONI 210G 72X102 CM BLANCO","cantidad":1},{"codigo":"SP175","nombre":"REGLA DE 30 CM","cantidad":1},{"codigo":"SP267","nombre":"SOBRE PLASTICO CON CIERRE TAMAÑ0 OFICIO","cantidad":1},{"codigo":"SP126","nombre":"SACAPUNTAS SENCILLO CON DEPOSITO","cantidad":1},{"codigo":"SP185","nombre":"TEMPERAS DE 12 COLORES","cantidad":1},{"codigo":"SP134","nombre":"TIJERAS PUNTA REDONDA","cantidad":1}],"requisitos":["iPAD 64 GB - 8a. GENERACION 10.2 PULGADAS - WIFI - (Mínimo)"]},"3 PRIMARIA":{"titulo":"3 PRIMARIA","libros":[{"codigo":"IS005","nombre":"ROBOTIC LEGO KITS","editorial":"M.C.","formato":"LABORATORIO"},{"codigo":"BK020","nombre":"EJERCICIOS DE CALIGRAFIA 3","editorial":"ALFA EDIC.","formato":"FISICO"},{"codigo":"BK074","nombre":"CIENCIAS SOCIALES 3 C0NECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK012","nombre":"COMUNICACION Y LENGUAJE 3 - CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK051","nombre":"HABILIDADES LECTORAS 3","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK155","nombre":"GRAMMAR RIGHT LEVEL C","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK156","nombre":"SOUNDS RIGHT C","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK130","nombre":"PHENOMENAL SCIENCE LEVEL 3: STUDENT BOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK175","nombre":"PHENOMENAL SCIENCE LEVEL 3: WORKBOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"IS004","nombre":"READING CORNER LIBRARY","editorial":"M.C.","formato":"FÍSICO"},{"codigo":"BK039","nombre":"ENVISION 2.0 -NUMERO 4 VOLUMEN 1 Y 2","editorial":"SAVVAS","formato":"FISICO"},{"codigo":"IS002A","nombre":"COMMUNICATION TOOLS / VIRTUAL LEARNING","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS003","nombre":"COMPUTER SOFTWARE","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS008","nombre":"TECHNOLOGY TOOLS","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"BK071C","nombre":"MATIFIC","editorial":"MATIFIC","formato":"DIGITAL"},{"codigo":"BK165C","nombre":"COMPETITIVIDAD DIGITAL CURSO I.A. 3","editorial":"IBERITEC","formato":"DIGITAL"}],"materiales":[{"codigo":"SP253","nombre":"ACUARELAS 12 COLORES FAST","cantidad":1},{"codigo":"SP002","nombre":"AGENDA ESCOLAR MONTANO COLLEGE","cantidad":1},{"codigo":"SP005","nombre":"AUDIFONOS CON DIADEMA","cantidad":1},{"codigo":"SP254","nombre":"BARRA DE CARBONCILLO","cantidad":1},{"codigo":"SP205","nombre":"BLOCK DOBLE OFICIO 120 GR SIN MARGEN 50 HOJAS","cantidad":1},{"codigo":"SP200","nombre":"BOLIGRAFO AZUL M.C.","cantidad":1},{"codigo":"SP192","nombre":"BOLIGRAFO NEGRO M.C.","cantidad":1},{"codigo":"SP201","nombre":"BOLIGRAFO ROJO M.C.","cantidad":1},{"codigo":"SP255","nombre":"BORRADOR DE CHICLE","cantidad":1},{"codigo":"SP013","nombre":"BORRADOR DE LAPIZ","cantidad":1},{"codigo":"SP256","nombre":"CANVA O LIENZO DE 40 X 50 CM","cantidad":1},{"codigo":"SP023","nombre":"CRAYON MADERA 12 COLORES","cantidad":1},{"codigo":"SP257","nombre":"CRAYONES OLEO PASTEL 12 COLORES","cantidad":1},{"codigo":"SP258","nombre":"CUADERNO LINEAS 40 HOJAS","cantidad":1},{"codigo":"SP026","nombre":"CUADERNO DOBLE LINEA CARTA 100 HOJAS","cantidad":4},{"codigo":"SP025","nombre":"CUADERNO CUADRICULA  CARTA 100 HOJAS","cantidad":1},{"codigo":"SP039","nombre":"ESTUCHE PLASTICO CON ZIPPER","cantidad":1},{"codigo":"SP138","nombre":"FASTENER PLASTICO","cantidad":6},{"codigo":"SP050","nombre":"FOLDER CARTA  ROJO","cantidad":1},{"codigo":"SP047","nombre":"FOLDER CARTA AMARILLO","cantidad":2},{"codigo":"SP049","nombre":"FOLDER CARTA NARANJA","cantidad":1},{"codigo":"SP051","nombre":"FOLDER CARTA VERDE","cantidad":1},{"codigo":"SP048","nombre":"FOLDER CARTA AZUL","cantidad":1},{"codigo":"SP059","nombre":"GOMA EN BARRA  20 GR.","cantidad":1},{"codigo":"SP058","nombre":"GOMA BLANCA 8 ONZ.","cantidad":1},{"codigo":"SP060","nombre":"GOMA SILICON 100 ML","cantidad":1},{"codigo":"SP260","nombre":"HOJA DE ACETATO CARTA","cantidad":2},{"codigo":"SP063","nombre":"HOJAS BOND CARTA BLANCO (CIENTO)","cantidad":1},{"codigo":"SP068","nombre":"HOJAS BOND CARTA DOBLE LINEA (CIENTO)","cantidad":1},{"codigo":"SP066","nombre":"HOJAS CARTA 120 GR (CIENTO)","cantidad":1},{"codigo":"SP065","nombre":"HOJAS CARTA CUADRICULA GRANDE (CIENTO)","cantidad":1},{"codigo":"SP070","nombre":"HOJA FOAMY LISO","cantidad":1},{"codigo":"SP072","nombre":"HOJA FOAMY CON TEXTURA","cantidad":1},{"codigo":"SP181","nombre":"JUEGO DE GEOMETRIA MEDIANO REGLA DE 30CM","cantidad":1},{"codigo":"SP077","nombre":"LANA EN BOLA","cantidad":1},{"codigo":"SP082","nombre":"LAPIZ No. 2","cantidad":12},{"codigo":"SP086","nombre":"MARCADOR DELGADO 12 COLORES","cantidad":1},{"codigo":"SP261","nombre":"MARCADOR GRUESO PUNTA BISELADA 12 COLORES","cantidad":1},{"codigo":"SP088","nombre":"MARCADOR PERMANENTE DELGADO NEGRO SHARPIE","cantidad":1},{"codigo":"SP093","nombre":"MASKING TAPE 2 PULGADAS","cantidad":1},{"codigo":"SP094","nombre":"MELODICA","cantidad":1},{"codigo":"SP097","nombre":"MOCHILA DIFERENTES DISEÑOS","cantidad":1},{"codigo":"SP103","nombre":"PAPEL ARIEL COVER BLOCK CARTA","cantidad":2},{"codigo":"SP105","nombre":"PAPEL CHINA PLIEGO COLORES","cantidad":3},{"codigo":"SP265","nombre":"PAPEL DE CHINA CON TEXTURA VISUAL","cantidad":1},{"codigo":"SP276","nombre":"PAQUETE DE FOAMY MOLDEABLE FAST 10G 24 COLORES","cantidad":1},{"codigo":"SP114","nombre":"PINCEL No. 4 PUNTA RENDONDA","cantidad":1},{"codigo":"SP116","nombre":"PINCEL No. 9 PUNTA REDONDA","cantidad":1},{"codigo":"SP112","nombre":"PINCEL No. 10 PUNTA CUADRADA","cantidad":1},{"codigo":"SP113","nombre":"PINCEL No. 4 PUNTA CUADRADA","cantidad":1},{"codigo":"SP119","nombre":"PLASTICINA BARRAS DIFERENTES COLORES - CAJA","cantidad":1},{"codigo":"SP266","nombre":"PLIEGO DE PAPEL ACUARELA","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLORES","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLOR NEGRO","cantidad":1},{"codigo":"SP261","nombre":"PLIEGO DE PAPEL KRAFT GRUESO","cantidad":3},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR VERDE","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR ROJO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR AZUL","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR MORADO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR NARANJA","cantidad":1},{"codigo":"SP263","nombre":"PLIEGO DE TEXCOTE FEDRIGONI 210G 72X102 CM BLANCO","cantidad":1},{"codigo":"SP126","nombre":"SACAPUNTAS SENCILLO CON DEPOSITO","cantidad":1},{"codigo":"SP267","nombre":"SOBRE PLASTICO CON CIERRE TAMAÑO OFICIO","cantidad":1},{"codigo":"SP185","nombre":"TEMPERAS DE 12 COLORES","cantidad":1},{"codigo":"SP134","nombre":"TIJERAS PUNTA REDONDA","cantidad":1}],"requisitos":["iPAD 64 GB - 8a. GENERACION 10.2 PULGADAS - WIFI - (Mínimo)"]},"4 PRIMARIA":{"titulo":"4 PRIMARIA","libros":[{"codigo":"IS005","nombre":"ROBOTIC LEGO KITS","editorial":"M.C.","formato":"LABORATORIO"},{"codigo":"BK021","nombre":"EJERCICIOS DE CALIGRAFIA 4","editorial":"ALFA EDIC.","formato":"FISICO"},{"codigo":"BK075","nombre":"CIENCIAS SOCIALES 4 CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK013","nombre":"COMUNICACION Y LENGUAJE 4 CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK052","nombre":"HABILIDADES LECTORAS 4","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK157","nombre":"GRAMMAR RIGHT LEVEL D","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK158","nombre":"SOUNDS RIGHT D","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK131","nombre":"PHENOMENAL SCIENCE LEVEL 4: STUDENT BOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK176","nombre":"PHENOMENAL SCIENCE LEVEL 4: WORKBOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"IS004","nombre":"READING CORNER LIBRARY","editorial":"M.C.","formato":"FÍSICO"},{"codigo":"BK040","nombre":"ENVISION 2.0 - NUMERO 5 VOLUMEN 1 Y 2","editorial":"SAVVAS","formato":"FISICO"},{"codigo":"IS002A","nombre":"COMMUNICATION TOOLS / VIRTUAL LEARNING","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS003","nombre":"COMPUTER SOFTWARE","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS008","nombre":"TECHNOLOGY TOOLS","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"BKO71D","nombre":"MATIFIC","editorial":"MATIFIC","formato":"DIGITAL"},{"codigo":"BK165D","nombre":"COMPETITIVIDAD DIGITAL CURSO I.A. 4","editorial":"IBERITEC","formato":"DIGITAL"}],"materiales":[{"codigo":"SP253","nombre":"ACUARELAS 12 COLORES","cantidad":1},{"codigo":"SP002","nombre":"AGENDA COCIDA ESCOLAR MONTANO COLLEGE","cantidad":1},{"codigo":"SP005","nombre":"AUDIFONOS CON DIADEMA","cantidad":1},{"codigo":"SP254","nombre":"BARRA DE CARBONCILLO","cantidad":1},{"codigo":"SP205","nombre":"BLOCK DOBLE OFICIO 120 GR SIN MARGEN 50 HOJAS","cantidad":1},{"codigo":"SP200","nombre":"BOLIGRAFO AZUL M.C.","cantidad":1},{"codigo":"SP192","nombre":"BOLIGRAFO NEGRO M.C.","cantidad":1},{"codigo":"SP201","nombre":"BOLIGRAFO ROJO M.C.","cantidad":1},{"codigo":"SP255","nombre":"BORRADOR DE CHICLE","cantidad":1},{"codigo":"SP013","nombre":"BORRADOR DE LAPIZ","cantidad":1},{"codigo":"SP256","nombre":"CANVA O LIENZO DE 40 X 50 CM","cantidad":1},{"codigo":"SP023","nombre":"CRAYON MADERA 12 COLORES","cantidad":1},{"codigo":"SP257","nombre":"CRAYONES OLEO PASTEL 12 COLORES","cantidad":1},{"codigo":"SP035","nombre":"CUADERNO DE SOLFA - MEDIA CARTA","cantidad":1},{"codigo":"SP026","nombre":"CUADERNO DOBLE LINEA CARTA 100 HOJAS","cantidad":4},{"codigo":"SP025","nombre":"CUADERNO CUADRICULA CARTA 100 HOJAS","cantidad":2},{"codigo":"SP039","nombre":"ESTUCHE PLASTICO CON ZIPPER","cantidad":1},{"codigo":"SP138","nombre":"FASTENER PLASTICO","cantidad":3},{"codigo":"SP042","nombre":"FICHAS MEDIA CARTA BLANCO X100","cantidad":1},{"codigo":"SP043","nombre":"FICHAS MEDIA CARTA LINEAS X100","cantidad":1},{"codigo":"SP050","nombre":"FOLDER CARTA ROJO","cantidad":1},{"codigo":"SP047","nombre":"FOLDER CARTA AMARILLO","cantidad":1},{"codigo":"SP049","nombre":"FOLDER CARTA  NARANJA","cantidad":1},{"codigo":"SP059","nombre":"GOMA EN BARRA 20 GR.","cantidad":1},{"codigo":"SP058","nombre":"GOMA BLANCA 8 ONZ.","cantidad":1},{"codigo":"SP060","nombre":"GOMA SILICON 100 ML","cantidad":1},{"codigo":"SP260","nombre":"HOJA DE ACETATO CARTA","cantidad":2},{"codigo":"SP063","nombre":"HOJAS BOND CARTA BLANCO (CIENTO)","cantidad":1},{"codigo":"SP064","nombre":"HOJAS BOND CARTA CON LINEAS (CIENTO)","cantidad":1},{"codigo":"SP066","nombre":"HOJAS CARTA 120 GR (CIENTO)","cantidad":1},{"codigo":"SP065","nombre":"HOJAS CARTA CUADRICULA GRANDE (CIENTO)","cantidad":1},{"codigo":"SP070","nombre":"HOJA FOAMY LISO","cantidad":1},{"codigo":"SP072","nombre":"HOJA FOAMY CON TEXTURA","cantidad":1},{"codigo":"SP181","nombre":"JUEGO DE GEOMETRIA MEDIANO REGLA DE 30 CM","cantidad":1},{"codigo":"SP082","nombre":"LAPIZ No. 2","cantidad":1},{"codigo":"SP077","nombre":"LANA EN BOLA","cantidad":1},{"codigo":"SP086","nombre":"MARCADOR DELGADO 12 COLORES","cantidad":1},{"codigo":"SP261","nombre":"MARCADOR GRUESO PUNTA BISELADA 12 COLORES","cantidad":1},{"codigo":"SP088","nombre":"MARCADOR PERMANENTE DELGADO NEGRO SHARPIE","cantidad":1},{"codigo":"SP093","nombre":"MASKING TAPE DE 2 PULGADAS","cantidad":1},{"codigo":"SP126","nombre":"MASKING TAPE 1 PULGADA","cantidad":1},{"codigo":"SP094","nombre":"MELODICA","cantidad":1},{"codigo":"SP097","nombre":"MOCHILA DIFERENTES DISEÑOS","cantidad":1},{"codigo":"SP103","nombre":"PAPEL ARIEL COVER BLOCK CARTA","cantidad":2},{"codigo":"SP105","nombre":"PAPEL CHINA PLIEGO COLORES","cantidad":1},{"codigo":"SP265","nombre":"PAPEL DE CHINA CON TEXTURA VISUAL","cantidad":1},{"codigo":"SP276","nombre":"PAQUETE DE FOAMY MOLDEABLE FAST 10G 24 COLORES","cantidad":1},{"codigo":"SP114","nombre":"PINCEL No. 4 PUNTA RENDONDA","cantidad":1},{"codigo":"SP116","nombre":"PINCEL No. 9 PUNTA REDONDA","cantidad":1},{"codigo":"SP112","nombre":"PINCEL No. 10 PUNTA CUADRADA","cantidad":1},{"codigo":"SP113","nombre":"PINCEL No. 4 PUNTA CUADRADA","cantidad":1},{"codigo":"SP118","nombre":"PLASTICINA BARRAS DIFERENTES COLORES - CAJA","cantidad":1},{"codigo":"SP266","nombre":"PLIEGO DE PAPEL ACUARELA","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLORES","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLOR NEGRO","cantidad":1},{"codigo":"SP261","nombre":"PLIEGO DE PAPEL KRAFT GRUESO","cantidad":3},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR AMARILLO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR VERDE","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR ROJO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR AZUL","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR MORADO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR NARANJA","cantidad":1},{"codigo":"SP263","nombre":"PLIEGO DE TEXCOTE FEDRIGONI 210G 72X102 CM BLANCO","cantidad":1},{"codigo":"SP176","nombre":"RESALTADOR AMARILLO","cantidad":1},{"codigo":"SP126","nombre":"SACAPUNTAS SENCILLO CON DEPOSITO","cantidad":1},{"codigo":"SP267","nombre":"SOBRE PLASTICO CON CIERRE TAMAÑO OFICIO","cantidad":1},{"codigo":"SP185","nombre":"TEMPERAS DE 12 COLORES","cantidad":1},{"codigo":"SP134","nombre":"TIJERAS PUNTA REDONDA","cantidad":1}],"requisitos":["iPAD 64 GB - 8a. GENERACION 10.2 PULGADAS - WIFI - (Mínimo)"]},"5 PRIMARIA":{"titulo":"5 PRIMARIA","libros":[{"codigo":"IS005","nombre":"ROBOTIC LEGO KITS","editorial":"M.C.","formato":"LABORATORIO"},{"codigo":"BK022","nombre":"EJERCICIOS DE CALIGRAFIA 5","editorial":"ALFA EDIC.","formato":"FISICO"},{"codigo":"BK014","nombre":"COMUNICACION Y LENGUAJE 5 CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK076","nombre":"CIENCIAS SOCIALE 5 -CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK159","nombre":"GRAMMAR RIGHT LEVEL E","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK160","nombre":"SOUNDS RIGHT  LEVEL E","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK132","nombre":"PHENOMENAL SCIENCE LEVEL 5: STUDENT BOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK177","nombre":"PHENOMENAL SCIENCE LEVEL 5: WORKBOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK004","nombre":"ACHIEVE TEENBIZ3000- INGLES-ESPAÑOL","editorial":"ACHIEVE","formato":"DIGITAL"},{"codigo":"BK041","nombre":"ENVISION 2.0 - NUMERO 6 VOLUMEN 1 Y 2","editorial":"SAVVAS","formato":"FISICO"},{"codigo":"IS002A","nombre":"COMMUNICATION TOOLS / VIRTUAL LEARNING","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS003","nombre":"COMPUTER SOFTWARE","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS008","nombre":"TECHNOLOGY TOOLS","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"BK071E","nombre":"MATIFIC","editorial":"MATIFIC","formato":"DIGITAL"},{"codigo":"BK165E","nombre":"COMPETITIVIDAD DIGITAL CURSO I.A. 5","editorial":"IBERITEC","formato":"DIGITAL"}],"materiales":[{"codigo":"SP253","nombre":"ACUARELAS 24 COLORES","cantidad":1},{"codigo":"SP002","nombre":"AGENDA ESCOLAR MONTANO COLLEGE","cantidad":1},{"codigo":"SP005","nombre":"AUDIFONOS  CON DIADEMA","cantidad":1},{"codigo":"SP254","nombre":"BARRA DE CARBONCILLO","cantidad":1},{"codigo":"SP205","nombre":"BLOCK DOBLE OFICIO 120 GR SIN MARGEN 50 HOJAS","cantidad":1},{"codigo":"SP200","nombre":"BOLIGRAFO AZUL M.C.","cantidad":1},{"codigo":"SP192","nombre":"BOLIGRAFO NEGRO M.C.","cantidad":1},{"codigo":"SP201","nombre":"BOLIGRAFO ROJO M.C.","cantidad":1},{"codigo":"SP255","nombre":"BORRADOR DE CHICLE","cantidad":1},{"codigo":"SP013","nombre":"BORRADOR DE LAPIZ","cantidad":1},{"codigo":"SP256","nombre":"CANVA O LIENZO DE 40 X 50 CM","cantidad":1},{"codigo":"SP173","nombre":"CANDADO DE COMBINACION","cantidad":1},{"codigo":"SP018","nombre":"CARTAPACIO 1\" DE TRES AGUJEROS","cantidad":1},{"codigo":"SP023","nombre":"CRAYON MADERA 12 COLORES","cantidad":1},{"codigo":"SP257","nombre":"CRAYONES OLEO PASTEL 24 COLORES","cantidad":1},{"codigo":"SP035","nombre":"CUADERNO DE SOLFA MEDIA CARTA","cantidad":1},{"codigo":"SP026","nombre":"CUADERNO DOBLE LINEA CARTA 100 HOJAS","cantidad":4},{"codigo":"SP025","nombre":"CUADERNO CUADRICULA MEDIANA CARTA 100 HOJAS","cantidad":2},{"codigo":"SP039","nombre":"ESTUCHE PLASTICO CON ZIPPER","cantidad":1},{"codigo":"SP059","nombre":"GOMA EN BARRA 20 GR.","cantidad":1},{"codigo":"SP058","nombre":"GOMA BLANCA 8 ONZ.","cantidad":1},{"codigo":"SP060","nombre":"GOMA SILICON 100 ML","cantidad":1},{"codigo":"SP260","nombre":"HOJA DE ACETATO CARTA","cantidad":2},{"codigo":"SP063","nombre":"HOJAS BOND CARTA BLANCO (CIENTO)","cantidad":1},{"codigo":"SP064","nombre":"HOJAS BOND CARTA CON LINEA (CIENTO)","cantidad":1},{"codigo":"SP066","nombre":"HOJAS CARTA 120 GR (CIENTO)","cantidad":1},{"codigo":"SP065","nombre":"HOJAS CARTA CUADRICULA GRANDE (CIENTO)","cantidad":1},{"codigo":"SP070","nombre":"HOJA FOAMY LISO","cantidad":1},{"codigo":"SP072","nombre":"HOJA FOAMY CON TEXTURA","cantidad":1},{"codigo":"SP181","nombre":"JUEGO DE GEOMETRIA MEDIANO REGLA DE 30 CM","cantidad":1},{"codigo":"SP082","nombre":"LAPIZ No. 2","cantidad":1},{"codigo":"SP077","nombre":"LANA EN BOLA","cantidad":1},{"codigo":"SP086","nombre":"MARCADOR DELGADO 12 COLORES","cantidad":1},{"codigo":"SP261","nombre":"MARCADOR GRUESO PUNTA BISELADA 12 COLORES","cantidad":1},{"codigo":"SP088","nombre":"MARCADOR PERMANENTE DELGADO NEGRO SHARPIE","cantidad":2},{"codigo":"SP093","nombre":"MASKING TAPE DE 2 PULGADAS","cantidad":1},{"codigo":"SP094","nombre":"MELODICA","cantidad":1},{"codigo":"SP097","nombre":"MOCHILA DIFERENTES DISEÑOS","cantidad":1},{"codigo":"SP103","nombre":"PAPEL ARIEL COVER BLOCK CARTA","cantidad":1},{"codigo":"SP105","nombre":"PAPEL CHINA PLIEGO COLORES","cantidad":1},{"codigo":"SP265","nombre":"PAPEL DE CHINA CON TEXTURA VISUAL","cantidad":1},{"codigo":"SP276","nombre":"PAQUETE DE FOAMY MOLDEABLE FAST 10G 24 COLORES","cantidad":1},{"codigo":"SP114","nombre":"PINCEL No. 4 PUNTA RENDONDA","cantidad":1},{"codigo":"SP116","nombre":"PINCEL No. 9 PUNTA REDONDA","cantidad":1},{"codigo":"SP112","nombre":"PINCEL No. 10 PUNTA CUADRADA","cantidad":1},{"codigo":"SP113","nombre":"PINCEL No. 4 PUNTA CUADRADA","cantidad":1},{"codigo":"SP118","nombre":"PLASTICINA BARRAS DIFERENTES COLORES - CAJA","cantidad":2},{"codigo":"SP266","nombre":"PLIEGO DE PAPEL ACUARELA","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLORES","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLOR NEGRO","cantidad":1},{"codigo":"SP261","nombre":"PLIEGO DE PAPEL KRAFT GRUESO","cantidad":3},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR AMARILLO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR VERDE","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR ROJO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR AZUL","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR MORADO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR NARANJA","cantidad":1},{"codigo":"SP263","nombre":"PLIEGO DE TEXCOTE FEDRIGONI 210G 72X102 CM BLANCO","cantidad":1},{"codigo":"SP116","nombre":"SACAPUNTAS SENCILLO CON DEPOSITO","cantidad":1},{"codigo":"SP182","nombre":"SEPARADOR PARA CARTAPACIO 3 AGUJEROS","cantidad":1},{"codigo":"SP267","nombre":"SOBRE PLASTICO CON CIERRE OFICIO","cantidad":1},{"codigo":"SP185","nombre":"TEMPERAS DE 12 COLORES","cantidad":1},{"codigo":"SP134","nombre":"TIJERAS DE 8\"","cantidad":1}],"requisitos":["iPAD 64 GB - 8a. GENERACION 10.2 PULGADAS - WIFI - (Mínimo)"]},"6 PRIMARIA":{"titulo":"6 PRIMARIA","libros":[{"codigo":"IS005","nombre":"ROBOTIC LEGO KITS","editorial":"M.C.","formato":"LABORATORIO"},{"codigo":"BK023","nombre":"EJERCICIOS DE CALIGRAFIA 6","editorial":"ALFA EDIC.","formato":"FISICO"},{"codigo":"BK077","nombre":"CIENCIAS SOCIALES 6 CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK015","nombre":"COMUNICACION Y LENGUAJE 6 CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK161","nombre":"FOCUS ON GRAMMAR 1 (4TH EDITION) - WORKBOOK + EBOOK BUNDLE","editorial":"PEARSON","formato":"FISICO / VIRTUAL"},{"codigo":"BK133","nombre":"PHENOMENAL SCIENCE LEVEL 6: STUDENT BOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK178","nombre":"PHENOMENAL SCIENCE LEVEL 6: WORKBOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK042","nombre":"ENVISION 2.0 - NUMERO 7 VOLUMEN 1 Y 2","editorial":"SAVVAS","formato":"FISICO"},{"codigo":"IS002A","nombre":"COMMUNICATION TOOLS / VIRTUAL LEARNING","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS003","nombre":"COMPUTER SOFTWARE","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS008","nombre":"TECHNOLOGY TOOLS","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"BK004","nombre":"ACHIEVE TEENBIZ3000- INGLES/ESPAÑOL","editorial":"ACHIEVE","formato":"DIGITAL"},{"codigo":"BK071F","nombre":"MATIFIC","editorial":"MATIFIC","formato":"DIGITAL"},{"codigo":"BK165F","nombre":"COMPETITIVIDAD DIGITAL CURSO I.A. 6","editorial":"IBERITEC","formato":"DIGITAL"}],"materiales":[{"codigo":"SP253","nombre":"ACUARELAS 12 COLORES","cantidad":1},{"codigo":"SP002","nombre":"AGENDA ESCOLAR MONTANO COLLEGE","cantidad":1},{"codigo":"SP005","nombre":"AUDIFONOS  CON DIADEMA","cantidad":1},{"codigo":"SP254","nombre":"BARRA DE CARBONCILLO","cantidad":1},{"codigo":"SP205","nombre":"BLOCK DOBLE OFICIO 120 GR SIN MARGEN 50 HOJAS","cantidad":1},{"codigo":"SP200","nombre":"BOLIGRAFO AZUL M.C.","cantidad":1},{"codigo":"SP192","nombre":"BOLIGRAFO NEGRO M.C.","cantidad":1},{"codigo":"SP201","nombre":"BOLIGRAFO ROJO M.C.","cantidad":1},{"codigo":"SP255","nombre":"BORRADOR DE CHICLE","cantidad":1},{"codigo":"SP013","nombre":"BORRADOR DE LAPIZ","cantidad":1},{"codigo":"SP256","nombre":"CANVA O LIENZO DE 40 X 50 CM","cantidad":1},{"codigo":"SP173","nombre":"CANDADO DE COMBINACION","cantidad":1},{"codigo":"SP018","nombre":"CARTAPACIO DE 1\" DE 3 AGUJEROS","cantidad":1},{"codigo":"SP019","nombre":"COMPAS","cantidad":1},{"codigo":"SP023","nombre":"CRAYON MADERA 12 COLORES","cantidad":1},{"codigo":"SP257","nombre":"CRAYONES OLEO PASTEL 12 COLORES","cantidad":1},{"codigo":"SP025","nombre":"CUADERNO CUADRICULA CARTA 100 HOJAS","cantidad":2},{"codigo":"SP035","nombre":"CUADERNO DE SOLFA MEDIA CARTA","cantidad":1},{"codigo":"SP026","nombre":"CUADERNO DOBLE LINEA CARTA 100 HOJAS","cantidad":4},{"codigo":"SP039","nombre":"ESTUCHE PLASTICO CON ZIPPER TAMAÑO OFICIO","cantidad":1},{"codigo":"SP138","nombre":"FASTENER PLASTICO","cantidad":5},{"codigo":"SP049","nombre":"FOLDER CARTA  NARANJA","cantidad":1},{"codigo":"SP047","nombre":"FOLDER CARTA AMARILLO","cantidad":1},{"codigo":"SP048","nombre":"FOLDER CARTA AZUL","cantidad":1},{"codigo":"SP050","nombre":"FOLDER CARTA ROJO","cantidad":1},{"codigo":"SP051","nombre":"FOLDER CARTA VERDE","cantidad":1},{"codigo":"SP059","nombre":"GOMA EN BARRA 20 GR.","cantidad":1},{"codigo":"SP058","nombre":"GOMA BLANCA 8 ONZ.","cantidad":1},{"codigo":"SP060","nombre":"GOMA SILICON 100 ML","cantidad":1},{"codigo":"SP260","nombre":"HOJA DE ACETATO CARTA","cantidad":2},{"codigo":"SP063","nombre":"HOJAS BOND CARTA CON LINEAS (CIENTO)","cantidad":1},{"codigo":"SP065","nombre":"HOJAS BOND CARTA CUADRICULA GRANDE (CIENTO)","cantidad":1},{"codigo":"SP063","nombre":"HOJAS BOND CARTA BLANCO (CIENTO)","cantidad":1},{"codigo":"SP070","nombre":"HOJA FOAMY LISO","cantidad":1},{"codigo":"SP072","nombre":"HOJA FOAMY CON TEXTURA","cantidad":1},{"codigo":"SP181","nombre":"JUEGO DE GEOMETRIA MEDIANO REGLA DE 30 CM","cantidad":1},{"codigo":"SP077","nombre":"LANA EN BOLA","cantidad":2},{"codigo":"SP082","nombre":"LAPIZ No. 2","cantidad":1},{"codigo":"SP086","nombre":"MARCADOR DELGADO 12 COLORES","cantidad":1},{"codigo":"SP261","nombre":"MARCADOR GRUESO PUNTA BISELADA 12 COLORES","cantidad":1},{"codigo":"SP088","nombre":"MARCADOR PERMANENTE DELGADO NEGRO SHARPIE","cantidad":1},{"codigo":"SP093","nombre":"MASKING TAPE DE 2 PULGADAS","cantidad":1},{"codigo":"SP094","nombre":"MELODICA","cantidad":1},{"codigo":"SP097","nombre":"MOCHILA DIFERENTES DISEÑOS","cantidad":1},{"codigo":"SP104","nombre":"PAPEL CASCARA DE HUEVO BLOCK CARTA","cantidad":1},{"codigo":"SP103","nombre":"PAPEL ARIEL COVER BLOCK CARTA","cantidad":1},{"codigo":"SP105","nombre":"PAPEL CHINA PLIEGO COLORES","cantidad":1},{"codigo":"SP265","nombre":"PAPEL DE CHINA CON TEXTURA VISUAL","cantidad":1},{"codigo":"SP276","nombre":"PAQUETE DE FOAMY MOLDEABLE FAST 10G 24 COLORES","cantidad":1},{"codigo":"SP114","nombre":"PINCEL No. 4 PUNTA RENDONDA","cantidad":1},{"codigo":"SP116","nombre":"PINCEL No. 9 PUNTA REDONDA","cantidad":1},{"codigo":"SP112","nombre":"PINCEL No. 10 PUNTA CUADRADA","cantidad":1},{"codigo":"SP113","nombre":"PINCEL No. 4 PUNTA CUADRADA","cantidad":1},{"codigo":"SP118","nombre":"PLASTICINA BARRAS DIFERENTES COLORES - CAJA","cantidad":1},{"codigo":"SP266","nombre":"PLIEGO DE PAPEL ACUARELA","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLORES","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLOR NEGRO","cantidad":1},{"codigo":"SP261","nombre":"PLIEGO DE PAPEL KRAFT GRUESO","cantidad":3},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR AMARILLO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR VERDE","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR ROJO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR AZUL","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR MORADO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR NARANJA","cantidad":1},{"codigo":"SP263","nombre":"PLIEGO DE TEXCOTE FEDRIGONI 210G 72X102 CM BLANCO","cantidad":1},{"codigo":"SP126","nombre":"SACAPUNTAS SENCILLO CON DEPOSITO","cantidad":1},{"codigo":"SP182","nombre":"SEPARADOR PARA CARTAPECIO 3 AGUJEROS","cantidad":1},{"codigo":"SP267","nombre":"SOBRE PLASTICO CON CIERRE TAMAÑO OFICIO","cantidad":1},{"codigo":"SP185","nombre":"TEMPERAS DE 12 COLORES","cantidad":1},{"codigo":"SP133","nombre":"TIJERAS DE 8\"","cantidad":1}],"requisitos":["iPAD 64 GB - 8a. GENERACION 10.2 PULGADAS - WIFI - (Mínimo)"]}};
+
+    const state = {
+      checkedLibros: new Set(),
+      checkedMateriales: new Set(),
+      checkedRequisitos: new Set(),
+      history: []
     };
 
-    const STORAGE_RECORDS = "materiales_primaria_records_v2";
-    const STORAGE_CATALOG = "materiales_primaria_catalog_v2";
-    const STORAGE_PREFS = "materiales_primaria_prefs_v2";
+    const el = {
+      teacherName: document.getElementById("teacherName"),
+      studentName: document.getElementById("studentName"),
+      gradeSelect: document.getElementById("gradeSelect"),
+      sectionSelect: document.getElementById("sectionSelect"),
+      checkDate: document.getElementById("checkDate"),
+      currentGradeLabel: document.getElementById("current-grade-label"),
+      librosTbody: document.getElementById("libros-tbody"),
+      materialesTbody: document.getElementById("materiales-tbody"),
+      requisitosBlock: document.getElementById("requisitos-block"),
+      requisitosTbody: document.getElementById("requisitos-tbody"),
+      counterPill: document.getElementById("counter-pill"),
+      progressSummary: document.getElementById("progress-summary"),
+      validationAlert: document.getElementById("validation-alert"),
+      summarySection: document.getElementById("summary-section"),
+      summaryMeta: document.getElementById("summary-meta"),
+      statusContainer: document.getElementById("status-message-container"),
+      broughtList: document.getElementById("brought-list"),
+      historyContainer: document.getElementById("history-container")
+    };
 
-    const DEFAULT_MATERIALS = [
-      "Cuaderno profesional",
-      "Lápiz",
-      "Borrador",
-      "Sacapuntas",
-      "Pegamento en barra",
-      "Colores / Crayones",
-      "Regla",
-      "Folder"
-    ];
+    function setTodayDate() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset();
+      const localDate = new Date(now.getTime() - offset * 60000);
+      el.checkDate.value = localDate.toISOString().split("T")[0];
+    }
 
-    let records = loadJson(STORAGE_RECORDS, {});
-    let catalog = loadJson(STORAGE_CATALOG, DEFAULT_MATERIALS);
-    let prefs = loadJson(STORAGE_PREFS, {
-      bgColor: "#f4f6f9",
-      fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-      titleStyles: ["fmt-bold"],
-      labelStyles: [],
-      studentStyles: []
-    });
+    function formatDisplayDate(isoDate) {
+      if (!isoDate) return "";
+      const parts = isoDate.split("-");
+      if (parts.length !== 3) return isoDate;
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
 
-    const teacherNameInput = document.getElementById("teacherName");
-    const gradeSelect = document.getElementById("gradeSelect");
-    const sectionSelect = document.getElementById("sectionSelect");
-    const studentNameInput = document.getElementById("studentName");
-    const quickSelectStudent = document.getElementById("quickSelectStudent");
-    const studentsDatalist = document.getElementById("studentsDatalist");
-    const materialsContainer = document.getElementById("materialsContainer");
-    const newMaterialInput = document.getElementById("newMaterialInput");
-    const addMaterialBtn = document.getElementById("addMaterialBtn");
-    const form = document.getElementById("materialForm");
-    const exportPdfBtn = document.getElementById("exportPdfBtn");
-    const clearFormBtn = document.getElementById("clearFormBtn");
-    const statusMsg = document.getElementById("statusMsg");
-    const filterGrade = document.getElementById("filterGrade");
-    const filterSection = document.getElementById("filterSection");
-    const groupedStudentsContainer = document.getElementById("groupedStudentsContainer");
-    const bgColorPicker = document.getElementById("bgColorPicker");
-    const fontSelect = document.getElementById("fontSelect");
-    const exportJsonBtn = document.getElementById("exportJsonBtn");
-    const importJsonBtn = document.getElementById("importJsonBtn");
-    const importJsonFile = document.getElementById("importJsonFile");
+    function getCurrentGradeData() {
+      return LISTAS_2027[el.gradeSelect.value] || { libros: [], materiales: [], requisitos: [] };
+    }
 
-    function loadJson(key, fallback) {
-      try {
-        const val = JSON.parse(localStorage.getItem(key));
-        return val ?? fallback;
-      } catch {
-        return fallback;
+    function renderChecklist() {
+      const gradeKey = el.gradeSelect.value;
+      const gradeData = getCurrentGradeData();
+      el.currentGradeLabel.innerHTML = `<u>${escapeHtml(gradeKey)}</u>`;
+
+      state.checkedLibros.clear();
+      state.checkedMateriales.clear();
+      state.checkedRequisitos.clear();
+
+      el.librosTbody.innerHTML = "";
+      gradeData.libros.forEach((item, idx) => {
+        const tr = document.createElement("tr");
+        tr.dataset.type = "libro";
+        tr.dataset.index = idx;
+        tr.innerHTML = `
+          <td class="check-cell">
+            <input type="checkbox" class="item-check" data-type="libro" data-index="${idx}" aria-label="Trajo ${escapeHtml(item.nombre)}" />
+          </td>
+          <td><strong>${escapeHtml(item.codigo)}</strong></td>
+          <td>${escapeHtml(item.nombre)}</td>
+          <td><em>${escapeHtml(item.editorial || "-")}</em></td>
+          <td><span class="badge-format">${escapeHtml(item.formato || "-")}</span></td>
+        `;
+        el.librosTbody.appendChild(tr);
+      });
+
+      el.materialesTbody.innerHTML = "";
+      gradeData.materiales.forEach((item, idx) => {
+        const tr = document.createElement("tr");
+        tr.dataset.type = "material";
+        tr.dataset.index = idx;
+        tr.innerHTML = `
+          <td class="check-cell">
+            <input type="checkbox" class="item-check" data-type="material" data-index="${idx}" aria-label="Trajo ${escapeHtml(item.nombre)}" />
+          </td>
+          <td><strong>${escapeHtml(item.codigo)}</strong></td>
+          <td>${escapeHtml(item.nombre)}</td>
+          <td><strong>${escapeHtml(String(item.cantidad))}</strong></td>
+        `;
+        el.materialesTbody.appendChild(tr);
+      });
+
+      el.requisitosTbody.innerHTML = "";
+      if (gradeData.requisitos && gradeData.requisitos.length > 0) {
+        el.requisitosBlock.style.display = "block";
+        gradeData.requisitos.forEach((req, idx) => {
+          const tr = document.createElement("tr");
+          tr.dataset.type = "requisito";
+          tr.dataset.index = idx;
+          tr.innerHTML = `
+            <td class="check-cell">
+              <input type="checkbox" class="item-check" data-type="requisito" data-index="${idx}" aria-label="Cumple ${escapeHtml(req)}" />
+            </td>
+            <td><em>${escapeHtml(req)}</em></td>
+          `;
+          el.requisitosTbody.appendChild(tr);
+        });
+      } else {
+        el.requisitosBlock.style.display = "none";
       }
+
+      attachCheckboxListeners();
+      updateCounters();
     }
 
-    function saveAll() {
-      localStorage.setItem(STORAGE_RECORDS, JSON.stringify(records));
-      localStorage.setItem(STORAGE_CATALOG, JSON.stringify(catalog));
-      localStorage.setItem(STORAGE_PREFS, JSON.stringify(prefs));
+    function attachCheckboxListeners() {
+      document.querySelectorAll("input.item-check").forEach((chk) => {
+        chk.addEventListener("change", (e) => {
+          const type = e.target.dataset.type;
+          const idx = Number(e.target.dataset.index);
+          const row = e.target.closest("tr");
+
+          const targetSet =
+            type === "libro"
+              ? state.checkedLibros
+              : type === "material"
+              ? state.checkedMateriales
+              : state.checkedRequisitos;
+
+          if (e.target.checked) {
+            targetSet.add(idx);
+            row.classList.add("checked-row");
+          } else {
+            targetSet.delete(idx);
+            row.classList.remove("checked-row");
+          }
+          updateCounters();
+        });
+      });
     }
 
-    function normalizeKey(name, grade = "", section = "") {
-      return `${String(name || "").trim().toLowerCase().replace(/\s+/g, " ")}|${grade}|${section}`;
+    function updateCounters() {
+      const gradeData = getCurrentGradeData();
+      const totalLibros = gradeData.libros.length;
+      const totalMat = gradeData.materiales.length;
+      const totalReq = (gradeData.requisitos || []).length;
+      const totalAll = totalLibros + totalMat + totalReq;
+
+      const broughtLibros = state.checkedLibros.size;
+      const broughtMat = state.checkedMateriales.size;
+      const broughtReq = state.checkedRequisitos.size;
+      const broughtAll = broughtLibros + broughtMat + broughtReq;
+
+      const missingAll = totalAll - broughtAll;
+
+      el.counterPill.innerHTML = `<em>${broughtAll} / ${totalAll} marcados</em>`;
+      el.progressSummary.innerHTML = `
+        <strong>Libros:</strong> ${broughtLibros}/${totalLibros} |
+        <strong>Materiales:</strong> ${broughtMat}/${totalMat}${totalReq ? ` | <strong>Requisito:</strong> ${broughtReq}/${totalReq}` : ""} |
+        <strong>Faltantes:</strong> <u>${missingAll}</u>
+      `;
+    }
+
+    function validateInputs() {
+      const teacher = el.teacherName.value.trim();
+      const student = el.studentName.value.trim();
+      if (!teacher || !student) {
+        el.validationAlert.style.display = "block";
+        el.validationAlert.innerHTML = `
+          <strong><u>Atención:</u></strong> Por favor ingrese el <strong>nombre del maestro</strong> y el <strong>nombre del estudiante</strong> antes de generar la vista final.
+        `;
+        el.validationAlert.scrollIntoView({ behavior: "smooth", block: "center" });
+        return false;
+      }
+      el.validationAlert.style.display = "none";
+      return true;
+    }
+
+    function buildSummary() {
+      if (!validateInputs()) return;
+
+      const gradeKey = el.gradeSelect.value;
+      const gradeData = getCurrentGradeData();
+      const teacher = el.teacherName.value.trim();
+      const student = el.studentName.value.trim();
+      const section = el.sectionSelect.value;
+      const dateFormatted = formatDisplayDate(el.checkDate.value);
+
+      const missingLibros = [];
+      const broughtItems = [];
+      const missingMateriales = [];
+
+      gradeData.libros.forEach((libro, idx) => {
+        if (state.checkedLibros.has(idx)) {
+          broughtItems.push(`<strong>Libro:</strong> ${escapeHtml(libro.nombre)} <em>(${escapeHtml(libro.codigo)})</em>`);
+        } else {
+          missingLibros.push(libro);
+        }
+      });
+
+      gradeData.materiales.forEach((mat, idx) => {
+        if (state.checkedMateriales.has(idx)) {
+          broughtItems.push(`<strong>Material:</strong> ${escapeHtml(mat.nombre)} <em>(Cant. ${escapeHtml(String(mat.cantidad))})</em>`);
+        } else {
+          missingMateriales.push(mat);
+        }
+      });
+
+      (gradeData.requisitos || []).forEach((req, idx) => {
+        if (state.checkedRequisitos.has(idx)) {
+          broughtItems.push(`<strong>Requisito:</strong> <em>${escapeHtml(req)}</em>`);
+        } else {
+          missingMateriales.push({ codigo: "REQ", nombre: req, cantidad: 1, esRequisito: true });
+        }
+      });
+
+      el.summaryMeta.innerHTML = `
+        <div><strong>Estudiante:</strong> <u>${escapeHtml(student)}</u></div>
+        <div><strong>Grado y Sección:</strong> <strong>${escapeHtml(gradeKey)} — Sección ${escapeHtml(section)}</strong></div>
+        <div><strong>Maestro(a):</strong> <em>${escapeHtml(teacher)}</em></div>
+        <div><strong>Fecha:</strong> <u>${escapeHtml(dateFormatted)}</u></div>
+      `;
+
+      if (missingLibros.length === 0 && missingMateriales.length === 0) {
+        el.statusContainer.innerHTML = `
+          <div class="status-complete">
+            <strong><u>¡LISTA COMPLETA!</u></strong> El estudiante <strong>${escapeHtml(student)}</strong> trajo <strong>todos los materiales y libros</strong> correspondientes a <em>${escapeHtml(gradeKey)} (Sección ${escapeHtml(section)})</em>.
+          </div>
+        `;
+      } else {
+        const librosHtml = missingLibros.length
+          ? missingLibros
+              .map(
+                (l) =>
+                  `<li><strong>Falta este libro:</strong> <u>${escapeHtml(l.nombre)}</u> <em>(${escapeHtml(l.codigo)} — ${escapeHtml(l.formato || "FÍSICO")})</em></li>`
+              )
+              .join("")
+          : `<li><em>No faltan libros en este listado.</em></li>`;
+
+        const materialesHtml = missingMateriales.length
+          ? missingMateriales
+              .map((m) =>
+                m.esRequisito
+                  ? `<li><strong>Falta este requisito:</strong> <em>${escapeHtml(m.nombre)}</em></li>`
+                  : `<li><strong>Falta este material:</strong> <u>${escapeHtml(m.nombre)}</u> <em>(Cant.: <strong>${escapeHtml(String(m.cantidad))}</strong> | Cód.: ${escapeHtml(m.codigo)})</em></li>`
+              )
+              .join("")
+          : `<li><em>No faltan materiales en este listado.</em></li>`;
+
+        el.statusContainer.innerHTML = `
+          <div class="status-missing">
+            <div><strong><u>ATENCIÓN — MATERIALES Y/O LIBROS PENDIENTES</u></strong></div>
+            <div style="margin-top: 4px;"><em>El alumno <strong>${escapeHtml(student)}</strong> tiene <strong>${missingLibros.length + missingMateriales.length}</strong> ítem(s) pendiente(s).</em></div>
+            <div class="missing-columns">
+              <div class="missing-panel">
+                <h4><strong><u>Libros Faltantes (${missingLibros.length})</u></strong></h4>
+                <ul>${librosHtml}</ul>
+              </div>
+              <div class="missing-panel">
+                <h4><strong><u>Materiales Faltantes (${missingMateriales.length})</u></strong></h4>
+                <ul>${materialesHtml}</ul>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      el.broughtList.innerHTML = broughtItems.length
+        ? broughtItems.map((txt) => `<li>${txt}</li>`).join("")
+        : `<li><em>Ningún ítem marcado como entregado.</em></li>`;
+
+      el.summarySection.classList.add("active");
+      el.summarySection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function saveCurrentRecord() {
+      if (!validateInputs()) return false;
+      const gradeKey = el.gradeSelect.value;
+      const gradeData = getCurrentGradeData();
+      const missingLibrosCount = gradeData.libros.length - state.checkedLibros.size;
+      const missingMatCount =
+        gradeData.materiales.length -
+        state.checkedMateriales.size +
+        ((gradeData.requisitos || []).length - state.checkedRequisitos.size);
+
+      state.history.unshift({
+        id: Date.now(),
+        student: el.studentName.value.trim(),
+        teacher: el.teacherName.value.trim(),
+        grade: gradeKey,
+        section: el.sectionSelect.value,
+        date: formatDisplayDate(el.checkDate.value),
+        complete: missingLibrosCount === 0 && missingMatCount === 0,
+        missingLibros: missingLibrosCount,
+        missingMat: missingMatCount
+      });
+
+      renderHistory();
+      return true;
+    }
+
+    function renderHistory() {
+      if (!state.history.length) {
+        el.historyContainer.innerHTML = `<p style="color: var(--text-muted); margin: 0;"><em>Aún no se han guardado revisiones de alumnos en esta sesión.</em></p>`;
+        return;
+      }
+
+      el.historyContainer.innerHTML = state.history
+        .map(
+          (rec) => `
+          <div class="history-item">
+            <div>
+              <strong><u>${escapeHtml(rec.student)}</u></strong> — <em>${escapeHtml(rec.grade)} "${escapeHtml(rec.section)}"</em>
+              <span style="color: var(--text-muted);">| Maestro: ${escapeHtml(rec.teacher)} | ${escapeHtml(rec.date)}</span>
+            </div>
+            <div>
+              ${
+                rec.complete
+                  ? `<span style="color: var(--success-text); font-weight: 700;">✔ Completo</span>`
+                  : `<span style="color: var(--warn-text); font-weight: 700;">⚠ Faltan ${rec.missingLibros} libro(s) y ${rec.missingMat} material(es)</span>`
+              }
+            </div>
+          </div>
+        `
+        )
+        .join("");
     }
 
     function escapeHtml(str) {
@@ -623,495 +932,62 @@
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
     }
 
-    function showStatus(msg, isError = false) {
-      statusMsg.textContent = msg;
-      statusMsg.classList.toggle("error", isError);
-    }
-
-    function populateSections(selectEl, grade, placeholderText, selectedVal = "") {
-      selectEl.innerHTML = `<option value="">${placeholderText}</option>`;
-      const list = GRADE_SECTIONS[grade] || [];
-      list.forEach((sec) => {
-        const opt = document.createElement("option");
-        opt.value = sec;
-        opt.textContent = `Sección ${sec}`;
-        if (sec === selectedVal) opt.selected = true;
-        selectEl.appendChild(opt);
-      });
-    }
-
-    function populateFilterSections() {
-      const g = filterGrade.value;
-      const sections = g ? GRADE_SECTIONS[g] || [] : ["A", "B", "C", "D"];
-      const prev = filterSection.value;
-      filterSection.innerHTML = '<option value="">Todas las secciones</option>';
-      sections.forEach((sec) => {
-        const opt = document.createElement("option");
-        opt.value = sec;
-        opt.textContent = `Sección ${sec}`;
-        if (sec === prev) opt.selected = true;
-        filterSection.appendChild(opt);
-      });
-    }
-
-    function applyPrefs() {
-      document.documentElement.style.setProperty("--bg-color", prefs.bgColor || "#f4f6f9");
-      document.documentElement.style.setProperty("--font-family", prefs.fontFamily);
-      bgColorPicker.value = prefs.bgColor || "#f4f6f9";
-      fontSelect.value = prefs.fontFamily;
-
-      const allFormatClasses = ["fmt-bold", "fmt-italic", "fmt-underline"];
-      const mainTitle = document.getElementById("mainTitle");
-      const listHeading = document.getElementById("listHeading");
-      const labels = document.querySelectorAll("label");
-
-      [mainTitle, listHeading].forEach((el) => {
-        allFormatClasses.forEach((c) => el.classList.remove(c));
-        (prefs.titleStyles || []).forEach((c) => el.classList.add(c));
-      });
-
-      labels.forEach((lbl) => {
-        allFormatClasses.forEach((c) => lbl.classList.remove(c));
-        (prefs.labelStyles || []).forEach((c) => lbl.classList.add(c));
-      });
-
-      allFormatClasses.forEach((c) => studentNameInput.classList.remove(c));
-      (prefs.studentStyles || []).forEach((c) => studentNameInput.classList.add(c));
-
-      document.querySelectorAll(".fmt-btn").forEach((btn) => {
-        const st = btn.dataset.style;
-        const target = btn.dataset.target;
-        const group = btn.dataset.targetGroup;
-        let active = false;
-        if (target === "mainTitle") active = (prefs.titleStyles || []).includes(st);
-        if (group === "labels") active = (prefs.labelStyles || []).includes(st);
-        if (target === "studentName") active = (prefs.studentStyles || []).includes(st);
-        btn.classList.toggle("active", active);
-      });
-    }
-
-    function toggleStyleList(listName, styleClass) {
-      const arr = prefs[listName] || [];
-      if (arr.includes(styleClass)) {
-        prefs[listName] = arr.filter((x) => x !== styleClass);
-      } else {
-        prefs[listName] = [...arr, styleClass];
-      }
-      saveAll();
-      applyPrefs();
-    }
-
-    document.querySelectorAll(".fmt-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const st = btn.dataset.style;
-        if (btn.dataset.target === "mainTitle") toggleStyleList("titleStyles", st);
-        if (btn.dataset.targetGroup === "labels") toggleStyleList("labelStyles", st);
-        if (btn.dataset.target === "studentName") toggleStyleList("studentStyles", st);
-      });
+    el.gradeSelect.addEventListener("change", () => {
+      renderChecklist();
+      el.summarySection.classList.remove("active");
     });
 
-    bgColorPicker.addEventListener("input", () => {
-      prefs.bgColor = bgColorPicker.value;
-      saveAll();
-      applyPrefs();
-    });
-
-    fontSelect.addEventListener("change", () => {
-      prefs.fontFamily = fontSelect.value;
-      saveAll();
-      applyPrefs();
-    });
-
-    function getAllMaterialNames(studentCheckedMap = {}) {
-      return Array.from(new Set([...catalog, ...Object.keys(studentCheckedMap)]));
-    }
-
-    function getCurrentCheckedMap() {
-      const map = {};
-      materialsContainer.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
-        map[cb.dataset.material] = cb.checked;
-      });
-      return map;
-    }
-
-    function renderMaterials(checkedMap = {}) {
-      const names = getAllMaterialNames(checkedMap);
-      materialsContainer.innerHTML = "";
-
-      names.forEach((matName, idx) => {
-        const id = `mat_${idx}`;
-        const isChecked = Boolean(checkedMap[matName]);
-        const wrapper = document.createElement("label");
-        wrapper.className = `material-item ${isChecked ? "checked" : ""}`;
-        wrapper.setAttribute("for", id);
-        (prefs.labelStyles || []).forEach((c) => wrapper.classList.add(c));
-
-        const checkbox = document.createElement("input");
-        checkbox.type = "checkbox";
-        checkbox.id = id;
-        checkbox.dataset.material = matName;
-        checkbox.checked = isChecked;
-
-        const span = document.createElement("span");
-        span.className = "mat-name";
-        span.textContent = matName;
-
-        const badge = document.createElement("span");
-        badge.className = "mat-badge";
-        badge.textContent = isChecked ? "Sí lo trajo" : "No lo trajo";
-
-        checkbox.addEventListener("change", () => {
-          wrapper.classList.toggle("checked", checkbox.checked);
-          badge.textContent = checkbox.checked ? "Sí lo trajo" : "No lo trajo";
-        });
-
-        const removeBtn = document.createElement("button");
-        removeBtn.type = "button";
-        removeBtn.className = "btn-remove-mat";
-        removeBtn.title = "Quitar de la lista";
-        removeBtn.textContent = "×";
-        removeBtn.addEventListener("click", (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          catalog = catalog.filter((item) => item !== matName);
-          saveAll();
-          renderMaterials(getCurrentCheckedMap());
-        });
-
-        wrapper.appendChild(checkbox);
-        wrapper.appendChild(span);
-        wrapper.appendChild(badge);
-        wrapper.appendChild(removeBtn);
-        materialsContainer.appendChild(wrapper);
-      });
-    }
-
-    function refreshSelectors() {
-      const entries = Object.values(records).sort((a, b) =>
-        a.name.localeCompare(b.name, "es", { sensitivity: "base" })
-      );
-
-      studentsDatalist.innerHTML = "";
-      quickSelectStudent.innerHTML = '<option value="">-- Nuevo alumno --</option>';
-
-      entries.forEach((rec) => {
-        const opt1 = document.createElement("option");
-        opt1.value = rec.name;
-        studentsDatalist.appendChild(opt1);
-
-        const opt2 = document.createElement("option");
-        opt2.value = rec.key;
-        opt2.textContent = `${rec.name} (${rec.grade} - ${rec.section})`;
-        quickSelectStudent.appendChild(opt2);
-      });
-    }
-
-    function renderGroupedList() {
-      const gFilter = filterGrade.value;
-      const sFilter = filterSection.value;
-      const gradesToShow = gFilter ? [gFilter] : Object.keys(GRADE_SECTIONS);
-      const allRecords = Object.values(records);
-
-      groupedStudentsContainer.innerHTML = "";
-
-      gradesToShow.forEach((grade) => {
-        const sections = sFilter
-          ? (GRADE_SECTIONS[grade] || []).filter((s) => s === sFilter)
-          : GRADE_SECTIONS[grade] || [];
-
-        if (!sections.length) return;
-
-        const gradeBlock = document.createElement("div");
-        gradeBlock.style.marginBottom = "14px";
-
-        const gradeTitle = document.createElement("div");
-        gradeTitle.innerHTML = `<strong>${escapeHtml(grade)}</strong>`;
-        gradeTitle.style.marginBottom = "8px";
-        gradeBlock.appendChild(gradeTitle);
-
-        sections.forEach((sec) => {
-          const matching = allRecords
-            .filter((r) => r.grade === grade && r.section === sec)
-            .sort((a, b) => a.name.localeCompare(b.name, "es", { sensitivity: "base" }));
-
-          const secBox = document.createElement("div");
-          secBox.style.border = "1px solid var(--border)";
-          secBox.style.borderRadius = "8px";
-          secBox.style.padding = "10px 12px";
-          secBox.style.marginBottom = "8px";
-          secBox.style.background = "#fafafa";
-
-          secBox.innerHTML = `<div class="saved-meta" style="margin-bottom:6px;"><strong>Sección ${escapeHtml(sec)}</strong> (${matching.length} alumno${matching.length === 1 ? "" : "s"})</div>`;
-
-          if (!matching.length) {
-            secBox.innerHTML += `<div class="saved-meta">Sin alumnos registrados en esta sección.</div>`;
-          } else {
-            matching.forEach((rec) => {
-              const allMats = getAllMaterialNames(rec.materials);
-              const broughtList = allMats.filter((m) => Boolean(rec.materials?.[m]));
-              const missingList = allMats.filter((m) => !Boolean(rec.materials?.[m]));
-
-              const row = document.createElement("div");
-              row.className = "saved-item";
-              row.style.marginTop = "6px";
-
-              row.innerHTML = `
-                <div>
-                  <strong>${escapeHtml(rec.name)}</strong>
-                  <div class="saved-meta">
-                    Maestro: ${escapeHtml(rec.teacher || "Sin especificar")} · Trajo: ${broughtList.length}/${allMats.length} · Actualizado: ${escapeHtml(rec.updatedLabel || "")}
-                  </div>
-                  <div class="saved-meta">
-                    <strong>Sí lo trajo:</strong> ${broughtList.length ? escapeHtml(broughtList.join(", ")) : "Ninguno"}
-                  </div>
-                  <div class="saved-meta">
-                    <strong>No lo trajo:</strong> ${missingList.length ? escapeHtml(missingList.join(", ")) : "Ninguno"}
-                  </div>
-                </div>
-              `;
-
-              const btns = document.createElement("div");
-              btns.className = "row";
-
-              const loadBtn = document.createElement("button");
-              loadBtn.type = "button";
-              loadBtn.className = "action-btn btn-secondary";
-              loadBtn.textContent = "Cargar / Actualizar";
-              loadBtn.addEventListener("click", () => loadStudentIntoForm(rec.key));
-
-              const pdfBtn = document.createElement("button");
-              pdfBtn.type = "button";
-              pdfBtn.className = "action-btn btn-success";
-              pdfBtn.textContent = "PDF";
-              pdfBtn.addEventListener("click", () => {
-                loadStudentIntoForm(rec.key);
-                generatePdfForCurrent();
-              });
-
-              const delBtn = document.createElement("button");
-              delBtn.type = "button";
-              delBtn.className = "action-btn btn-danger-outline";
-              delBtn.textContent = "Eliminar";
-              delBtn.addEventListener("click", () => {
-                delete records[rec.key];
-                saveAll();
-                refreshSelectors();
-                renderGroupedList();
-                showStatus(`Se eliminó el registro de ${rec.name}.`);
-              });
-
-              btns.appendChild(loadBtn);
-              btns.appendChild(pdfBtn);
-              btns.appendChild(delBtn);
-              row.appendChild(btns);
-              secBox.appendChild(row);
-            });
-          }
-
-          gradeBlock.appendChild(secBox);
-        });
-
-        groupedStudentsContainer.appendChild(gradeBlock);
-      });
-    }
-
-    function loadStudentIntoForm(key) {
-      const rec = records[key];
-      if (!rec) return;
-      teacherNameInput.value = rec.teacher || "";
-      gradeSelect.value = rec.grade || "";
-      populateSections(sectionSelect, rec.grade, "-- Selecciona una sección --", rec.section || "");
-      studentNameInput.value = rec.name;
-      quickSelectStudent.value = key;
-      renderMaterials(rec.materials || {});
-      showStatus(`Cargado: ${rec.name} (${rec.grade} - Sección ${rec.section}).`);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function saveCurrentRecord() {
-      const teacher = teacherNameInput.value.trim().replace(/\s+/g, " ");
-      const grade = gradeSelect.value;
-      const section = sectionSelect.value;
-      const name = studentNameInput.value.trim().replace(/\s+/g, " ");
-
-      if (!grade) {
-        showStatus("Selecciona un grado.", true);
-        gradeSelect.focus();
-        return null;
-      }
-      if (!section) {
-        showStatus("Selecciona una sección.", true);
-        sectionSelect.focus();
-        return null;
-      }
-      if (!name) {
-        showStatus("Escribe el nombre del alumno.", true);
-        studentNameInput.focus();
-        return null;
-      }
-
-      const key = normalizeKey(name, grade, section);
-      const checkedMap = getCurrentCheckedMap();
-      const now = new Date();
-
-      const record = {
-        key,
-        teacher,
-        name,
-        grade,
-        section,
-        materials: checkedMap,
-        updatedAt: now.toISOString(),
-        updatedLabel: now.toLocaleString("es-MX", {
-          dateStyle: "medium",
-          timeStyle: "short"
-        })
-      };
-
-      records[key] = record;
-      saveAll();
-      refreshSelectors();
-      renderGroupedList();
-      showStatus(`Guardado/actualizado: ${name} (${grade} - Sección ${section}).`);
-      return record;
-    }
-
-    function generatePdfForCurrent() {
-      const saved = saveCurrentRecord();
-      if (!saved) return;
-
-      const checkedMap = getCurrentCheckedMap();
-      const allMaterials = getAllMaterialNames(checkedMap);
-
-      document.getElementById("pdfTeacherName").textContent = saved.teacher || "Sin especificar";
-      document.getElementById("pdfStudentName").textContent = saved.name;
-      document.getElementById("pdfGradeSection").textContent = `${saved.grade} — Sección ${saved.section}`;
-      document.getElementById("pdfUpdatedAt").textContent = saved.updatedLabel;
-
-      const tbody = document.getElementById("pdfMaterialsBody");
-      tbody.innerHTML = "";
-
-      allMaterials.forEach((mat) => {
-        const brought = Boolean(checkedMap[mat]);
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td>${escapeHtml(mat)}</td>
-          <td>${brought ? "Sí lo trajo" : "No lo trajo"}</td>
-        `;
-        tbody.appendChild(tr);
-      });
-
-      window.print();
-    }
-
-    gradeSelect.addEventListener("change", () => {
-      populateSections(sectionSelect, gradeSelect.value, "-- Selecciona una sección --");
-    });
-
-    filterGrade.addEventListener("change", () => {
-      populateFilterSections();
-      renderGroupedList();
-    });
-
-    filterSection.addEventListener("change", renderGroupedList);
-
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      saveCurrentRecord();
-    });
-
-    addMaterialBtn.addEventListener("click", () => {
-      const mat = newMaterialInput.value.trim().replace(/\s+/g, " ");
-      if (!mat) return;
-      const currentChecked = getCurrentCheckedMap();
-      currentChecked[mat] = true;
-      if (!catalog.some((item) => item.toLowerCase() === mat.toLowerCase())) {
-        catalog.push(mat);
-      }
-      saveAll();
-      renderMaterials(currentChecked);
-      newMaterialInput.value = "";
-      newMaterialInput.focus();
-    });
-
-    newMaterialInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        addMaterialBtn.click();
-      }
-    });
-
-    quickSelectStudent.addEventListener("change", () => {
-      const key = quickSelectStudent.value;
-      if (key && records[key]) {
-        loadStudentIntoForm(key);
-      }
-    });
-
-    exportPdfBtn.addEventListener("click", generatePdfForCurrent);
-
-    clearFormBtn.addEventListener("click", () => {
-      teacherNameInput.value = "";
-      gradeSelect.value = "";
-      populateSections(sectionSelect, "", "-- Selecciona una sección --");
-      studentNameInput.value = "";
-      quickSelectStudent.value = "";
-      renderMaterials({});
-      showStatus("");
-    });
-
-    exportJsonBtn.addEventListener("click", () => {
-      const payload = JSON.stringify({ records, catalog, prefs }, null, 2);
-      const blob = new Blob([payload], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `materiales-primaria-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    importJsonBtn.addEventListener("click", () => importJsonFile.click());
-
-    importJsonFile.addEventListener("change", (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          if (parsed.records && typeof parsed.records === "object") {
-            records = { ...records, ...parsed.records };
-          }
-          if (Array.isArray(parsed.catalog)) {
-            catalog = Array.from(new Set([...catalog, ...parsed.catalog]));
-          }
-          if (parsed.prefs && typeof parsed.prefs === "object") {
-            prefs = { ...prefs, ...parsed.prefs };
-          }
-          saveAll();
-          applyPrefs();
-          renderMaterials(getCurrentCheckedMap());
-          refreshSelectors();
-          renderGroupedList();
-          showStatus("Respaldo importado correctamente.");
-        } catch {
-          showStatus("El archivo seleccionado no es un JSON válido.", true);
+    document.getElementById("btnCheckAll").addEventListener("click", () => {
+      document.querySelectorAll("input.item-check").forEach((chk) => {
+        if (!chk.checked) {
+          chk.checked = true;
+          chk.dispatchEvent(new Event("change"));
         }
-        importJsonFile.value = "";
-      };
-      reader.readAsText(file);
+      });
     });
 
-    populateSections(sectionSelect, "", "-- Selecciona una sección --");
-    populateFilterSections();
-    applyPrefs();
-    renderMaterials({});
-    refreshSelectors();
-    renderGroupedList();
+    document.getElementById("btnUncheckAll").addEventListener("click", () => {
+      document.querySelectorAll("input.item-check").forEach((chk) => {
+        if (chk.checked) {
+          chk.checked = false;
+          chk.dispatchEvent(new Event("change"));
+        }
+      });
+    });
+
+    document.getElementById("btnShowSummary").addEventListener("click", buildSummary);
+    document.getElementById("btnShowSummaryBottom").addEventListener("click", buildSummary);
+
+    document.getElementById("btnBackToEdit").addEventListener("click", () => {
+      el.summarySection.classList.remove("active");
+      document.getElementById("checklist-section").scrollIntoView({ behavior: "smooth" });
+    });
+
+    document.getElementById("btnDownloadPdf").addEventListener("click", () => {
+      window.print();
+    });
+
+    document.getElementById("btnSaveAndNext").addEventListener("click", () => {
+      if (saveCurrentRecord()) {
+        el.studentName.value = "";
+        el.summarySection.classList.remove("active");
+        renderChecklist();
+        el.studentName.focus();
+        document.getElementById("datos-section").scrollIntoView({ behavior: "smooth" });
+      }
+    });
+
+    document.getElementById("btnClearHistory").addEventListener("click", () => {
+      state.history = [];
+      renderHistory();
+    });
+
+    setTodayDate();
+    renderChecklist();
   </script>
 </body>
 </html>
