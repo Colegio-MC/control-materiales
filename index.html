@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control de Materiales por Grado y Sección</title>
+  <style>
+    :root {
+      --bg-color: #f4f6f9;
+      --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --card: #ffffff;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --success: #15803d;
+      --danger: #b91c1c;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #d1d5db;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-family);
+      background-color: var(--bg-color);
+      color: var(--text);
+      padding: 20px;
+    }
+
+    .fmt-bold {
+      font-weight: 700 !important;
+    }
+    .fmt-italic {
+      font-style: italic !important;
+    }
+    .fmt-underline {
+      text-decoration: underline !important;
+    }
+
+    .container {
+      max-width: 940px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.5rem;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .field {
+      flex: 1;
+      min-width: 210px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      outline: 2px solid rgba(29, 78, 216, 0.25);
+      border-color: var(--primary);
+    }
+
+    input[type="color"] {
+      width: 48px;
+      height: 38px;
+      padding: 2px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .style-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .style-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .style-group-title {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .fmt-btn {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 0.9rem;
+      cursor: pointer;
+      min-width: 34px;
+    }
+
+    .fmt-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .materials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .material-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fafafa;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .material-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .material-item span {
+      flex: 1;
+      font-size: 0.95rem;
+    }
+
+    .btn-remove-mat {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1.05rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .btn-remove-mat:hover {
+      color: var(--danger);
+      background: #fee2e2;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    button.action-btn {
+      padding: 11px 16px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-success:hover {
+      background: #166534;
+    }
+
+    .btn-secondary {
+      background: #f3f4f6;
+      color: var(--text);
+      border-color: var(--border) !important;
+    }
+
+    .btn-secondary:hover {
+      background: #e5e7eb;
+    }
+
+    .btn-danger-outline {
+      background: #fff;
+      color: var(--danger);
+      border-color: #fca5a5 !important;
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: var(--success);
+      min-height: 22px;
+      font-weight: 600;
+    }
+
+    .status.error {
+      color: var(--danger);
+    }
+
+    .saved-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .saved-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fcfcfd;
+      flex-wrap: wrap;
+    }
+
+    .saved-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .pdf-sheet {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #fff !important;
+        padding: 0;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .pdf-sheet {
+        display: block;
+        padding: 16px;
+      }
+
+      .pdf-header {
+        border-bottom: 2px solid #111827;
+        padding-bottom: 10px;
+        margin-bottom: 18px;
+      }
+
+      .pdf-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+      }
+
+      .pdf-table th,
+      .pdf-table td {
+        border: 1px solid #9ca3af;
+        padding: 8px 10px;
+        text-align: left;
+        font-size: 0.95rem;
+      }
+
+      .pdf-table th {
+        background: #f3f4f6;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container no-print">
+    <div class="card">
+      <h1 id="mainTitle" class="fmt-bold">Control de Materiales por Grado y Sección</h1>
+      <p id="mainSubtitle" class="subtitle">
+        Selecciona grado y sección, escribe el nombre del alumno, marca materiales y genera PDF o actualiza después.
+      </p>
+
+      <div class="style-toolbar">
+        <div class="style-group">
+          <span class="style-group-title">Fondo:</span>
+          <input type="color" id="bgColorPicker" value="#f4f6f9" title="Color de fondo" />
+        </div>
+
+        <div class="style-group">
+          <span class="style-group-title">Tipografía:</span>
+          <select id="fontSelect" style="width: auto; padding: 6px 10px; font-size: 0.88rem;">
+            <option value='system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif'>Sistema (Sans)</option>
+            <option value='Georgia, Cambria, "Times New Roman", Times, serif'>Serif (Clásica)</option>
+            <option value='"Courier New", Courier, monospace'>Monospace</option>
+            <option value='"Trebuchet MS", Helvetica, sans-serif'>Trebuchet</option>
+            <option value='Verdana, Geneva, sans-serif'>Verdana</option>
+          </select>
+        </div>
+
+        <div class="style-group">
+          <span class="style-group-title">Título:</span>
+          <button type="button" class="fmt-btn active" data-target="mainTitle" data-style="fmt-bold"><strong>N</strong></button>
+          <button type="button" class="fmt-btn" data-target="mainTitle" data-style="fmt-italic"><em>K</em></button>
+          <button type="button" class="fmt-btn" data-target="mainTitle" data-style="fmt-underline"><u>S</u></button>
+        </div>
+
+        <div class="style-group">
+          <span class="style-group-title">Etiquetas:</span>
+          <button type="button" class="fmt-btn" data-target-group="labels" data-style="fmt-bold"><strong>N</strong></button>
+          <button type="button" class="fmt-btn" data-target-group="labels" data-style="fmt-italic"><em>K</em></button>
+          <button type="button" class="fmt-btn" data-target-group="labels" data-style="fmt-underline"><u>S</u></button>
+        </div>
+
+        <div class="style-group">
+          <span class="style-group-title">Alumno:</span>
+          <button type="button" class="fmt-btn" data-target="studentName" data-style="fmt-bold"><strong>N</strong></button>
+          <button type="button" class="fmt-btn" data-target="studentName" data-style="fmt-italic"><em>K</em></button>
+          <button type="button" class="fmt-btn" data-target="studentName" data-style="fmt-underline"><u>S</u></button>
+        </div>
+      </div>
+    </div>
+
+    <form id="materialForm" class="card">
+      <div class="row">
+        <div class="field">
+          <label id="lblGrade" for="gradeSelect">Grado</label>
+          <select id="gradeSelect" required>
+            <option value="">-- Selecciona un grado --</option>
+            <option value="Primero Primaria">Primero Primaria</option>
+            <option value="Segundo Primaria">Segundo Primaria</option>
+            <option value="Tercero Primaria">Tercero Primaria</option>
+            <option value="Cuarto Primaria">Cuarto Primaria</option>
+            <option value="Quinto Primaria">Quinto Primaria</option>
+            <option value="Sexto Primaria">Sexto Primaria</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label id="lblSection" for="sectionSelect">Sección</label>
+          <select id="sectionSelect" required>
+            <option value="">-- Selecciona una sección --</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top: 14px;">
+        <div class="field">
+          <label id="lblStudent" for="studentName">Nombre del alumno</label>
+          <input
+            type="text"
+            id="studentName"
+            list="studentsDatalist"
+            placeholder="Ej. Ana Lucía Morales"
+            autocomplete="off"
+            required
+          />
+          <datalist id="studentsDatalist"></datalist>
+        </div>
+
+        <div class="field">
+          <label id="lblQuickSelect" for="quickSelectStudent">Seleccionar alumno guardado para actualizar</label>
+          <select id="quickSelectStudent">
+            <option value="">-- Nuevo alumno --</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top: 18px;">
+        <label id="lblMaterials">Materiales</label>
+        <div id="materialsContainer" class="materials-grid"></div>
+      </div>
+
+      <div class="row" style="margin-top: 14px;">
+        <div class="field">
+          <input
+            type="text"
+            id="newMaterialInput"
+            placeholder="Agregar otro material (ej. Tijeras, Compás...)"
+          />
+        </div>
+        <button type="button" id="addMaterialBtn" class="action-btn btn-secondary">+ Agregar material</button>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="action-btn btn-primary">Guardar / Actualizar registro</button>
+        <button type="button" id="exportPdfBtn" class="action-btn btn-success">Descargar / Imprimir PDF</button>
+        <button type="button" id="clearFormBtn" class="action-btn btn-secondary">Limpiar formulario</button>
+      </div>
+
+      <div id="statusMsg" class="status" role="status"></div>
+    </form>
+
+    <div class="card">
+      <div class="row" style="justify-content: space-between; margin-bottom: 10px;">
+        <div>
+          <h2 id="listHeading" class="fmt-bold">Listado por Grado y Sección</h2>
+          <p class="subtitle">Filtra por grado o sección para revisar o actualizar cualquier alumno.</p>
+        </div>
+        <div class="row">
+          <button type="button" id="exportJsonBtn" class="action-btn btn-secondary">Respaldo (.json)</button>
+          <button type="button" id="importJsonBtn" class="action-btn btn-secondary">Importar</button>
+          <input type="file" id="importJsonFile" accept="application/json" style="display: none;" />
+        </div>
+      </div>
+
+      <div class="row" style="margin-bottom: 12px;">
+        <div class="field">
+          <label id="lblFilterGrade" for="filterGrade">Filtrar por grado</label>
+          <select id="filterGrade">
+            <option value="">Todos los grados</option>
+            <option value="Primero Primaria">Primero Primaria</option>
+            <option value="Segundo Primaria">Segundo Primaria</option>
+            <option value="Tercero Primaria">Tercero Primaria</option>
+            <option value="Cuarto Primaria">Cuarto Primaria</option>
+            <option value="Quinto Primaria">Quinto Primaria</option>
+            <option value="Sexto Primaria">Sexto Primaria</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label id="lblFilterSection" for="filterSection">Filtrar por sección</label>
+          <select id="filterSection">
+            <option value="">Todas las secciones</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="groupedStudentsContainer" class="saved-list"></div>
+    </div>
+  </div>
+
+  <section id="pdfSheet" class="pdf-sheet" aria-hidden="true">
+    <div class="pdf-header">
+      <h1>Comprobante de Entrega de Materiales</h1>
+      <p><strong>Alumno:</strong> <span id="pdfStudentName"></span></p>
+      <p><strong>Grado y Sección:</strong> <span id="pdfGradeSection"></span></p>
+      <p><strong>Última actualización:</strong> <span id="pdfUpdatedAt"></span></p>
+    </div>
+    <table class="pdf-table">
+      <thead>
+        <tr>
+          <th>Material</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody id="pdfMaterialsBody"></tbody>
+    </table>
+  </section>
+
+  <script>
+    const GRADE_SECTIONS = {
+      "Primero Primaria": ["A", "B", "C"],
+      "Segundo Primaria": ["A", "B", "C"],
+      "Tercero Primaria": ["A", "B", "C"],
+      "Cuarto Primaria": ["A", "B", "C"],
+      "Quinto Primaria": ["A", "B", "C", "D"],
+      "Sexto Primaria": ["A", "B", "C"]
+    };
+
+    const STORAGE_RECORDS = "materiales_primaria_records_v1";
+    const STORAGE_CATALOG = "materiales_primaria_catalog_v1";
+    const STORAGE_PREFS = "materiales_primaria_prefs_v1";
+
+    const DEFAULT_MATERIALS = [
+      "Cuaderno profesional",
+      "Lápiz",
+      "Borrador",
+      "Sacapuntas",
+      "Pegamento en barra",
+      "Colores / Crayones",
+      "Regla",
+      "Folder"
+    ];
+
+    let records = loadJson(STORAGE_RECORDS, {});
+    let catalog = loadJson(STORAGE_CATALOG, DEFAULT_MATERIALS);
+    let prefs = loadJson(STORAGE_PREFS, {
+      bgColor: "#f4f6f9",
+      fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+      titleStyles: ["fmt-bold"],
+      labelStyles: [],
+      studentStyles: []
+    });
+
+    const gradeSelect = document.getElementById("gradeSelect");
+    const sectionSelect = document.getElementById("sectionSelect");
+    const studentNameInput = document.getElementById("studentName");
+    const quickSelectStudent = document.getElementById("quickSelectStudent");
+    const studentsDatalist = document.getElementById("studentsDatalist");
+    const materialsContainer = document.getElementById("materialsContainer");
+    const newMaterialInput = document.getElementById("newMaterialInput");
+    const addMaterialBtn = document.getElementById("addMaterialBtn");
+    const form = document.getElementById("materialForm");
+    const exportPdfBtn = document.getElementById("exportPdfBtn");
+    const clearFormBtn = document.getElementById("clearFormBtn");
+    const statusMsg = document.getElementById("statusMsg");
+    const filterGrade = document.getElementById("filterGrade");
+    const filterSection = document.getElementById("filterSection");
+    const groupedStudentsContainer = document.getElementById("groupedStudentsContainer");
+    const bgColorPicker = document.getElementById("bgColorPicker");
+    const fontSelect = document.getElementById("fontSelect");
+    const exportJsonBtn = document.getElementById("exportJsonBtn");
+    const importJsonBtn = document.getElementById("importJsonBtn");
+    const importJsonFile = document.getElementById("importJsonFile");
+
+    function loadJson(key, fallback) {
+      try {
+        const val = JSON.parse(localStorage.getItem(key));
+        return val ?? fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveAll() {
+      localStorage.setItem(STORAGE_RECORDS, JSON.stringify(records));
+      localStorage.setItem(STORAGE_CATALOG, JSON.stringify(catalog));
+      localStorage.setItem(STORAGE_PREFS, JSON.stringify(prefs));
+    }
+
+    function normalizeKey(name, grade = "", section = "") {
+      return `${String(name || "").trim().toLowerCase().replace(/\s+/g, " ")}|${grade}|${section}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showStatus(msg, isError = false) {
+      statusMsg.textContent = msg;
+      statusMsg.classList.toggle("error", isError);
+    }
+
+    function populateSections(selectEl, grade, placeholderText, selectedVal = "") {
+      selectEl.innerHTML = `<option value="">${placeholderText}</option>`;
+      const list = GRADE_SECTIONS[grade] || [];
+      list.forEach((sec) => {
+        const opt = document.createElement("option");
+        opt.value = sec;
+        opt.textContent = `Sección ${sec}`;
+        if (sec === selectedVal) opt.selected = true;
+        selectEl.appendChild(opt);
+      });
+    }
+
+    function populateFilterSections() {
+      const g = filterGrade.value;
+      const sections = g ? GRADE_SECTIONS[g] || [] : ["A", "B", "C", "D"];
+      const prev = filterSection.value;
+      filterSection.innerHTML = '<option value="">Todas las secciones</option>';
+      sections.forEach((sec) => {
+        const opt = document.createElement("option");
+        opt.value = sec;
+        opt.textContent = `Sección ${sec}`;
+        if (sec === prev) opt.selected = true;
+        filterSection.appendChild(opt);
+      });
+    }
+
+    function applyPrefs() {
+      document.documentElement.style.setProperty("--bg-color", prefs.bgColor || "#f4f6f9");
+      document.documentElement.style.setProperty("--font-family", prefs.fontFamily);
+      bgColorPicker.value = prefs.bgColor || "#f4f6f9";
+      fontSelect.value = prefs.fontFamily;
+
+      const allFormatClasses = ["fmt-bold", "fmt-italic", "fmt-underline"];
+      const mainTitle = document.getElementById("mainTitle");
+      const listHeading = document.getElementById("listHeading");
+      const labels = document.querySelectorAll("label");
+
+      [mainTitle, listHeading].forEach((el) => {
+        allFormatClasses.forEach((c) => el.classList.remove(c));
+        (prefs.titleStyles || []).forEach((c) => el.classList.add(c));
+      });
+
+      labels.forEach((lbl) => {
+        allFormatClasses.forEach((c) => lbl.classList.remove(c));
+        (prefs.labelStyles || []).forEach((c) => lbl.classList.add(c));
+      });
+
+      allFormatClasses.forEach((c) => studentNameInput.classList.remove(c));
+      (prefs.studentStyles || []).forEach((c) => studentNameInput.classList.add(c));
+
+      document.querySelectorAll(".fmt-btn").forEach((btn) => {
+        const st = btn.dataset.style;
+        const target = btn.dataset.target;
+        const group = btn.dataset.targetGroup;
+        let active = false;
+        if (target === "mainTitle") active = (prefs.titleStyles || []).includes(st);
+        if (group === "labels") active = (prefs.labelStyles || []).includes(st);
+        if (target === "studentName") active = (prefs.studentStyles || []).includes(st);
+        btn.classList.toggle("active", active);
+      });
+    }
+
+    function toggleStyleList(listName, styleClass) {
+      const arr = prefs[listName] || [];
+      if (arr.includes(styleClass)) {
+        prefs[listName] = arr.filter((x) => x !== styleClass);
+      } else {
+        prefs[listName] = [...arr, styleClass];
+      }
+      saveAll();
+      applyPrefs();
+    }
+
+    document.querySelectorAll(".fmt-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const st = btn.dataset.style;
+        if (btn.dataset.target === "mainTitle") toggleStyleList("titleStyles", st);
+        if (btn.dataset.targetGroup === "labels") toggleStyleList("labelStyles", st);
+        if (btn.dataset.target === "studentName") toggleStyleList("studentStyles", st);
+      });
+    });
+
+    bgColorPicker.addEventListener("input", () => {
+      prefs.bgColor = bgColorPicker.value;
+      saveAll();
+      applyPrefs();
+    });
+
+    fontSelect.addEventListener("change", () => {
+      prefs.fontFamily = fontSelect.value;
+      saveAll();
+      applyPrefs();
+    });
+
+    function getAllMaterialNames(studentCheckedMap = {}) {
+      return Array.from(new Set([...catalog, ...Object.keys(studentCheckedMap)]));
+    }
+
+    function getCurrentCheckedMap() {
+      const map = {};
+      materialsContainer.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+        map[cb.dataset.material] = cb.checked;
+      });
+      return map;
+    }
+
+    function renderMaterials(checkedMap = {}) {
+      const names = getAllMaterialNames(checkedMap);
+      materialsContainer.innerHTML = "";
+
+      names.forEach((matName, idx) => {
+        const id = `mat_${idx}`;
+        const wrapper = document.createElement("label");
+        wrapper.className = "material-item";
+        wrapper.setAttribute("for", id);
+        (prefs.labelStyles || []).forEach((c) => wrapper.classList.add(c));
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.id = id;
+        checkbox.dataset.material = matName;
+        checkbox.checked = Boolean(checkedMap[matName]);
+
+        const span = document.createElement("span");
+        span.textContent = matName;
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "btn-remove-mat";
+        removeBtn.title = "Quitar de la lista";
+        removeBtn.textContent = "×";
+        removeBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          catalog = catalog.filter((item) => item !== matName);
+          saveAll();
+          renderMaterials(getCurrentCheckedMap());
+        });
+
+        wrapper.appendChild(checkbox);
+        wrapper.appendChild(span);
+        wrapper.appendChild(removeBtn);
+        materialsContainer.appendChild(wrapper);
+      });
+    }
+
+    function refreshSelectors() {
+      const entries = Object.values(records).sort((a, b) =>
+        a.name.localeCompare(b.name, "es", { sensitivity: "base" })
+      );
+
+      studentsDatalist.innerHTML = "";
+      quickSelectStudent.innerHTML = '<option value="">-- Nuevo alumno --</option>';
+
+      entries.forEach((rec) => {
+        const opt1 = document.createElement("option");
+        opt1.value = rec.name;
+        studentsDatalist.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = rec.key;
+        opt2.textContent = `${rec.name} (${rec.grade} - ${rec.section})`;
+        quickSelectStudent.appendChild(opt2);
+      });
+    }
+
+    function renderGroupedList() {
+      const gFilter = filterGrade.value;
+      const sFilter = filterSection.value;
+      const gradesToShow = gFilter ? [gFilter] : Object.keys(GRADE_SECTIONS);
+      const allRecords = Object.values(records);
+
+      groupedStudentsContainer.innerHTML = "";
+
+      gradesToShow.forEach((grade) => {
+        const sections = sFilter
+          ? (GRADE_SECTIONS[grade] || []).filter((s) => s === sFilter)
+          : GRADE_SECTIONS[grade] || [];
+
+        if (!sections.length) return;
+
+        const gradeBlock = document.createElement("div");
+        gradeBlock.style.marginBottom = "14px";
+
+        const gradeTitle = document.createElement("div");
+        gradeTitle.innerHTML = `<strong>${escapeHtml(grade)}</strong>`;
+        gradeTitle.style.marginBottom = "8px";
+        gradeBlock.appendChild(gradeTitle);
+
+        sections.forEach((sec) => {
+          const matching = allRecords
+            .filter((r) => r.grade === grade && r.section === sec)
+            .sort((a, b) => a.name.localeCompare(b.name, "es", { sensitivity: "base" }));
+
+          const secBox = document.createElement("div");
+          secBox.style.border = "1px solid var(--border)";
+          secBox.style.borderRadius = "8px";
+          secBox.style.padding = "10px 12px";
+          secBox.style.marginBottom = "8px";
+          secBox.style.background = "#fafafa";
+
+          secBox.innerHTML = `<div class="saved-meta" style="margin-bottom:6px;"><strong>Sección ${escapeHtml(sec)}</strong> (${matching.length} alumno${matching.length === 1 ? "" : "s"})</div>`;
+
+          if (!matching.length) {
+            secBox.innerHTML += `<div class="saved-meta">Sin alumnos registrados en esta sección.</div>`;
+          } else {
+            matching.forEach((rec) => {
+              const delivered = Object.values(rec.materials || {}).filter(Boolean).length;
+              const total = getAllMaterialNames(rec.materials).length;
+
+              const row = document.createElement("div");
+              row.className = "saved-item";
+              row.style.marginTop = "6px";
+
+              row.innerHTML = `
+                <div>
+                  <strong>${escapeHtml(rec.name)}</strong>
+                  <div class="saved-meta">
+                    Entregados: ${delivered}/${total} · Actualizado: ${escapeHtml(rec.updatedLabel || "")}
+                  </div>
+                </div>
+              `;
+
+              const btns = document.createElement("div");
+              btns.className = "row";
+
+              const loadBtn = document.createElement("button");
+              loadBtn.type = "button";
+              loadBtn.className = "action-btn btn-secondary";
+              loadBtn.textContent = "Cargar / Actualizar";
+              loadBtn.addEventListener("click", () => loadStudentIntoForm(rec.key));
+
+              const pdfBtn = document.createElement("button");
+              pdfBtn.type = "button";
+              pdfBtn.className = "action-btn btn-success";
+              pdfBtn.textContent = "PDF";
+              pdfBtn.addEventListener("click", () => {
+                loadStudentIntoForm(rec.key);
+                generatePdfForCurrent();
+              });
+
+              const delBtn = document.createElement("button");
+              delBtn.type = "button";
+              delBtn.className = "action-btn btn-danger-outline";
+              delBtn.textContent = "Eliminar";
+              delBtn.addEventListener("click", () => {
+                delete records[rec.key];
+                saveAll();
+                refreshSelectors();
+                renderGroupedList();
+                showStatus(`Se eliminó el registro de ${rec.name}.`);
+              });
+
+              btns.appendChild(loadBtn);
+              btns.appendChild(pdfBtn);
+              btns.appendChild(delBtn);
+              row.appendChild(btns);
+              secBox.appendChild(row);
+            });
+          }
+
+          gradeBlock.appendChild(secBox);
+        });
+
+        groupedStudentsContainer.appendChild(gradeBlock);
+      });
+    }
+
+    function loadStudentIntoForm(key) {
+      const rec = records[key];
+      if (!rec) return;
+      gradeSelect.value = rec.grade || "";
+      populateSections(sectionSelect, rec.grade, "-- Selecciona una sección --", rec.section || "");
+      studentNameInput.value = rec.name;
+      quickSelectStudent.value = key;
+      renderMaterials(rec.materials || {});
+      showStatus(`Cargado: ${rec.name} (${rec.grade} - Sección ${rec.section}).`);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function saveCurrentRecord() {
+      const grade = gradeSelect.value;
+      const section = sectionSelect.value;
+      const name = studentNameInput.value.trim().replace(/\s+/g, " ");
+
+      if (!grade) {
+        showStatus("Selecciona un grado.", true);
+        gradeSelect.focus();
+        return null;
+      }
+      if (!section) {
+        showStatus("Selecciona una sección.", true);
+        sectionSelect.focus();
+        return null;
+      }
+      if (!name) {
+        showStatus("Escribe el nombre del alumno.", true);
+        studentNameInput.focus();
+        return null;
+      }
+
+      const key = normalizeKey(name, grade, section);
+      const checkedMap = getCurrentCheckedMap();
+      const now = new Date();
+
+      const record = {
+        key,
+        name,
+        grade,
+        section,
+        materials: checkedMap,
+        updatedAt: now.toISOString(),
+        updatedLabel: now.toLocaleString("es-MX", {
+          dateStyle: "medium",
+          timeStyle: "short"
+        })
+      };
+
+      records[key] = record;
+      saveAll();
+      refreshSelectors();
+      renderGroupedList();
+      showStatus(`Guardado/actualizado: ${name} (${grade} - Sección ${section}).`);
+      return record;
+    }
+
+    function generatePdfForCurrent() {
+      const saved = saveCurrentRecord();
+      if (!saved) return;
+
+      const checkedMap = getCurrentCheckedMap();
+      const allMaterials = getAllMaterialNames(checkedMap);
+
+      document.getElementById("pdfStudentName").textContent = saved.name;
+      document.getElementById("pdfGradeSection").textContent = `${saved.grade} — Sección ${saved.section}`;
+      document.getElementById("pdfUpdatedAt").textContent = saved.updatedLabel;
+
+      const tbody = document.getElementById("pdfMaterialsBody");
+      tbody.innerHTML = "";
+
+      allMaterials.forEach((mat) => {
+        const entregado = Boolean(checkedMap[mat]);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${escapeHtml(mat)}</td>
+          <td>${entregado ? "Entregado" : "Pendiente"}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      window.print();
+    }
+
+    gradeSelect.addEventListener("change", () => {
+      populateSections(sectionSelect, gradeSelect.value, "-- Selecciona una sección --");
+    });
+
+    filterGrade.addEventListener("change", () => {
+      populateFilterSections();
+      renderGroupedList();
+    });
+
+    filterSection.addEventListener("change", renderGroupedList);
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      saveCurrentRecord();
+    });
+
+    addMaterialBtn.addEventListener("click", () => {
+      const mat = newMaterialInput.value.trim().replace(/\s+/g, " ");
+      if (!mat) return;
+      const currentChecked = getCurrentCheckedMap();
+      currentChecked[mat] = true;
+      if (!catalog.some((item) => item.toLowerCase() === mat.toLowerCase())) {
+        catalog.push(mat);
+      }
+      saveAll();
+      renderMaterials(currentChecked);
+      newMaterialInput.value = "";
+      newMaterialInput.focus();
+    });
+
+    newMaterialInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        addMaterialBtn.click();
+      }
+    });
+
+    quickSelectStudent.addEventListener("change", () => {
+      const key = quickSelectStudent.value;
+      if (key && records[key]) {
+        loadStudentIntoForm(key);
+      }
+    });
+
+    exportPdfBtn.addEventListener("click", generatePdfForCurrent);
+
+    clearFormBtn.addEventListener("click", () => {
+      gradeSelect.value = "";
+      populateSections(sectionSelect, "", "-- Selecciona una sección --");
+      studentNameInput.value = "";
+      quickSelectStudent.value = "";
+      renderMaterials({});
+      showStatus("");
+    });
+
+    exportJsonBtn.addEventListener("click", () => {
+      const payload = JSON.stringify({ records, catalog, prefs }, null, 2);
+      const blob = new Blob([payload], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `materiales-primaria-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    importJsonBtn.addEventListener("click", () => importJsonFile.click());
+
+    importJsonFile.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed.records && typeof parsed.records === "object") {
+            records = { ...records, ...parsed.records };
+          }
+          if (Array.isArray(parsed.catalog)) {
+            catalog = Array.from(new Set([...catalog, ...parsed.catalog]));
+          }
+          if (parsed.prefs && typeof parsed.prefs === "object") {
+            prefs = { ...prefs, ...parsed.prefs };
+          }
+          saveAll();
+          applyPrefs();
+          renderMaterials(getCurrentCheckedMap());
+          refreshSelectors();
+          renderGroupedList();
+          showStatus("Respaldo importado correctamente.");
+        } catch {
+          showStatus("El archivo seleccionado no es un JSON válido.", true);
+        }
+        importJsonFile.value = "";
+      };
+      reader.readAsText(file);
+    });
+
+    populateSections(sectionSelect, "", "-- Selecciona una sección --");
+    populateFilterSections();
+    applyPrefs();
+    renderMaterials({});
+    refreshSelectors();
+    renderGroupedList();
+  </script>
+</body>
+</html>
