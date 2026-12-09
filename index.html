@@ -6,391 +6,423 @@
   <title>Control de Útiles y Libros — Primaria 2027</title>
   <style>
     :root {
-      --bg-page: #eef5fc;
-      --bg-card: #ffffff;
-      --bg-soft: #f4f9ff;
-      --bg-accent-light: #dcebfa;
-      --blue-dark: #0d3b66;
-      --blue-primary: #1565c0;
-      --blue-mid: #1e88e5;
-      --blue-border: #b6d4f2;
-      --text-main: #0f2942;
-      --text-muted: #3b5b7a;
-      --success-bg: #e6f7ed;
-      --success-border: #2e7d32;
-      --success-text: #1b5e20;
-      --warn-bg: #fff4e5;
-      --warn-border: #d84315;
-      --warn-text: #8d2b0b;
-      --font-cg: "Century Gothic", "Tw Cen MT", "Futura", "Trebuchet MS", sans-serif;
+      --azul-oscuro: #0b2e59;
+      --azul-principal: #1565c0;
+      --azul-medio: #1e88e5;
+      --azul-claro: #e8f2fc;
+      --azul-suave: #f5f9ff;
+      --borde-azul: #b5d3f2;
+      --blanco: #ffffff;
+      --texto: #0d253f;
+      --texto-suave: #3b5a7a;
+      --verde-bg: #e7f6ec;
+      --verde-borde: #2e7d32;
+      --verde-texto: #1b5e20;
+      --rojo-bg: #fff3ee;
+      --rojo-borde: #d84315;
+      --rojo-texto: #8e240b;
+      --fuente-cg: "Century Gothic", "Tw Cen MT", "Futura", "Trebuchet MS", sans-serif;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 24px 16px 48px;
-      font-family: var(--font-cg);
-      background: linear-gradient(180deg, #dcebfa 0%, var(--bg-page) 220px, #f7fbff 100%);
-      color: var(--text-main);
-      line-height: 1.5;
+      padding: 22px 14px 56px;
+      font-family: var(--fuente-cg);
+      background: linear-gradient(180deg, #d7e9fc 0%, var(--azul-suave) 260px, #ffffff 100%);
+      color: var(--texto);
+      line-height: 1.48;
     }
 
-    .app-container {
-      max-width: 1040px;
+    .contenedor {
+      max-width: 1080px;
       margin: 0 auto;
     }
 
-    .hero-header {
-      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-primary) 70%, var(--blue-mid) 100%);
-      color: #ffffff;
+    .encabezado {
+      background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--azul-principal) 65%, var(--azul-medio) 100%);
+      color: var(--blanco);
       border-radius: 16px;
-      padding: 24px 28px;
-      box-shadow: 0 8px 24px rgba(13, 59, 102, 0.16);
+      padding: 22px 26px;
       border: 2px solid #90caf9;
-      margin-bottom: 22px;
+      box-shadow: 0 8px 22px rgba(11, 46, 89, 0.16);
+      margin-bottom: 18px;
     }
 
-    .hero-header h1 {
+    .encabezado h1 {
       margin: 0 0 6px;
-      font-size: 1.75rem;
+      font-size: 1.68rem;
       font-weight: 700;
-      letter-spacing: 0.3px;
     }
 
-    .hero-header p {
+    .encabezado p {
       margin: 0;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       color: #e3f2fd;
     }
 
-    .card {
-      background: var(--bg-card);
-      border: 1.5px solid var(--blue-border);
+    .tarjeta {
+      background: var(--blanco);
+      border: 1.5px solid var(--borde-azul);
       border-radius: 14px;
-      padding: 22px 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 14px rgba(21, 101, 192, 0.07);
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(21, 101, 192, 0.06);
     }
 
-    .section-title {
-      margin: 0 0 16px;
-      font-size: 1.2rem;
-      color: var(--blue-dark);
-      border-bottom: 2px solid var(--blue-border);
+    .titulo-seccion {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      color: var(--azul-oscuro);
+      border-bottom: 2px solid var(--borde-azul);
       padding-bottom: 8px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 8px;
     }
 
-    .form-grid {
+    .grid-campos {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 13px;
     }
 
-    .field-group {
+    .campo {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
-    .field-group label {
-      font-size: 0.95rem;
-      color: var(--blue-dark);
+    .campo label {
+      font-size: 0.92rem;
+      color: var(--azul-oscuro);
     }
 
-    .field-group input,
-    .field-group select {
-      font-family: var(--font-cg);
-      font-size: 0.96rem;
-      padding: 10px 12px;
+    .campo input,
+    .campo select {
+      font-family: var(--fuente-cg);
+      font-size: 0.94rem;
+      padding: 9px 11px;
       border-radius: 9px;
       border: 1.5px solid #8bbbe8;
-      background-color: #ffffff;
-      color: var(--text-main);
-      transition: border-color 0.2s, box-shadow 0.2s;
+      background: var(--blanco);
+      color: var(--texto);
     }
 
-    .field-group input:focus,
-    .field-group select:focus {
+    .campo input:focus,
+    .campo select:focus {
       outline: none;
-      border-color: var(--blue-primary);
-      box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.16);
+      border-color: var(--azul-principal);
+      box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.15);
     }
 
-    .toolbar {
+    .barra-acciones {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      background: var(--bg-soft);
-      border: 1px solid var(--blue-border);
+      gap: 10px;
+      background: var(--azul-suave);
+      border: 1px solid var(--borde-azul);
       border-radius: 10px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
     }
 
-    .progress-info {
-      font-size: 0.96rem;
-      color: var(--blue-dark);
-    }
-
-    .btn-group {
+    .grupo-botones {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
     button {
-      font-family: var(--font-cg);
-      font-size: 0.94rem;
+      font-family: var(--fuente-cg);
+      font-size: 0.9rem;
       font-weight: 700;
-      padding: 10px 16px;
+      padding: 9px 14px;
       border-radius: 9px;
       border: none;
       cursor: pointer;
-      transition: transform 0.12s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    button:active {
-      transform: scale(0.98);
+    .btn-azul {
+      background: var(--azul-principal);
+      color: var(--blanco);
     }
+    .btn-azul:hover { background: var(--azul-oscuro); }
 
-    .btn-primary {
-      background: var(--blue-primary);
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(21, 101, 192, 0.25);
-    }
-
-    .btn-primary:hover {
-      background: var(--blue-dark);
-    }
-
-    .btn-secondary {
-      background: #e3f2fd;
-      color: var(--blue-dark);
+    .btn-claro {
+      background: var(--azul-claro);
+      color: var(--azul-oscuro);
       border: 1.5px solid #90caf9;
     }
+    .btn-claro:hover { background: #cfe5fc; }
 
-    .btn-secondary:hover {
-      background: #bbdefb;
-    }
-
-    .btn-success {
+    .btn-verde {
       background: #1b5e20;
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(27, 94, 32, 0.22);
+      color: var(--blanco);
     }
+    .btn-verde:hover { background: #134417; }
 
-    .btn-success:hover {
-      background: #144718;
-    }
-
-    .btn-danger-soft {
+    .btn-suave-rojo {
       background: #ffebee;
       color: #b71c1c;
       border: 1.5px solid #ef9a9a;
     }
 
-    .btn-danger-soft:hover {
-      background: #ffcdd2;
-    }
-
-    .category-block {
-      margin-bottom: 22px;
-    }
-
-    .category-header {
-      background: var(--bg-accent-light);
-      color: var(--blue-dark);
+    .banner-edicion {
+      background: #e3f2fd;
+      border: 1.5px solid var(--azul-principal);
+      color: var(--azul-oscuro);
+      border-radius: 10px;
       padding: 10px 14px;
-      border-radius: 8px;
-      border-left: 5px solid var(--blue-primary);
-      margin-bottom: 10px;
-      font-size: 1.05rem;
+      margin-bottom: 12px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.92rem;
+    }
+    .banner-edicion.activo {
+      display: flex;
     }
 
-    .checklist-table {
+    .cabecera-categoria {
+      background: var(--azul-claro);
+      color: var(--azul-oscuro);
+      padding: 9px 14px;
+      border-left: 5px solid var(--azul-principal);
+      border-radius: 8px;
+      margin: 14px 0 8px;
+      font-size: 1.02rem;
+    }
+
+    table.tabla-lista {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.94rem;
+      font-size: 0.91rem;
     }
 
-    .checklist-table th {
-      background: var(--blue-dark);
-      color: #ffffff;
+    table.tabla-lista th {
+      background: var(--azul-oscuro);
+      color: var(--blanco);
       text-align: left;
-      padding: 10px 12px;
-      font-weight: 700;
+      padding: 9px 11px;
     }
 
-    .checklist-table td {
-      padding: 9px 12px;
+    table.tabla-lista td {
+      padding: 8px 11px;
       border-bottom: 1px solid #dcebfa;
-      vertical-align: middle;
     }
 
-    .checklist-table tr:nth-child(even) td {
+    table.tabla-lista tr:nth-child(even) td {
       background: #f9fcff;
     }
 
-    .checklist-table tr.checked-row td {
-      background: #eef9f2;
+    table.tabla-lista tr.marcado td {
+      background: #eaf8ee;
     }
 
-    .check-cell {
+    .col-check {
       width: 72px;
       text-align: center !important;
     }
 
-    input[type="checkbox"].item-check {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--blue-primary);
+    input[type="checkbox"].chk-item {
+      width: 19px;
+      height: 19px;
+      accent-color: var(--azul-principal);
       cursor: pointer;
     }
 
-    .badge-format {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      background: #e3f2fd;
-      color: var(--blue-dark);
-      border: 1px solid #90caf9;
-    }
-
-    .summary-box {
-      display: none;
-    }
-
-    .summary-box.active {
-      display: block;
-    }
-
-    .meta-summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px 18px;
-      background: var(--bg-soft);
-      border: 1.5px solid var(--blue-border);
-      border-radius: 10px;
-      padding: 14px 18px;
-      margin-bottom: 18px;
-      font-size: 0.96rem;
-    }
-
-    .status-complete {
-      background: var(--success-bg);
-      border: 2px solid var(--success-border);
-      color: var(--success-text);
-      border-radius: 12px;
-      padding: 16px 20px;
-      margin-bottom: 18px;
-      font-size: 1.05rem;
-    }
-
-    .status-missing {
-      background: var(--warn-bg);
-      border: 2px solid var(--warn-border);
-      color: var(--warn-text);
-      border-radius: 12px;
-      padding: 16px 20px;
-      margin-bottom: 18px;
-    }
-
-    .missing-columns {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-      margin-top: 12px;
-    }
-
-    .missing-panel {
-      background: #ffffff;
-      border: 1.5px solid #f5b7a1;
-      border-radius: 10px;
-      padding: 14px 16px;
-    }
-
-    .missing-panel h4 {
-      margin: 0 0 10px;
-      color: var(--warn-border);
-      font-size: 1.02rem;
-    }
-
-    .missing-panel ul {
-      margin: 0;
-      padding-left: 20px;
-    }
-
-    .missing-panel li {
-      margin-bottom: 6px;
-      font-size: 0.93rem;
-    }
-
-    .brought-panel {
-      background: var(--bg-soft);
-      border: 1.5px solid var(--blue-border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-top: 14px;
-    }
-
-    .brought-panel h4 {
-      margin: 0 0 8px;
-      color: var(--blue-dark);
-      font-size: 1rem;
-    }
-
-    .brought-panel ul {
-      margin: 0;
-      padding-left: 20px;
-      columns: 2;
-      column-gap: 24px;
-    }
-
-    .brought-panel li {
-      margin-bottom: 4px;
-      font-size: 0.9rem;
-      break-inside: avoid;
-    }
-
-    .history-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .history-item {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--bg-soft);
-      border: 1px solid var(--blue-border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.93rem;
-    }
-
-    .alert-banner {
+    .aviso {
       background: #fff3cd;
       border: 1.5px solid #ffca2c;
       color: #664d03;
       padding: 10px 14px;
       border-radius: 9px;
       margin-bottom: 14px;
-      font-size: 0.94rem;
       display: none;
+      font-size: 0.93rem;
+    }
+
+    /* Vista Final */
+    #vista-final { display: none; }
+    #vista-final.visible { display: block; }
+
+    .datos-resumen {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px 16px;
+      background: var(--azul-suave);
+      border: 1.5px solid var(--borde-azul);
+      border-radius: 10px;
+      padding: 13px 16px;
+      margin-bottom: 14px;
+      font-size: 0.94rem;
+    }
+
+    .bloque-fechas-edicion {
+      background: #f0f7ff;
+      border: 1.5px solid #90caf9;
+      border-radius: 10px;
+      padding: 12px 15px;
+      margin-bottom: 14px;
+      font-size: 0.91rem;
+    }
+
+    .bloque-fechas-edicion ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .bloque-fechas-edicion li {
+      margin-bottom: 4px;
+    }
+
+    .estado-completo {
+      background: var(--verde-bg);
+      border: 2px solid var(--verde-borde);
+      color: var(--verde-texto);
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin-bottom: 14px;
+      font-size: 1.02rem;
+    }
+
+    .estado-faltantes {
+      background: var(--rojo-bg);
+      border: 2px solid var(--rojo-borde);
+      color: var(--rojo-texto);
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin-bottom: 14px;
+    }
+
+    .grid-faltantes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .caja-faltantes {
+      background: var(--blanco);
+      border: 1.5px solid #f4b4a0;
+      border-radius: 10px;
+      padding: 12px 15px;
+    }
+
+    .caja-faltantes h4 {
+      margin: 0 0 8px;
+      color: var(--rojo-borde);
+      font-size: 0.98rem;
+    }
+
+    .caja-faltantes ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .caja-faltantes li {
+      margin-bottom: 5px;
+      font-size: 0.91rem;
+    }
+
+    .caja-traidos {
+      background: var(--azul-suave);
+      border: 1.5px solid var(--borde-azul);
+      border-radius: 10px;
+      padding: 12px 15px;
+    }
+
+    .caja-traidos h4 {
+      margin: 0 0 8px;
+      color: var(--azul-oscuro);
+      font-size: 0.98rem;
+    }
+
+    .caja-traidos ul {
+      margin: 0;
+      padding-left: 18px;
+      columns: 2;
+      column-gap: 22px;
+    }
+
+    .caja-traidos li {
+      margin-bottom: 4px;
+      font-size: 0.89rem;
+      break-inside: avoid;
+    }
+
+    .lista-historial {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .item-historial {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--azul-suave);
+      border: 1.5px solid var(--borde-azul);
+      border-radius: 10px;
+      padding: 12px 15px;
+      font-size: 0.91rem;
+    }
+
+    .item-historial-principal {
+      flex: 1 1 520px;
+      cursor: pointer;
+    }
+
+    .item-historial-principal:hover strong {
+      color: var(--azul-principal);
+      text-decoration: underline;
+    }
+
+    .meta-ediciones {
+      margin-top: 5px;
+      font-size: 0.84rem;
+      color: var(--texto-suave);
+    }
+
+    .acordeon-grado {
+      border: 1.5px solid var(--borde-azul);
+      border-radius: 11px;
+      margin-bottom: 10px;
+      background: var(--azul-suave);
+      overflow: hidden;
+    }
+
+    .acordeon-cabecera {
+      width: 100%;
+      background: var(--azul-claro);
+      color: var(--azul-oscuro);
+      padding: 11px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      font-size: 0.98rem;
+      border-bottom: 1px solid var(--borde-azul);
+    }
+
+    .acordeon-cuerpo {
+      display: none;
+      padding: 12px 15px;
+      background: var(--blanco);
+    }
+
+    .acordeon-grado.abierto .acordeon-cuerpo {
+      display: block;
     }
 
     @media print {
@@ -399,84 +431,76 @@
         padding: 0 !important;
         color: #000000 !important;
       }
-      .no-print {
-        display: none !important;
-      }
-      .card {
+      .no-imprimir { display: none !important; }
+      .tarjeta {
         box-shadow: none !important;
         border: 1px solid #90caf9 !important;
-        padding: 14px !important;
-        margin-bottom: 12px !important;
       }
-      .hero-header {
-        background: #0d3b66 !important;
+      .encabezado {
+        background: #0b2e59 !important;
         color: #ffffff !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
-      .status-complete, .status-missing, .missing-panel, .brought-panel, .meta-summary-grid, .checklist-table th {
+      .estado-completo, .estado-faltantes, .caja-faltantes, .caja-traidos, .datos-resumen, .bloque-fechas-edicion, table.tabla-lista th {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
-      }
-      .brought-panel ul {
-        columns: 2;
       }
     }
 
     @media (max-width: 640px) {
-      .brought-panel ul {
-        columns: 1;
-      }
-      .checklist-table th:nth-child(3),
-      .checklist-table td:nth-child(3),
-      .checklist-table th:nth-child(4),
-      .checklist-table td:nth-child(4) {
+      .caja-traidos ul { columns: 1; }
+      table.tabla-lista th:nth-child(3),
+      table.tabla-lista td:nth-child(3),
+      table.tabla-lista th:nth-child(4),
+      table.tabla-lista td:nth-child(4) {
         display: none;
       }
     }
   </style>
 </head>
 <body>
-  <div class="app-container">
-    <header class="hero-header">
-      <h1><u>Control de Materiales y Libros — Primaria 2027</u></h1>
-      <p><strong>Registro por alumno</strong> — <em>Revisión rápida en aula, detección automática de faltantes y exportación a PDF</em>.</p>
+  <div class="contenedor">
+    <header class="encabezado">
+      <h1><u>Control de Útiles y Libros — Primaria 2027</u></h1>
+      <p><strong>Registro por alumno</strong> — <em>Historial guardado automáticamente, edición directa al hacer clic y registro de fechas de actualización en PDF</em>.</p>
     </header>
 
-    <section class="card no-print" id="datos-section">
-      <h2 class="section-title">
-        <span><strong>1. Datos del Registro</strong></span>
-        <span style="font-size: 0.88rem; font-weight: 400;"><em>Tipografía: Century Gothic</em></span>
+    <!-- 1. Datos del Maestro y del Alumno -->
+    <section class="tarjeta no-imprimir" id="seccion-datos">
+      <h2 class="titulo-seccion">
+        <span><strong>1. Datos del Maestro y del Alumno</strong></span>
+        <span><em>Fecha automática activa</em></span>
       </h2>
 
-      <div id="validation-alert" class="alert-banner"></div>
+      <div id="aviso-validacion" class="aviso"></div>
 
-      <div class="form-grid">
-        <div class="field-group">
-          <label for="teacherName"><strong>Nombre del maestro(a):</strong> <u>*</u></label>
-          <input type="text" id="teacherName" placeholder="Ej. Lic. María López" />
+      <div class="grid-campos">
+        <div class="campo">
+          <label for="nombreMaestro"><strong>Nombre del maestro:</strong> <u>*</u></label>
+          <input type="text" id="nombreMaestro" placeholder="Ej. Profe. Luis Ramírez" />
         </div>
 
-        <div class="field-group">
-          <label for="studentName"><strong>Nombre del estudiante:</strong> <u>*</u></label>
-          <input type="text" id="studentName" placeholder="Ej. Juan Carlos Pérez" />
+        <div class="campo">
+          <label for="nombreAlumno"><strong>Nombre del alumno:</strong> <u>*</u></label>
+          <input type="text" id="nombreAlumno" placeholder="Ej. Ana Lucía Morales" />
         </div>
 
-        <div class="field-group">
-          <label for="gradeSelect"><strong>Grado:</strong></label>
-          <select id="gradeSelect">
-            <option value="1 PRIMARIA">1° Primaria</option>
-            <option value="2 PRIMARIA">2° Primaria</option>
-            <option value="3 PRIMARIA">3° Primaria</option>
-            <option value="4 PRIMARIA">4° Primaria</option>
-            <option value="5 PRIMARIA">5° Primaria</option>
-            <option value="6 PRIMARIA">6° Primaria</option>
+        <div class="campo">
+          <label for="gradoSelect"><strong>Grado:</strong></label>
+          <select id="gradoSelect">
+            <option value="1 PRIMARIA">1 PRIMARIA</option>
+            <option value="2 PRIMARIA">2 PRIMARIA</option>
+            <option value="3 PRIMARIA">3 PRIMARIA</option>
+            <option value="4 PRIMARIA">4 PRIMARIA</option>
+            <option value="5 PRIMARIA">5 PRIMARIA</option>
+            <option value="6 PRIMARIA">6 PRIMARIA</option>
           </select>
         </div>
 
-        <div class="field-group">
-          <label for="sectionSelect"><strong>Sección:</strong></label>
-          <select id="sectionSelect">
+        <div class="campo">
+          <label for="seccionSelect"><strong>Sección:</strong></label>
+          <select id="seccionSelect">
             <option value="A">Sección A</option>
             <option value="B">Sección B</option>
             <option value="C">Sección C</option>
@@ -484,451 +508,178 @@
           </select>
         </div>
 
-        <div class="field-group">
-          <label for="checkDate"><strong>Fecha de revisión <em>(automática)</em>:</strong></label>
-          <input type="date" id="checkDate" />
+        <div class="campo">
+          <label for="fechaRevision"><strong>Fecha <em>(automática)</em>:</strong></label>
+          <input type="date" id="fechaRevision" />
         </div>
       </div>
     </section>
 
-    <section class="card no-print" id="checklist-section">
-      <h2 class="section-title">
-        <span><strong>2. Listado de Materiales y Libros</strong> — <span id="current-grade-label"><u>1 PRIMARIA</u></span></span>
-        <span id="counter-pill" style="font-size: 0.92rem;"><em>0 / 0 marcados</em></span>
+    <!-- 2. Listado Activo para Llenar / Editar -->
+    <section class="tarjeta no-imprimir" id="seccion-lista">
+      <h2 class="titulo-seccion">
+        <span><strong>2. Listado para Llenar o Actualizar</strong> — <span id="etiqueta-grado"><u>1 PRIMARIA</u></span></span>
+        <span id="contador-marcas"><em>0 / 0 marcados</em></span>
       </h2>
 
-      <div class="toolbar">
-        <div class="progress-info" id="progress-summary">
-          <strong>Estado actual:</strong> <em>Marque únicamente los ítems que el alumno trajo.</em>
+      <div class="banner-edicion" id="banner-edicion">
+        <div>
+          <strong><u>Modo Edición Activo:</u></strong> Estás actualizando el listado guardado de <strong id="texto-editando-alumno"></strong>. Al guardar se registrará la fecha y hora de esta edición.
         </div>
-        <div class="btn-group">
-          <button type="button" class="btn-secondary" id="btnCheckAll">Marcar todos</button>
-          <button type="button" class="btn-danger-soft" id="btnUncheckAll">Limpiar selección</button>
-          <button type="button" class="btn-primary" id="btnShowSummary">Ver Vista Final y Faltantes</button>
+        <button type="button" class="btn-claro" id="btnCancelarEdicion">Salir de edición (nuevo registro)</button>
+      </div>
+
+      <div class="barra-acciones">
+        <div id="resumen-conteo"><strong>Marca únicamente</strong> <em>los ítems que el alumno trajo</em>.</div>
+        <div class="grupo-botones">
+          <button type="button" class="btn-claro" id="btnMarcarTodos">Marcar todos</button>
+          <button type="button" class="btn-suave-rojo" id="btnLimpiar">Limpiar</button>
+          <button type="button" class="btn-azul" id="btnVerFinal">Ver Vista Final / Faltantes</button>
         </div>
       </div>
 
-      <div class="category-block">
-        <div class="category-header">
-          <strong><u>Libros y Programas</u></strong> <em>(Marcar si el alumno lo trajo)</em>
-        </div>
-        <div style="overflow-x: auto;">
-          <table class="checklist-table" id="libros-table">
-            <thead>
-              <tr>
-                <th class="check-cell">Trajo</th>
-                <th>Código</th>
-                <th>Libro / Programa</th>
-                <th>Editorial</th>
-                <th>Formato</th>
-              </tr>
-            </thead>
-            <tbody id="libros-tbody"></tbody>
-          </table>
-        </div>
+      <div class="cabecera-categoria"><strong><u>Libros y Programas</u></strong> <em>(Marca si lo trajo)</em></div>
+      <div style="overflow-x: auto;">
+        <table class="tabla-lista">
+          <thead>
+            <tr>
+              <th class="col-check">Trajo</th>
+              <th>Código</th>
+              <th>Libro / Programa</th>
+              <th>Editorial</th>
+              <th>Formato</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-libros"></tbody>
+        </table>
       </div>
 
-      <div class="category-block">
-        <div class="category-header">
-          <strong><u>Materiales</u></strong> <em>(Marcar si el alumno lo trajo)</em>
-        </div>
-        <div style="overflow-x: auto;">
-          <table class="checklist-table" id="materiales-table">
-            <thead>
-              <tr>
-                <th class="check-cell">Trajo</th>
-                <th>Código</th>
-                <th>Material</th>
-                <th>Cantidad</th>
-              </tr>
-            </thead>
-            <tbody id="materiales-tbody"></tbody>
-          </table>
-        </div>
+      <div class="cabecera-categoria"><strong><u>Materiales</u></strong> <em>(Marca si lo trajo)</em></div>
+      <div style="overflow-x: auto;">
+        <table class="tabla-lista">
+          <thead>
+            <tr>
+              <th class="col-check">Trajo</th>
+              <th>Código</th>
+              <th>Material</th>
+              <th>Cantidad</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-materiales"></tbody>
+        </table>
       </div>
 
-      <div class="category-block" id="requisitos-block" style="display: none;">
-        <div class="category-header">
-          <strong><u>Requisito del Grado</u></strong> <em>(Marcar si cumple/trajo)</em>
-        </div>
+      <div id="bloque-requisitos" style="display: none;">
+        <div class="cabecera-categoria"><strong><u>Requisito</u></strong> <em>(Marca si lo trajo)</em></div>
         <div style="overflow-x: auto;">
-          <table class="checklist-table" id="requisitos-table">
+          <table class="tabla-lista">
             <thead>
               <tr>
-                <th class="check-cell">Trajo</th>
+                <th class="col-check">Trajo</th>
                 <th>Requisito</th>
               </tr>
             </thead>
-            <tbody id="requisitos-tbody"></tbody>
+            <tbody id="tbody-requisitos"></tbody>
           </table>
         </div>
       </div>
 
-      <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 18px; flex-wrap: wrap;">
-        <button type="button" class="btn-primary" id="btnShowSummaryBottom">Generar Vista Final / Revisar Faltantes</button>
+      <div style="display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+        <button type="button" class="btn-verde" id="btnGuardarDirecto">Guardar en Historial</button>
+        <button type="button" class="btn-azul" id="btnVerFinalAbajo">Ver Vista Final / Faltantes</button>
       </div>
     </section>
 
-    <section class="card summary-box" id="summary-section">
-      <h2 class="section-title">
-        <span><strong>3. Vista Final del Alumno</strong> — <u>Reporte de Entrega 2027</u></span>
-        <div class="btn-group no-print">
-          <button type="button" class="btn-secondary" id="btnBackToEdit">Volver a editar</button>
-          <button type="button" class="btn-success" id="btnDownloadPdf">Descargar / Guardar en PDF</button>
-          <button type="button" class="btn-primary" id="btnSaveAndNext">Guardar y Nuevo Alumno</button>
+    <!-- 3. Vista Final del Alumno -->
+    <section class="tarjeta" id="vista-final">
+      <h2 class="titulo-seccion">
+        <span><strong>3. Vista Final del Alumno</strong></span>
+        <div class="grupo-botones no-imprimir">
+          <button type="button" class="btn-claro" id="btnEditar">Editar</button>
+          <button type="button" class="btn-verde" id="btnPdf">Descargar en PDF</button>
+          <button type="button" class="btn-azul" id="btnGuardarSiguiente">Guardar y Siguiente Alumno</button>
         </div>
       </h2>
 
-      <div class="meta-summary-grid" id="summary-meta"></div>
+      <div class="datos-resumen" id="resumen-metadatos"></div>
+      <div class="bloque-fechas-edicion" id="bloque-fechas-edicion"></div>
+      <div id="contenedor-estado"></div>
 
-      <div id="status-message-container"></div>
-
-      <div class="brought-panel" id="brought-panel">
-        <h4><strong><u>Ítems que el alumno SÍ trajo</u></strong></h4>
-        <ul id="brought-list"></ul>
+      <div class="caja-traidos">
+        <h4><strong><u>Materiales y libros que SÍ trajo</u></strong></h4>
+        <ul id="lista-traidos"></ul>
       </div>
     </section>
 
-    <section class="card no-print" id="history-section">
-      <h2 class="section-title">
-        <span><strong>4. Listados Revisados en Esta Sesión</strong></span>
-        <button type="button" class="btn-danger-soft" id="btnClearHistory" style="padding: 6px 12px; font-size: 0.85rem;">Borrar historial</button>
+    <!-- 4. Listados Revisados (Historial Persistente) -->
+    <section class="tarjeta no-imprimir" id="seccion-historial">
+      <h2 class="titulo-seccion">
+        <span><strong>4. Listados Revisados (Guardados Automáticamente)</strong></span>
+        <div class="grupo-botones">
+          <button type="button" class="btn-claro" id="btnExportarRespaldo">Exportar respaldo (.json)</button>
+          <button type="button" class="btn-suave-rojo" id="btnBorrarHistorial" style="padding: 8px 12px; font-size: 0.85rem;">Borrar historial</button>
+        </div>
       </h2>
-      <div id="history-container" class="history-list">
-        <p style="color: var(--text-muted); margin: 0;"><em>Aún no se han guardado revisiones de alumnos en esta sesión.</em></p>
+      <p style="margin: 0 0 12px; color: var(--texto-suave); font-size: 0.91rem;">
+        <em>Todos los registros ingresados quedan guardados en este navegador y dispositivo. Haz clic en cualquier registro o en <strong>Editar / Actualizar</strong> para cargar sus datos, modificar materiales y guardar con fecha de actualización.</em>
+      </p>
+      <div id="contenedor-historial" class="lista-historial">
+        <p style="color: var(--texto-suave); margin: 0;"><em>Aún no hay alumnos guardados.</em></p>
       </div>
+    </section>
+
+    <!-- 5. Todos los Listados Cargados (Consulta Completa) -->
+    <section class="tarjeta no-imprimir" id="seccion-todos-grados">
+      <h2 class="titulo-seccion">
+        <span><strong>5. Todos los Listados Cargados (1.º a 6.º Primaria)</strong></span>
+        <div class="grupo-botones">
+          <button type="button" class="btn-claro" id="btnExpandirTodo">Expandir todos</button>
+          <button type="button" class="btn-claro" id="btnColapsarTodo">Colapsar todos</button>
+        </div>
+      </h2>
+      <div id="contenedor-todos-grados"></div>
     </section>
   </div>
 
   <script>
-    const LISTAS_2027 = {"1 PRIMARIA":{"titulo":"1 PRIMARIA","libros":[{"codigo":"IS005","nombre":"ROBOTIC LEGO KITS","editorial":"M.C.","formato":"LABORATORIO"},{"codigo":"BK018","nombre":"EJERCICIOS DE CALIGRAFIA 1","editorial":"ALFA EDIC.","formato":"FISICO"},{"codigo":"BK010","nombre":"COMUNICACION Y LENGUAJE 1. CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK049","nombre":"HABILIDADES LECTORAS 1 CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK072","nombre":"MEDIO SOCIAL 1","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK151","nombre":"GRAMMAR RIGHT LEVEL A","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK152","nombre":"SOUNDS RIGHT A","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK128","nombre":"PHENOMENAL SCIENCE LEVEL 1: STUDENT BOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK173","nombre":"PHENOMENAL SCIENCE LEVEL 1: WORKBOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"IS004","nombre":"READING CORNER LIBRARY","editorial":"M.C.","formato":"FÍSICO"},{"codigo":"BK037","nombre":"ENVISION - NUMERO 2 VOLUMEN 1 Y 2","editorial":"SAVVAS","formato":"FISICO"},{"codigo":"IS002A","nombre":"COMMUNICATION TOOLS / VIRTUAL LEARNING","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS003","nombre":"COMPUTER SOFTWARE","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS008","nombre":"TECHNOLOGY TOOLS","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"BK071A","nombre":"MATIFIC","editorial":"MATIFIC","formato":"DIGITAL"},{"codigo":"BK165A","nombre":"COMPETITIVIDAD DIGITAL CURSO I.A. 1","editorial":"IBERITEC","formato":"DIGITAL"}],"materiales":[{"codigo":"SP253","nombre":"ACUARELAS 12 COLORES","cantidad":1},{"codigo":"SP002","nombre":"AGENDA ESCOLAR MONTANO COLLEGE","cantidad":1},{"codigo":"SP005","nombre":"AUDIFONOS CON DIADEMA","cantidad":1},{"codigo":"SP254","nombre":"BARRA DE CARBONCILLO","cantidad":1},{"codigo":"SP201","nombre":"BOLIGRAFO ROJO M.C.","cantidad":1},{"codigo":"SP255","nombre":"BORRADOR DE CHICLE","cantidad":1},{"codigo":"SP013","nombre":"BORRADOR DE LAPIZ","cantidad":1},{"codigo":"SP256","nombre":"CANVA O LIENZO DE 40 X 50 CM","cantidad":1},{"codigo":"SP023","nombre":"CRAYON MADERA 12 COLORES","cantidad":1},{"codigo":"SP257","nombre":"CRAYONES OLEO PASTEL 12 COLORES","cantidad":1},{"codigo":"SP258","nombre":"CUADERNO LINEAS 40 HOJAS","cantidad":1},{"codigo":"SP026","nombre":"CUADERNO DOBLE LINEA CARTA 100 HOJAS","cantidad":4},{"codigo":"SP025","nombre":"CUADERNO CUADRICULA 100 HOJAS","cantidad":1},{"codigo":"SP034","nombre":"CUADERNO SIN LINEAS  CARTA 100 HOJAS","cantidad":1},{"codigo":"SP033","nombre":"CUADERNO SCKETCH 180 GR.TAMAÑO A4 PARA DIBUJO","cantidad":1},{"codigo":"SP040","nombre":"ESTUCHE SABLON (CAJA)","cantidad":1},{"codigo":"SP138","nombre":"FASTENER PLASTICO","cantidad":5},{"codigo":"SP050","nombre":"FOLDER CARTA  ROJO","cantidad":1},{"codigo":"SP047","nombre":"FOLDER CARTA AMARILLO","cantidad":1},{"codigo":"SP049","nombre":"FOLDER CARTA NARANJA","cantidad":1},{"codigo":"SP051","nombre":"FOLDER CARTA VERDE","cantidad":1},{"codigo":"SP052","nombre":"FOLDER CARTA AZUL","cantidad":1},{"codigo":"SP059","nombre":"GOMA EN BARRA 20 GR.","cantidad":1},{"codigo":"SP058","nombre":"GOMA BLANCA 8 ONZ.","cantidad":1},{"codigo":"SP060","nombre":"GOMA SILICON  100 ML","cantidad":1},{"codigo":"SP260","nombre":"HOJA DE ACETATO CARTA","cantidad":2},{"codigo":"SP063","nombre":"HOJAS BOND CARTA EN BLANCO (CIENTO)","cantidad":1},{"codigo":"SP066","nombre":"HOJAS CARTA 120 GR (CIENTO)","cantidad":1},{"codigo":"SP065","nombre":"HOJAS CARTA CUADRICULA GRANDE (CIENTO)","cantidad":1},{"codigo":"SP068","nombre":"HOJAS DOBLE LINEA TAMAÑO CARTA (CIENTO)","cantidad":1},{"codigo":"SP070","nombre":"HOJA FOAMY LISO","cantidad":1},{"codigo":"SP072","nombre":"HOJA FOAMY CON TEXTURA","cantidad":1},{"codigo":"SP082","nombre":"LAPIZ No. 2","cantidad":12},{"codigo":"SP077","nombre":"LANA EN BOLA","cantidad":2},{"codigo":"SP085","nombre":"LIMPIA PIPAS","cantidad":6},{"codigo":"SP086","nombre":"MARCADOR DELGADO 12 COLORES","cantidad":1},{"codigo":"SP261","nombre":"MARCADOR GRUESO PUNTA BISELADA 12 COLORES","cantidad":1},{"codigo":"SP086","nombre":"MARCADOR PERMANENTE DELGADO NEGRO SHARPIE","cantidad":1},{"codigo":"SP093","nombre":"MASKING TAPE DE 2 PULGADAS","cantidad":1},{"codigo":"SP094","nombre":"MELODICA","cantidad":1},{"codigo":"SP097","nombre":"MOCHILA DIFERENTES DISEÑOS","cantidad":1},{"codigo":"SP100","nombre":"PALETAS DE COLORES PAQUETE DE 50","cantidad":1},{"codigo":"SP266","nombre":"PLIEGO DE PAPEL ACUARELA","cantidad":1},{"codigo":"SP103","nombre":"PAPEL ARIEL COVER BLOCK CARTA","cantidad":1},{"codigo":"SP105","nombre":"PAPEL CHINA PLIEGO COLORES","cantidad":6},{"codigo":"SP265","nombre":"PAPEL DE CHINA CON TEXTURA VISUAL","cantidad":1},{"codigo":"SP276","nombre":"PAQUETE DE FOAMY MOLDEABLE FAST 10G 24 COLORES","cantidad":1},{"codigo":"SP114","nombre":"PINCEL No. 4 PUNTA RENDONDA","cantidad":1},{"codigo":"SP116","nombre":"PINCEL No. 9 PUNTA REDONDA","cantidad":1},{"codigo":"SP112","nombre":"PINCEL No. 10 PUNTA CUADRADA","cantidad":1},{"codigo":"SP113","nombre":"PINCEL No. 4 PUNTA CUADRADA","cantidad":1},{"codigo":"SP118","nombre":"PLASTICINA BARRAS DIFERENTES COLORES - CAJA","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLORES","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLOR NEGRO","cantidad":1},{"codigo":"SP261","nombre":"PLIEGO DE PAPEL KRAFT GRUESO","cantidad":3},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR VERDE","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR ROJO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR AZUL","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR MORADO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR NARANJA","cantidad":1},{"codigo":"SP263","nombre":"PLIEGO DE TEXCOTE FEDRIGONI 210G 72X102 CM BLANCO","cantidad":1},{"codigo":"SP175","nombre":"REGLA DE 30 CMS","cantidad":1},{"codigo":"SP176","nombre":"RESALTADOR AMARILLO","cantidad":1},{"codigo":"SP126","nombre":"SACAPUNTAS SENCILLO CON DEPOSITO","cantidad":1},{"codigo":"SP130","nombre":"SOBRE PLASTICO CON CIERRE TAMAÑO CARTA","cantidad":1},{"codigo":"SP264","nombre":"SUJETA DOCUMENTOS MEDIANO NEGRO","cantidad":1},{"codigo":"SP185","nombre":"TEMPERAS DE 12 COLORES","cantidad":1},{"codigo":"SP134","nombre":"TIJERAS PUNTA REDONDA","cantidad":1}],"requisitos":["iPAD 64 GB - 8a. GENERACION 10.2 PULGADAS - WIFI - (Mínimo)"]},"2 PRIMARIA":{"titulo":"2 PRIMARIA","libros":[{"codigo":"IS005","nombre":"ROBOTIC LEGO KITS","editorial":"M.C.","formato":"LABORATORIO"},{"codigo":"BK019","nombre":"EJERCICIOS  DE CALIGRAFIA 2","editorial":"ALFA EDIC.","formato":"FISICO"},{"codigo":"BK011","nombre":"COMUNICACION Y LENGUAJE 2 -","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK050","nombre":"HABILIDADES LECTORAS 2 CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK073","nombre":"MEDIO SOCIAL 2 CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK153","nombre":"GRAMMAR RIGHT LEVEL B","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK154","nombre":"SOUNDS RIGHT B","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK129","nombre":"PHENOMENAL SCIENCE LEVEL 2: STUDENT BOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK174","nombre":"PHENOMENAL SCIENCE LEVEL 2: WORKBOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"IS004","nombre":"READING CORNER LIBRARY","editorial":"M.C.","formato":"FÍSICO"},{"codigo":"BK038","nombre":"ENVISION 2.0 - NUMERO 3 VOLUMEN 1 Y 2","editorial":"SAVVAS","formato":"FISICO"},{"codigo":"IS002A","nombre":"COMMUNICATION TOOLS / VIRTUAL LEARNING","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS003","nombre":"COMPUTER SOFTWARE","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS008","nombre":"TECNOLOGY TOOLS","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"BK071B","nombre":"MATIFIC","editorial":"MATIFIC","formato":"DIGITAL"},{"codigo":"BK165B","nombre":"COMPETITIVIDAD DIGITAL CURSO I.A. 2","editorial":"IBERITEC","formato":"DIGITAL"}],"materiales":[{"codigo":"SP253","nombre":"ACUARELAS 12 COLORES FAST","cantidad":1},{"codigo":"SP002","nombre":"AGENDA ESCOLAR MONTANO COLLEGE","cantidad":1},{"codigo":"SP005","nombre":"AUDIFONOS CON DIADEMA","cantidad":1},{"codigo":"SP254","nombre":"BARRA DE CARBONCILLO","cantidad":1},{"codigo":"SP205","nombre":"BLOCK DOBLE OFICIO 120 GR SIN MARGEN 50 HOJAS","cantidad":1},{"codigo":"SP201","nombre":"BOLIGRAFO ROJO M.C.","cantidad":1},{"codigo":"SP255","nombre":"BORRADOR DE CHICLE","cantidad":1},{"codigo":"SP013","nombre":"BORRADOR DE LAPIZ","cantidad":1},{"codigo":"SP256","nombre":"CANVA O LIENZO DE 40 X 50 CM","cantidad":1},{"codigo":"SP023","nombre":"CRAYON MADERA 12 COLORES","cantidad":1},{"codigo":"SP257","nombre":"CRAYONES OLEO PASTEL 12 COLORES","cantidad":1},{"codigo":"SP258","nombre":"CUADERNO LINEAS 40 HOJAS","cantidad":1},{"codigo":"SP180","nombre":"CUADERNO DE LINEAS CARTA 100 HOJAS","cantidad":2},{"codigo":"SP026","nombre":"CUADERNO DOBLE LINEA CARTA 100 HOJAS","cantidad":3},{"codigo":"SP025","nombre":"CUADERNO CUADRICULA CARTA 100 HOJAS","cantidad":1},{"codigo":"SP034","nombre":"CUADERNO SIN LINEAS 100 HOJAS CARTA","cantidad":2},{"codigo":"SP039","nombre":"ESTUCHE PLASTICO CON ZIPPER","cantidad":1},{"codigo":"SP138","nombre":"FASTENER DE PLASTICO","cantidad":5},{"codigo":"SP050","nombre":"FOLDER CARTA  ROJO","cantidad":1},{"codigo":"SP047","nombre":"FOLDER CARTA AMARILLO","cantidad":1},{"codigo":"SP049","nombre":"FOLDER CARTA NARANJA","cantidad":1},{"codigo":"SP051","nombre":"FOLDER CARTA VERDE","cantidad":1},{"codigo":"SP048","nombre":"FOLDER CARTA AZUL","cantidad":1},{"codigo":"SP059","nombre":"GOMA EN BARRA 20 GR.","cantidad":1},{"codigo":"SP058","nombre":"GOMA BLANCA 8 ONZ.","cantidad":1},{"codigo":"SP060","nombre":"GOMA SILICON 100 ML","cantidad":1},{"codigo":"SP260","nombre":"HOJA DE ACETATO CARTA","cantidad":2},{"codigo":"SP063","nombre":"HOJAS BOND CARTA BLANCO (CIENTO)","cantidad":1},{"codigo":"SP066","nombre":"HOJAS CARTA 120 GR (CIENTO)","cantidad":1},{"codigo":"SP065","nombre":"HOJAS CARTA CUADRICULA GRANDE (CIENTO)","cantidad":1},{"codigo":"SP068","nombre":"HOJAS DE DOBLE LÍNEA TAMAÑO CARTA (CIENTO)","cantidad":1},{"codigo":"SP070","nombre":"HOJA FOAMY LISO","cantidad":1},{"codigo":"SP072","nombre":"HOJA FOAMY CON TEXTURA","cantidad":1},{"codigo":"SP082","nombre":"LAPIZ No. 2","cantidad":12},{"codigo":"SP077","nombre":"LANA EN BOLA","cantidad":1},{"codigo":"SP085","nombre":"LIMPIA PIPAS","cantidad":3},{"codigo":"SP086","nombre":"MARCADOR DELGADO 12 COLORES","cantidad":1},{"codigo":"SP261","nombre":"MARCADOR GRUESO PUNTA BISELADA 12 COLORES","cantidad":1},{"codigo":"SP086","nombre":"MARCADOR PERMANENTE DELGADO NEGRO SHARPIE","cantidad":1},{"codigo":"SP093","nombre":"MASKING TAPE DE 2 PULGADAS","cantidad":1},{"codigo":"SP094","nombre":"MELODICA","cantidad":1},{"codigo":"SP097","nombre":"MOCHILA DIFERENTES DISEÑOS","cantidad":1},{"codigo":"SP100","nombre":"PALETAS GRUESAS PAQUETE DE 50","cantidad":1},{"codigo":"SP103","nombre":"PAPEL ARIEL COVER BLOCK CARTA","cantidad":1},{"codigo":"SP105","nombre":"PAPEL CHINA PLIEGO COLORES","cantidad":10},{"codigo":"SP265","nombre":"PAPEL DE CHINA CON TEXTURA VISUAL","cantidad":1},{"codigo":"SP276","nombre":"PAQUETE DE FOAMY MOLDEABLE FAST 10G 24 COLORES","cantidad":1},{"codigo":"SP107","nombre":"PAPEL LUSTRE BLOCK","cantidad":1},{"codigo":"SP114","nombre":"PINCEL No. 4 PUNTA RENDONDA","cantidad":1},{"codigo":"SP116","nombre":"PINCEL No. 9 PUNTA REDONDA","cantidad":1},{"codigo":"SP112","nombre":"PINCEL No. 10 PUNTA CUADRADA","cantidad":1},{"codigo":"SP113","nombre":"PINCEL No. 4 PUNTA CUADRADA","cantidad":1},{"codigo":"SP118","nombre":"PLASTICINA BARRAS DIFERENTES COLORES - CAJA","cantidad":1},{"codigo":"SP266","nombre":"PLIEGO DE PAPEL ACUARELA","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLORES","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLOR NEGRO","cantidad":1},{"codigo":"SP261","nombre":"PLIEGO DE PAPEL KRAFT GRUESO","cantidad":3},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR VERDE","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR ROJO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR AZUL","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR MORADO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR NARANJA","cantidad":1},{"codigo":"SP263","nombre":"PLIEGO DE TEXCOTE FEDRIGONI 210G 72X102 CM BLANCO","cantidad":1},{"codigo":"SP175","nombre":"REGLA DE 30 CM","cantidad":1},{"codigo":"SP267","nombre":"SOBRE PLASTICO CON CIERRE TAMAÑ0 OFICIO","cantidad":1},{"codigo":"SP126","nombre":"SACAPUNTAS SENCILLO CON DEPOSITO","cantidad":1},{"codigo":"SP185","nombre":"TEMPERAS DE 12 COLORES","cantidad":1},{"codigo":"SP134","nombre":"TIJERAS PUNTA REDONDA","cantidad":1}],"requisitos":["iPAD 64 GB - 8a. GENERACION 10.2 PULGADAS - WIFI - (Mínimo)"]},"3 PRIMARIA":{"titulo":"3 PRIMARIA","libros":[{"codigo":"IS005","nombre":"ROBOTIC LEGO KITS","editorial":"M.C.","formato":"LABORATORIO"},{"codigo":"BK020","nombre":"EJERCICIOS DE CALIGRAFIA 3","editorial":"ALFA EDIC.","formato":"FISICO"},{"codigo":"BK074","nombre":"CIENCIAS SOCIALES 3 C0NECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK012","nombre":"COMUNICACION Y LENGUAJE 3 - CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK051","nombre":"HABILIDADES LECTORAS 3","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK155","nombre":"GRAMMAR RIGHT LEVEL C","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK156","nombre":"SOUNDS RIGHT C","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK130","nombre":"PHENOMENAL SCIENCE LEVEL 3: STUDENT BOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK175","nombre":"PHENOMENAL SCIENCE LEVEL 3: WORKBOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"IS004","nombre":"READING CORNER LIBRARY","editorial":"M.C.","formato":"FÍSICO"},{"codigo":"BK039","nombre":"ENVISION 2.0 -NUMERO 4 VOLUMEN 1 Y 2","editorial":"SAVVAS","formato":"FISICO"},{"codigo":"IS002A","nombre":"COMMUNICATION TOOLS / VIRTUAL LEARNING","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS003","nombre":"COMPUTER SOFTWARE","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS008","nombre":"TECHNOLOGY TOOLS","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"BK071C","nombre":"MATIFIC","editorial":"MATIFIC","formato":"DIGITAL"},{"codigo":"BK165C","nombre":"COMPETITIVIDAD DIGITAL CURSO I.A. 3","editorial":"IBERITEC","formato":"DIGITAL"}],"materiales":[{"codigo":"SP253","nombre":"ACUARELAS 12 COLORES FAST","cantidad":1},{"codigo":"SP002","nombre":"AGENDA ESCOLAR MONTANO COLLEGE","cantidad":1},{"codigo":"SP005","nombre":"AUDIFONOS CON DIADEMA","cantidad":1},{"codigo":"SP254","nombre":"BARRA DE CARBONCILLO","cantidad":1},{"codigo":"SP205","nombre":"BLOCK DOBLE OFICIO 120 GR SIN MARGEN 50 HOJAS","cantidad":1},{"codigo":"SP200","nombre":"BOLIGRAFO AZUL M.C.","cantidad":1},{"codigo":"SP192","nombre":"BOLIGRAFO NEGRO M.C.","cantidad":1},{"codigo":"SP201","nombre":"BOLIGRAFO ROJO M.C.","cantidad":1},{"codigo":"SP255","nombre":"BORRADOR DE CHICLE","cantidad":1},{"codigo":"SP013","nombre":"BORRADOR DE LAPIZ","cantidad":1},{"codigo":"SP256","nombre":"CANVA O LIENZO DE 40 X 50 CM","cantidad":1},{"codigo":"SP023","nombre":"CRAYON MADERA 12 COLORES","cantidad":1},{"codigo":"SP257","nombre":"CRAYONES OLEO PASTEL 12 COLORES","cantidad":1},{"codigo":"SP258","nombre":"CUADERNO LINEAS 40 HOJAS","cantidad":1},{"codigo":"SP026","nombre":"CUADERNO DOBLE LINEA CARTA 100 HOJAS","cantidad":4},{"codigo":"SP025","nombre":"CUADERNO CUADRICULA  CARTA 100 HOJAS","cantidad":1},{"codigo":"SP039","nombre":"ESTUCHE PLASTICO CON ZIPPER","cantidad":1},{"codigo":"SP138","nombre":"FASTENER PLASTICO","cantidad":6},{"codigo":"SP050","nombre":"FOLDER CARTA  ROJO","cantidad":1},{"codigo":"SP047","nombre":"FOLDER CARTA AMARILLO","cantidad":2},{"codigo":"SP049","nombre":"FOLDER CARTA NARANJA","cantidad":1},{"codigo":"SP051","nombre":"FOLDER CARTA VERDE","cantidad":1},{"codigo":"SP048","nombre":"FOLDER CARTA AZUL","cantidad":1},{"codigo":"SP059","nombre":"GOMA EN BARRA  20 GR.","cantidad":1},{"codigo":"SP058","nombre":"GOMA BLANCA 8 ONZ.","cantidad":1},{"codigo":"SP060","nombre":"GOMA SILICON 100 ML","cantidad":1},{"codigo":"SP260","nombre":"HOJA DE ACETATO CARTA","cantidad":2},{"codigo":"SP063","nombre":"HOJAS BOND CARTA BLANCO (CIENTO)","cantidad":1},{"codigo":"SP068","nombre":"HOJAS BOND CARTA DOBLE LINEA (CIENTO)","cantidad":1},{"codigo":"SP066","nombre":"HOJAS CARTA 120 GR (CIENTO)","cantidad":1},{"codigo":"SP065","nombre":"HOJAS CARTA CUADRICULA GRANDE (CIENTO)","cantidad":1},{"codigo":"SP070","nombre":"HOJA FOAMY LISO","cantidad":1},{"codigo":"SP072","nombre":"HOJA FOAMY CON TEXTURA","cantidad":1},{"codigo":"SP181","nombre":"JUEGO DE GEOMETRIA MEDIANO REGLA DE 30CM","cantidad":1},{"codigo":"SP077","nombre":"LANA EN BOLA","cantidad":1},{"codigo":"SP082","nombre":"LAPIZ No. 2","cantidad":12},{"codigo":"SP086","nombre":"MARCADOR DELGADO 12 COLORES","cantidad":1},{"codigo":"SP261","nombre":"MARCADOR GRUESO PUNTA BISELADA 12 COLORES","cantidad":1},{"codigo":"SP088","nombre":"MARCADOR PERMANENTE DELGADO NEGRO SHARPIE","cantidad":1},{"codigo":"SP093","nombre":"MASKING TAPE 2 PULGADAS","cantidad":1},{"codigo":"SP094","nombre":"MELODICA","cantidad":1},{"codigo":"SP097","nombre":"MOCHILA DIFERENTES DISEÑOS","cantidad":1},{"codigo":"SP103","nombre":"PAPEL ARIEL COVER BLOCK CARTA","cantidad":2},{"codigo":"SP105","nombre":"PAPEL CHINA PLIEGO COLORES","cantidad":3},{"codigo":"SP265","nombre":"PAPEL DE CHINA CON TEXTURA VISUAL","cantidad":1},{"codigo":"SP276","nombre":"PAQUETE DE FOAMY MOLDEABLE FAST 10G 24 COLORES","cantidad":1},{"codigo":"SP114","nombre":"PINCEL No. 4 PUNTA RENDONDA","cantidad":1},{"codigo":"SP116","nombre":"PINCEL No. 9 PUNTA REDONDA","cantidad":1},{"codigo":"SP112","nombre":"PINCEL No. 10 PUNTA CUADRADA","cantidad":1},{"codigo":"SP113","nombre":"PINCEL No. 4 PUNTA CUADRADA","cantidad":1},{"codigo":"SP119","nombre":"PLASTICINA BARRAS DIFERENTES COLORES - CAJA","cantidad":1},{"codigo":"SP266","nombre":"PLIEGO DE PAPEL ACUARELA","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLORES","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLOR NEGRO","cantidad":1},{"codigo":"SP261","nombre":"PLIEGO DE PAPEL KRAFT GRUESO","cantidad":3},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR VERDE","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR ROJO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR AZUL","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR MORADO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR NARANJA","cantidad":1},{"codigo":"SP263","nombre":"PLIEGO DE TEXCOTE FEDRIGONI 210G 72X102 CM BLANCO","cantidad":1},{"codigo":"SP126","nombre":"SACAPUNTAS SENCILLO CON DEPOSITO","cantidad":1},{"codigo":"SP267","nombre":"SOBRE PLASTICO CON CIERRE TAMAÑO OFICIO","cantidad":1},{"codigo":"SP185","nombre":"TEMPERAS DE 12 COLORES","cantidad":1},{"codigo":"SP134","nombre":"TIJERAS PUNTA REDONDA","cantidad":1}],"requisitos":["iPAD 64 GB - 8a. GENERACION 10.2 PULGADAS - WIFI - (Mínimo)"]},"4 PRIMARIA":{"titulo":"4 PRIMARIA","libros":[{"codigo":"IS005","nombre":"ROBOTIC LEGO KITS","editorial":"M.C.","formato":"LABORATORIO"},{"codigo":"BK021","nombre":"EJERCICIOS DE CALIGRAFIA 4","editorial":"ALFA EDIC.","formato":"FISICO"},{"codigo":"BK075","nombre":"CIENCIAS SOCIALES 4 CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK013","nombre":"COMUNICACION Y LENGUAJE 4 CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK052","nombre":"HABILIDADES LECTORAS 4","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK157","nombre":"GRAMMAR RIGHT LEVEL D","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK158","nombre":"SOUNDS RIGHT D","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK131","nombre":"PHENOMENAL SCIENCE LEVEL 4: STUDENT BOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK176","nombre":"PHENOMENAL SCIENCE LEVEL 4: WORKBOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"IS004","nombre":"READING CORNER LIBRARY","editorial":"M.C.","formato":"FÍSICO"},{"codigo":"BK040","nombre":"ENVISION 2.0 - NUMERO 5 VOLUMEN 1 Y 2","editorial":"SAVVAS","formato":"FISICO"},{"codigo":"IS002A","nombre":"COMMUNICATION TOOLS / VIRTUAL LEARNING","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS003","nombre":"COMPUTER SOFTWARE","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS008","nombre":"TECHNOLOGY TOOLS","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"BKO71D","nombre":"MATIFIC","editorial":"MATIFIC","formato":"DIGITAL"},{"codigo":"BK165D","nombre":"COMPETITIVIDAD DIGITAL CURSO I.A. 4","editorial":"IBERITEC","formato":"DIGITAL"}],"materiales":[{"codigo":"SP253","nombre":"ACUARELAS 12 COLORES","cantidad":1},{"codigo":"SP002","nombre":"AGENDA COCIDA ESCOLAR MONTANO COLLEGE","cantidad":1},{"codigo":"SP005","nombre":"AUDIFONOS CON DIADEMA","cantidad":1},{"codigo":"SP254","nombre":"BARRA DE CARBONCILLO","cantidad":1},{"codigo":"SP205","nombre":"BLOCK DOBLE OFICIO 120 GR SIN MARGEN 50 HOJAS","cantidad":1},{"codigo":"SP200","nombre":"BOLIGRAFO AZUL M.C.","cantidad":1},{"codigo":"SP192","nombre":"BOLIGRAFO NEGRO M.C.","cantidad":1},{"codigo":"SP201","nombre":"BOLIGRAFO ROJO M.C.","cantidad":1},{"codigo":"SP255","nombre":"BORRADOR DE CHICLE","cantidad":1},{"codigo":"SP013","nombre":"BORRADOR DE LAPIZ","cantidad":1},{"codigo":"SP256","nombre":"CANVA O LIENZO DE 40 X 50 CM","cantidad":1},{"codigo":"SP023","nombre":"CRAYON MADERA 12 COLORES","cantidad":1},{"codigo":"SP257","nombre":"CRAYONES OLEO PASTEL 12 COLORES","cantidad":1},{"codigo":"SP035","nombre":"CUADERNO DE SOLFA - MEDIA CARTA","cantidad":1},{"codigo":"SP026","nombre":"CUADERNO DOBLE LINEA CARTA 100 HOJAS","cantidad":4},{"codigo":"SP025","nombre":"CUADERNO CUADRICULA CARTA 100 HOJAS","cantidad":2},{"codigo":"SP039","nombre":"ESTUCHE PLASTICO CON ZIPPER","cantidad":1},{"codigo":"SP138","nombre":"FASTENER PLASTICO","cantidad":3},{"codigo":"SP042","nombre":"FICHAS MEDIA CARTA BLANCO X100","cantidad":1},{"codigo":"SP043","nombre":"FICHAS MEDIA CARTA LINEAS X100","cantidad":1},{"codigo":"SP050","nombre":"FOLDER CARTA ROJO","cantidad":1},{"codigo":"SP047","nombre":"FOLDER CARTA AMARILLO","cantidad":1},{"codigo":"SP049","nombre":"FOLDER CARTA  NARANJA","cantidad":1},{"codigo":"SP059","nombre":"GOMA EN BARRA 20 GR.","cantidad":1},{"codigo":"SP058","nombre":"GOMA BLANCA 8 ONZ.","cantidad":1},{"codigo":"SP060","nombre":"GOMA SILICON 100 ML","cantidad":1},{"codigo":"SP260","nombre":"HOJA DE ACETATO CARTA","cantidad":2},{"codigo":"SP063","nombre":"HOJAS BOND CARTA BLANCO (CIENTO)","cantidad":1},{"codigo":"SP064","nombre":"HOJAS BOND CARTA CON LINEAS (CIENTO)","cantidad":1},{"codigo":"SP066","nombre":"HOJAS CARTA 120 GR (CIENTO)","cantidad":1},{"codigo":"SP065","nombre":"HOJAS CARTA CUADRICULA GRANDE (CIENTO)","cantidad":1},{"codigo":"SP070","nombre":"HOJA FOAMY LISO","cantidad":1},{"codigo":"SP072","nombre":"HOJA FOAMY CON TEXTURA","cantidad":1},{"codigo":"SP181","nombre":"JUEGO DE GEOMETRIA MEDIANO REGLA DE 30 CM","cantidad":1},{"codigo":"SP082","nombre":"LAPIZ No. 2","cantidad":1},{"codigo":"SP077","nombre":"LANA EN BOLA","cantidad":1},{"codigo":"SP086","nombre":"MARCADOR DELGADO 12 COLORES","cantidad":1},{"codigo":"SP261","nombre":"MARCADOR GRUESO PUNTA BISELADA 12 COLORES","cantidad":1},{"codigo":"SP088","nombre":"MARCADOR PERMANENTE DELGADO NEGRO SHARPIE","cantidad":1},{"codigo":"SP093","nombre":"MASKING TAPE DE 2 PULGADAS","cantidad":1},{"codigo":"SP126","nombre":"MASKING TAPE 1 PULGADA","cantidad":1},{"codigo":"SP094","nombre":"MELODICA","cantidad":1},{"codigo":"SP097","nombre":"MOCHILA DIFERENTES DISEÑOS","cantidad":1},{"codigo":"SP103","nombre":"PAPEL ARIEL COVER BLOCK CARTA","cantidad":2},{"codigo":"SP105","nombre":"PAPEL CHINA PLIEGO COLORES","cantidad":1},{"codigo":"SP265","nombre":"PAPEL DE CHINA CON TEXTURA VISUAL","cantidad":1},{"codigo":"SP276","nombre":"PAQUETE DE FOAMY MOLDEABLE FAST 10G 24 COLORES","cantidad":1},{"codigo":"SP114","nombre":"PINCEL No. 4 PUNTA RENDONDA","cantidad":1},{"codigo":"SP116","nombre":"PINCEL No. 9 PUNTA REDONDA","cantidad":1},{"codigo":"SP112","nombre":"PINCEL No. 10 PUNTA CUADRADA","cantidad":1},{"codigo":"SP113","nombre":"PINCEL No. 4 PUNTA CUADRADA","cantidad":1},{"codigo":"SP118","nombre":"PLASTICINA BARRAS DIFERENTES COLORES - CAJA","cantidad":1},{"codigo":"SP266","nombre":"PLIEGO DE PAPEL ACUARELA","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLORES","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLOR NEGRO","cantidad":1},{"codigo":"SP261","nombre":"PLIEGO DE PAPEL KRAFT GRUESO","cantidad":3},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR AMARILLO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR VERDE","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR ROJO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR AZUL","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR MORADO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR NARANJA","cantidad":1},{"codigo":"SP263","nombre":"PLIEGO DE TEXCOTE FEDRIGONI 210G 72X102 CM BLANCO","cantidad":1},{"codigo":"SP176","nombre":"RESALTADOR AMARILLO","cantidad":1},{"codigo":"SP126","nombre":"SACAPUNTAS SENCILLO CON DEPOSITO","cantidad":1},{"codigo":"SP267","nombre":"SOBRE PLASTICO CON CIERRE TAMAÑO OFICIO","cantidad":1},{"codigo":"SP185","nombre":"TEMPERAS DE 12 COLORES","cantidad":1},{"codigo":"SP134","nombre":"TIJERAS PUNTA REDONDA","cantidad":1}],"requisitos":["iPAD 64 GB - 8a. GENERACION 10.2 PULGADAS - WIFI - (Mínimo)"]},"5 PRIMARIA":{"titulo":"5 PRIMARIA","libros":[{"codigo":"IS005","nombre":"ROBOTIC LEGO KITS","editorial":"M.C.","formato":"LABORATORIO"},{"codigo":"BK022","nombre":"EJERCICIOS DE CALIGRAFIA 5","editorial":"ALFA EDIC.","formato":"FISICO"},{"codigo":"BK014","nombre":"COMUNICACION Y LENGUAJE 5 CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK076","nombre":"CIENCIAS SOCIALE 5 -CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK159","nombre":"GRAMMAR RIGHT LEVEL E","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK160","nombre":"SOUNDS RIGHT  LEVEL E","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK132","nombre":"PHENOMENAL SCIENCE LEVEL 5: STUDENT BOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK177","nombre":"PHENOMENAL SCIENCE LEVEL 5: WORKBOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK004","nombre":"ACHIEVE TEENBIZ3000- INGLES-ESPAÑOL","editorial":"ACHIEVE","formato":"DIGITAL"},{"codigo":"BK041","nombre":"ENVISION 2.0 - NUMERO 6 VOLUMEN 1 Y 2","editorial":"SAVVAS","formato":"FISICO"},{"codigo":"IS002A","nombre":"COMMUNICATION TOOLS / VIRTUAL LEARNING","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS003","nombre":"COMPUTER SOFTWARE","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS008","nombre":"TECHNOLOGY TOOLS","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"BK071E","nombre":"MATIFIC","editorial":"MATIFIC","formato":"DIGITAL"},{"codigo":"BK165E","nombre":"COMPETITIVIDAD DIGITAL CURSO I.A. 5","editorial":"IBERITEC","formato":"DIGITAL"}],"materiales":[{"codigo":"SP253","nombre":"ACUARELAS 24 COLORES","cantidad":1},{"codigo":"SP002","nombre":"AGENDA ESCOLAR MONTANO COLLEGE","cantidad":1},{"codigo":"SP005","nombre":"AUDIFONOS  CON DIADEMA","cantidad":1},{"codigo":"SP254","nombre":"BARRA DE CARBONCILLO","cantidad":1},{"codigo":"SP205","nombre":"BLOCK DOBLE OFICIO 120 GR SIN MARGEN 50 HOJAS","cantidad":1},{"codigo":"SP200","nombre":"BOLIGRAFO AZUL M.C.","cantidad":1},{"codigo":"SP192","nombre":"BOLIGRAFO NEGRO M.C.","cantidad":1},{"codigo":"SP201","nombre":"BOLIGRAFO ROJO M.C.","cantidad":1},{"codigo":"SP255","nombre":"BORRADOR DE CHICLE","cantidad":1},{"codigo":"SP013","nombre":"BORRADOR DE LAPIZ","cantidad":1},{"codigo":"SP256","nombre":"CANVA O LIENZO DE 40 X 50 CM","cantidad":1},{"codigo":"SP173","nombre":"CANDADO DE COMBINACION","cantidad":1},{"codigo":"SP018","nombre":"CARTAPACIO 1\" DE TRES AGUJEROS","cantidad":1},{"codigo":"SP023","nombre":"CRAYON MADERA 12 COLORES","cantidad":1},{"codigo":"SP257","nombre":"CRAYONES OLEO PASTEL 24 COLORES","cantidad":1},{"codigo":"SP035","nombre":"CUADERNO DE SOLFA MEDIA CARTA","cantidad":1},{"codigo":"SP026","nombre":"CUADERNO DOBLE LINEA CARTA 100 HOJAS","cantidad":4},{"codigo":"SP025","nombre":"CUADERNO CUADRICULA MEDIANA CARTA 100 HOJAS","cantidad":2},{"codigo":"SP039","nombre":"ESTUCHE PLASTICO CON ZIPPER","cantidad":1},{"codigo":"SP059","nombre":"GOMA EN BARRA 20 GR.","cantidad":1},{"codigo":"SP058","nombre":"GOMA BLANCA 8 ONZ.","cantidad":1},{"codigo":"SP060","nombre":"GOMA SILICON 100 ML","cantidad":1},{"codigo":"SP260","nombre":"HOJA DE ACETATO CARTA","cantidad":2},{"codigo":"SP063","nombre":"HOJAS BOND CARTA BLANCO (CIENTO)","cantidad":1},{"codigo":"SP064","nombre":"HOJAS BOND CARTA CON LINEA (CIENTO)","cantidad":1},{"codigo":"SP066","nombre":"HOJAS CARTA 120 GR (CIENTO)","cantidad":1},{"codigo":"SP065","nombre":"HOJAS CARTA CUADRICULA GRANDE (CIENTO)","cantidad":1},{"codigo":"SP070","nombre":"HOJA FOAMY LISO","cantidad":1},{"codigo":"SP072","nombre":"HOJA FOAMY CON TEXTURA","cantidad":1},{"codigo":"SP181","nombre":"JUEGO DE GEOMETRIA MEDIANO REGLA DE 30 CM","cantidad":1},{"codigo":"SP082","nombre":"LAPIZ No. 2","cantidad":1},{"codigo":"SP077","nombre":"LANA EN BOLA","cantidad":1},{"codigo":"SP086","nombre":"MARCADOR DELGADO 12 COLORES","cantidad":1},{"codigo":"SP261","nombre":"MARCADOR GRUESO PUNTA BISELADA 12 COLORES","cantidad":1},{"codigo":"SP088","nombre":"MARCADOR PERMANENTE DELGADO NEGRO SHARPIE","cantidad":2},{"codigo":"SP093","nombre":"MASKING TAPE DE 2 PULGADAS","cantidad":1},{"codigo":"SP094","nombre":"MELODICA","cantidad":1},{"codigo":"SP097","nombre":"MOCHILA DIFERENTES DISEÑOS","cantidad":1},{"codigo":"SP103","nombre":"PAPEL ARIEL COVER BLOCK CARTA","cantidad":1},{"codigo":"SP105","nombre":"PAPEL CHINA PLIEGO COLORES","cantidad":1},{"codigo":"SP265","nombre":"PAPEL DE CHINA CON TEXTURA VISUAL","cantidad":1},{"codigo":"SP276","nombre":"PAQUETE DE FOAMY MOLDEABLE FAST 10G 24 COLORES","cantidad":1},{"codigo":"SP114","nombre":"PINCEL No. 4 PUNTA RENDONDA","cantidad":1},{"codigo":"SP116","nombre":"PINCEL No. 9 PUNTA REDONDA","cantidad":1},{"codigo":"SP112","nombre":"PINCEL No. 10 PUNTA CUADRADA","cantidad":1},{"codigo":"SP113","nombre":"PINCEL No. 4 PUNTA CUADRADA","cantidad":1},{"codigo":"SP118","nombre":"PLASTICINA BARRAS DIFERENTES COLORES - CAJA","cantidad":2},{"codigo":"SP266","nombre":"PLIEGO DE PAPEL ACUARELA","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLORES","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLOR NEGRO","cantidad":1},{"codigo":"SP261","nombre":"PLIEGO DE PAPEL KRAFT GRUESO","cantidad":3},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR AMARILLO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR VERDE","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR ROJO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR AZUL","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR MORADO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR NARANJA","cantidad":1},{"codigo":"SP263","nombre":"PLIEGO DE TEXCOTE FEDRIGONI 210G 72X102 CM BLANCO","cantidad":1},{"codigo":"SP116","nombre":"SACAPUNTAS SENCILLO CON DEPOSITO","cantidad":1},{"codigo":"SP182","nombre":"SEPARADOR PARA CARTAPACIO 3 AGUJEROS","cantidad":1},{"codigo":"SP267","nombre":"SOBRE PLASTICO CON CIERRE OFICIO","cantidad":1},{"codigo":"SP185","nombre":"TEMPERAS DE 12 COLORES","cantidad":1},{"codigo":"SP134","nombre":"TIJERAS DE 8\"","cantidad":1}],"requisitos":["iPAD 64 GB - 8a. GENERACION 10.2 PULGADAS - WIFI - (Mínimo)"]},"6 PRIMARIA":{"titulo":"6 PRIMARIA","libros":[{"codigo":"IS005","nombre":"ROBOTIC LEGO KITS","editorial":"M.C.","formato":"LABORATORIO"},{"codigo":"BK023","nombre":"EJERCICIOS DE CALIGRAFIA 6","editorial":"ALFA EDIC.","formato":"FISICO"},{"codigo":"BK077","nombre":"CIENCIAS SOCIALES 6 CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK015","nombre":"COMUNICACION Y LENGUAJE 6 CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK161","nombre":"FOCUS ON GRAMMAR 1 (4TH EDITION) - WORKBOOK + EBOOK BUNDLE","editorial":"PEARSON","formato":"FISICO / VIRTUAL"},{"codigo":"BK133","nombre":"PHENOMENAL SCIENCE LEVEL 6: STUDENT BOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK178","nombre":"PHENOMENAL SCIENCE LEVEL 6: WORKBOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK042","nombre":"ENVISION 2.0 - NUMERO 7 VOLUMEN 1 Y 2","editorial":"SAVVAS","formato":"FISICO"},{"codigo":"IS002A","nombre":"COMMUNICATION TOOLS / VIRTUAL LEARNING","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS003","nombre":"COMPUTER SOFTWARE","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS008","nombre":"TECHNOLOGY TOOLS","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"BK004","nombre":"ACHIEVE TEENBIZ3000- INGLES/ESPAÑOL","editorial":"ACHIEVE","formato":"DIGITAL"},{"codigo":"BK071F","nombre":"MATIFIC","editorial":"MATIFIC","formato":"DIGITAL"},{"codigo":"BK165F","nombre":"COMPETITIVIDAD DIGITAL CURSO I.A. 6","editorial":"IBERITEC","formato":"DIGITAL"}],"materiales":[{"codigo":"SP253","nombre":"ACUARELAS 12 COLORES","cantidad":1},{"codigo":"SP002","nombre":"AGENDA ESCOLAR MONTANO COLLEGE","cantidad":1},{"codigo":"SP005","nombre":"AUDIFONOS  CON DIADEMA","cantidad":1},{"codigo":"SP254","nombre":"BARRA DE CARBONCILLO","cantidad":1},{"codigo":"SP205","nombre":"BLOCK DOBLE OFICIO 120 GR SIN MARGEN 50 HOJAS","cantidad":1},{"codigo":"SP200","nombre":"BOLIGRAFO AZUL M.C.","cantidad":1},{"codigo":"SP192","nombre":"BOLIGRAFO NEGRO M.C.","cantidad":1},{"codigo":"SP201","nombre":"BOLIGRAFO ROJO M.C.","cantidad":1},{"codigo":"SP255","nombre":"BORRADOR DE CHICLE","cantidad":1},{"codigo":"SP013","nombre":"BORRADOR DE LAPIZ","cantidad":1},{"codigo":"SP256","nombre":"CANVA O LIENZO DE 40 X 50 CM","cantidad":1},{"codigo":"SP173","nombre":"CANDADO DE COMBINACION","cantidad":1},{"codigo":"SP018","nombre":"CARTAPACIO DE 1\" DE 3 AGUJEROS","cantidad":1},{"codigo":"SP019","nombre":"COMPAS","cantidad":1},{"codigo":"SP023","nombre":"CRAYON MADERA 12 COLORES","cantidad":1},{"codigo":"SP257","nombre":"CRAYONES OLEO PASTEL 12 COLORES","cantidad":1},{"codigo":"SP025","nombre":"CUADERNO CUADRICULA CARTA 100 HOJAS","cantidad":2},{"codigo":"SP035","nombre":"CUADERNO DE SOLFA MEDIA CARTA","cantidad":1},{"codigo":"SP026","nombre":"CUADERNO DOBLE LINEA CARTA 100 HOJAS","cantidad":4},{"codigo":"SP039","nombre":"ESTUCHE PLASTICO CON ZIPPER TAMAÑO OFICIO","cantidad":1},{"codigo":"SP138","nombre":"FASTENER PLASTICO","cantidad":5},{"codigo":"SP049","nombre":"FOLDER CARTA  NARANJA","cantidad":1},{"codigo":"SP047","nombre":"FOLDER CARTA AMARILLO","cantidad":1},{"codigo":"SP048","nombre":"FOLDER CARTA AZUL","cantidad":1},{"codigo":"SP050","nombre":"FOLDER CARTA ROJO","cantidad":1},{"codigo":"SP051","nombre":"FOLDER CARTA VERDE","cantidad":1},{"codigo":"SP059","nombre":"GOMA EN BARRA 20 GR.","cantidad":1},{"codigo":"SP058","nombre":"GOMA BLANCA 8 ONZ.","cantidad":1},{"codigo":"SP060","nombre":"GOMA SILICON 100 ML","cantidad":1},{"codigo":"SP260","nombre":"HOJA DE ACETATO CARTA","cantidad":2},{"codigo":"SP063","nombre":"HOJAS BOND CARTA CON LINEAS (CIENTO)","cantidad":1},{"codigo":"SP065","nombre":"HOJAS BOND CARTA CUADRICULA GRANDE (CIENTO)","cantidad":1},{"codigo":"SP063","nombre":"HOJAS BOND CARTA BLANCO (CIENTO)","cantidad":1},{"codigo":"SP070","nombre":"HOJA FOAMY LISO","cantidad":1},{"codigo":"SP072","nombre":"HOJA FOAMY CON TEXTURA","cantidad":1},{"codigo":"SP181","nombre":"JUEGO DE GEOMETRIA MEDIANO REGLA DE 30 CM","cantidad":1},{"codigo":"SP077","nombre":"LANA EN BOLA","cantidad":2},{"codigo":"SP082","nombre":"LAPIZ No. 2","cantidad":1},{"codigo":"SP086","nombre":"MARCADOR DELGADO 12 COLORES","cantidad":1},{"codigo":"SP261","nombre":"MARCADOR GRUESO PUNTA BISELADA 12 COLORES","cantidad":1},{"codigo":"SP088","nombre":"MARCADOR PERMANENTE DELGADO NEGRO SHARPIE","cantidad":1},{"codigo":"SP093","nombre":"MASKING TAPE DE 2 PULGADAS","cantidad":1},{"codigo":"SP094","nombre":"MELODICA","cantidad":1},{"codigo":"SP097","nombre":"MOCHILA DIFERENTES DISEÑOS","cantidad":1},{"codigo":"SP104","nombre":"PAPEL CASCARA DE HUEVO BLOCK CARTA","cantidad":1},{"codigo":"SP103","nombre":"PAPEL ARIEL COVER BLOCK CARTA","cantidad":1},{"codigo":"SP105","nombre":"PAPEL CHINA PLIEGO COLORES","cantidad":1},{"codigo":"SP265","nombre":"PAPEL DE CHINA CON TEXTURA VISUAL","cantidad":1},{"codigo":"SP276","nombre":"PAQUETE DE FOAMY MOLDEABLE FAST 10G 24 COLORES","cantidad":1},{"codigo":"SP114","nombre":"PINCEL No. 4 PUNTA RENDONDA","cantidad":1},{"codigo":"SP116","nombre":"PINCEL No. 9 PUNTA REDONDA","cantidad":1},{"codigo":"SP112","nombre":"PINCEL No. 10 PUNTA CUADRADA","cantidad":1},{"codigo":"SP113","nombre":"PINCEL No. 4 PUNTA CUADRADA","cantidad":1},{"codigo":"SP118","nombre":"PLASTICINA BARRAS DIFERENTES COLORES - CAJA","cantidad":1},{"codigo":"SP266","nombre":"PLIEGO DE PAPEL ACUARELA","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLORES","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLOR NEGRO","cantidad":1},{"codigo":"SP261","nombre":"PLIEGO DE PAPEL KRAFT GRUESO","cantidad":3},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR AMARILLO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR VERDE","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR ROJO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR AZUL","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR MORADO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR NARANJA","cantidad":1},{"codigo":"SP263","nombre":"PLIEGO DE TEXCOTE FEDRIGONI 210G 72X102 CM BLANCO","cantidad":1},{"codigo":"SP126","nombre":"SACAPUNTAS SENCILLO CON DEPOSITO","cantidad":1},{"codigo":"SP182","nombre":"SEPARADOR PARA CARTAPECIO 3 AGUJEROS","cantidad":1},{"codigo":"SP267","nombre":"SOBRE PLASTICO CON CIERRE TAMAÑO OFICIO","cantidad":1},{"codigo":"SP185","nombre":"TEMPERAS DE 12 COLORES","cantidad":1},{"codigo":"SP133","nombre":"TIJERAS DE 8\"","cantidad":1}],"requisitos":["iPAD 64 GB - 8a. GENERACION 10.2 PULGADAS - WIFI - (Mínimo)"]}};
+    const LISTAS_2027 = {"1 PRIMARIA":{"titulo":"1 PRIMARIA","libros":[{"codigo":"IS005","nombre":"ROBOTIC LEGO KITS","editorial":"M.C.","formato":"LABORATORIO"},{"codigo":"BK018","nombre":"EJERCICIOS DE CALIGRAFIA 1","editorial":"ALFA EDIC.","formato":"FISICO"},{"codigo":"BK010","nombre":"COMUNICACION Y LENGUAJE 1. CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK049","nombre":"HABILIDADES LECTORAS 1 CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK072","nombre":"MEDIO SOCIAL 1","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK151","nombre":"GRAMMAR RIGHT LEVEL A","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK152","nombre":"SOUNDS RIGHT A","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK128","nombre":"PHENOMENAL SCIENCE LEVEL 1: STUDENT BOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK173","nombre":"PHENOMENAL SCIENCE LEVEL 1: WORKBOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"IS004","nombre":"READING CORNER LIBRARY","editorial":"M.C.","formato":"FÍSICO"},{"codigo":"BK037","nombre":"ENVISION - NUMERO 2 VOLUMEN 1 Y 2","editorial":"SAVVAS","formato":"FISICO"},{"codigo":"IS002A","nombre":"COMMUNICATION TOOLS / VIRTUAL LEARNING","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS003","nombre":"COMPUTER SOFTWARE","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS008","nombre":"TECHNOLOGY TOOLS","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"BK071A","nombre":"MATIFIC","editorial":"MATIFIC","formato":"DIGITAL"},{"codigo":"BK165A","nombre":"COMPETITIVIDAD DIGITAL CURSO I.A. 1","editorial":"IBERITEC","formato":"DIGITAL"}],"materiales":[{"codigo":"SP253","nombre":"ACUARELAS 12 COLORES","cantidad":1},{"codigo":"SP002","nombre":"AGENDA ESCOLAR MONTANO COLLEGE","cantidad":1},{"codigo":"SP005","nombre":"AUDIFONOS CON DIADEMA","cantidad":1},{"codigo":"SP254","nombre":"BARRA DE CARBONCILLO","cantidad":1},{"codigo":"SP201","nombre":"BOLIGRAFO ROJO M.C.","cantidad":1},{"codigo":"SP255","nombre":"BORRADOR DE CHICLE","cantidad":1},{"codigo":"SP013","nombre":"BORRADOR DE LAPIZ","cantidad":1},{"codigo":"SP256","nombre":"CANVA O LIENZO DE 40 X 50 CM","cantidad":1},{"codigo":"SP023","nombre":"CRAYON MADERA 12 COLORES","cantidad":1},{"codigo":"SP257","nombre":"CRAYONES OLEO PASTEL 12 COLORES","cantidad":1},{"codigo":"SP258","nombre":"CUADERNO LINEAS 40 HOJAS","cantidad":1},{"codigo":"SP026","nombre":"CUADERNO DOBLE LINEA CARTA 100 HOJAS","cantidad":4},{"codigo":"SP025","nombre":"CUADERNO CUADRICULA 100 HOJAS","cantidad":1},{"codigo":"SP034","nombre":"CUADERNO SIN LINEAS  CARTA 100 HOJAS","cantidad":1},{"codigo":"SP033","nombre":"CUADERNO SCKETCH 180 GR.TAMAÑO A4 PARA DIBUJO","cantidad":1},{"codigo":"SP040","nombre":"ESTUCHE SABLON (CAJA)","cantidad":1},{"codigo":"SP138","nombre":"FASTENER PLASTICO","cantidad":5},{"codigo":"SP050","nombre":"FOLDER CARTA  ROJO","cantidad":1},{"codigo":"SP047","nombre":"FOLDER CARTA AMARILLO","cantidad":1},{"codigo":"SP049","nombre":"FOLDER CARTA NARANJA","cantidad":1},{"codigo":"SP051","nombre":"FOLDER CARTA VERDE","cantidad":1},{"codigo":"SP052","nombre":"FOLDER CARTA AZUL","cantidad":1},{"codigo":"SP059","nombre":"GOMA EN BARRA 20 GR.","cantidad":1},{"codigo":"SP058","nombre":"GOMA BLANCA 8 ONZ.","cantidad":1},{"codigo":"SP060","nombre":"GOMA SILICON  100 ML","cantidad":1},{"codigo":"SP260","nombre":"HOJA DE ACETATO CARTA","cantidad":2},{"codigo":"SP063","nombre":"HOJAS BOND CARTA EN BLANCO (CIENTO)","cantidad":1},{"codigo":"SP066","nombre":"HOJAS CARTA 120 GR (CIENTO)","cantidad":1},{"codigo":"SP065","nombre":"HOJAS CARTA CUADRICULA GRANDE (CIENTO)","cantidad":1},{"codigo":"SP068","nombre":"HOJAS DOBLE LINEA TAMAÑO CARTA (CIENTO)","cantidad":1},{"codigo":"SP070","nombre":"HOJA FOAMY LISO","cantidad":1},{"codigo":"SP072","nombre":"HOJA FOAMY CON TEXTURA","cantidad":1},{"codigo":"SP082","nombre":"LAPIZ No. 2","cantidad":12},{"codigo":"SP077","nombre":"LANA EN BOLA","cantidad":2},{"codigo":"SP085","nombre":"LIMPIA PIPAS","cantidad":6},{"codigo":"SP086","nombre":"MARCADOR DELGADO 12 COLORES","cantidad":1},{"codigo":"SP261","nombre":"MARCADOR GRUESO PUNTA BISELADA 12 COLORES","cantidad":1},{"codigo":"SP086","nombre":"MARCADOR PERMANENTE DELGADO NEGRO SHARPIE","cantidad":1},{"codigo":"SP093","nombre":"MASKING TAPE DE 2 PULGADAS","cantidad":1},{"codigo":"SP094","nombre":"MELODICA","cantidad":1},{"codigo":"SP097","nombre":"MOCHILA DIFERENTES DISEÑOS","cantidad":1},{"codigo":"SP100","nombre":"PALETAS DE COLORES PAQUETE DE 50","cantidad":1},{"codigo":"SP266","nombre":"PLIEGO DE PAPEL ACUARELA","cantidad":1},{"codigo":"SP103","nombre":"PAPEL ARIEL COVER BLOCK CARTA","cantidad":1},{"codigo":"SP105","nombre":"PAPEL CHINA PLIEGO COLORES","cantidad":6},{"codigo":"SP265","nombre":"PAPEL DE CHINA CON TEXTURA VISUAL","cantidad":1},{"codigo":"SP276","nombre":"PAQUETE DE FOAMY MOLDEABLE FAST 10G 24 COLORES","cantidad":1},{"codigo":"SP114","nombre":"PINCEL No. 4 PUNTA RENDONDA","cantidad":1},{"codigo":"SP116","nombre":"PINCEL No. 9 PUNTA REDONDA","cantidad":1},{"codigo":"SP112","nombre":"PINCEL No. 10 PUNTA CUADRADA","cantidad":1},{"codigo":"SP113","nombre":"PINCEL No. 4 PUNTA CUADRADA","cantidad":1},{"codigo":"SP118","nombre":"PLASTICINA BARRAS DIFERENTES COLORES - CAJA","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLORES","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLOR NEGRO","cantidad":1},{"codigo":"SP261","nombre":"PLIEGO DE PAPEL KRAFT GRUESO","cantidad":3},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR VERDE","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR ROJO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR AZUL","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR MORADO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR NARANJA","cantidad":1},{"codigo":"SP263","nombre":"PLIEGO DE TEXCOTE FEDRIGONI 210G 72X102 CM BLANCO","cantidad":1},{"codigo":"SP175","nombre":"REGLA DE 30 CMS","cantidad":1},{"codigo":"SP176","nombre":"RESALTADOR AMARILLO","cantidad":1},{"codigo":"SP126","nombre":"SACAPUNTAS SENCILLO CON DEPOSITO","cantidad":1},{"codigo":"SP130","nombre":"SOBRE PLASTICO CON CIERRE TAMAÑO CARTA","cantidad":1},{"codigo":"SP264","nombre":"SUJETA DOCUMENTOS MEDIANO NEGRO","cantidad":1},{"codigo":"SP185","nombre":"TEMPERAS DE 12 COLORES","cantidad":1},{"codigo":"SP134","nombre":"TIJERAS PUNTA REDONDA","cantidad":1}],"requisitos":["iPAD 64 GB - 8a. GENERACION 10.2 PULGADAS - WIFI - (Mínimo)"]},"2 PRIMARIA":{"titulo":"2 PRIMARIA","libros":[{"codigo":"IS005","nombre":"ROBOTIC LEGO KITS","editorial":"M.C.","formato":"LABORATORIO"},{"codigo":"BK019","nombre":"EJERCICIOS  DE CALIGRAFIA 2","editorial":"ALFA EDIC.","formato":"FISICO"},{"codigo":"BK011","nombre":"COMUNICACION Y LENGUAJE 2 -","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK050","nombre":"HABILIDADES LECTORAS 2 CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK073","nombre":"MEDIO SOCIAL 2 CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK153","nombre":"GRAMMAR RIGHT LEVEL B","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK154","nombre":"SOUNDS RIGHT B","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK129","nombre":"PHENOMENAL SCIENCE LEVEL 2: STUDENT BOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK174","nombre":"PHENOMENAL SCIENCE LEVEL 2: WORKBOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"IS004","nombre":"READING CORNER LIBRARY","editorial":"M.C.","formato":"FÍSICO"},{"codigo":"BK038","nombre":"ENVISION 2.0 - NUMERO 3 VOLUMEN 1 Y 2","editorial":"SAVVAS","formato":"FISICO"},{"codigo":"IS002A","nombre":"COMMUNICATION TOOLS / VIRTUAL LEARNING","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS003","nombre":"COMPUTER SOFTWARE","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS008","nombre":"TECNOLOGY TOOLS","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"BK071B","nombre":"MATIFIC","editorial":"MATIFIC","formato":"DIGITAL"},{"codigo":"BK165B","nombre":"COMPETITIVIDAD DIGITAL CURSO I.A. 2","editorial":"IBERITEC","formato":"DIGITAL"}],"materiales":[{"codigo":"SP253","nombre":"ACUARELAS 12 COLORES FAST","cantidad":1},{"codigo":"SP002","nombre":"AGENDA ESCOLAR MONTANO COLLEGE","cantidad":1},{"codigo":"SP005","nombre":"AUDIFONOS CON DIADEMA","cantidad":1},{"codigo":"SP254","nombre":"BARRA DE CARBONCILLO","cantidad":1},{"codigo":"SP205","nombre":"BLOCK DOBLE OFICIO 120 GR SIN MARGEN 50 HOJAS","cantidad":1},{"codigo":"SP201","nombre":"BOLIGRAFO ROJO M.C.","cantidad":1},{"codigo":"SP255","nombre":"BORRADOR DE CHICLE","cantidad":1},{"codigo":"SP013","nombre":"BORRADOR DE LAPIZ","cantidad":1},{"codigo":"SP256","nombre":"CANVA O LIENZO DE 40 X 50 CM","cantidad":1},{"codigo":"SP023","nombre":"CRAYON MADERA 12 COLORES","cantidad":1},{"codigo":"SP257","nombre":"CRAYONES OLEO PASTEL 12 COLORES","cantidad":1},{"codigo":"SP258","nombre":"CUADERNO LINEAS 40 HOJAS","cantidad":1},{"codigo":"SP180","nombre":"CUADERNO DE LINEAS CARTA 100 HOJAS","cantidad":2},{"codigo":"SP026","nombre":"CUADERNO DOBLE LINEA CARTA 100 HOJAS","cantidad":3},{"codigo":"SP025","nombre":"CUADERNO CUADRICULA CARTA 100 HOJAS","cantidad":1},{"codigo":"SP034","nombre":"CUADERNO SIN LINEAS 100 HOJAS CARTA","cantidad":2},{"codigo":"SP039","nombre":"ESTUCHE PLASTICO CON ZIPPER","cantidad":1},{"codigo":"SP138","nombre":"FASTENER DE PLASTICO","cantidad":5},{"codigo":"SP050","nombre":"FOLDER CARTA  ROJO","cantidad":1},{"codigo":"SP047","nombre":"FOLDER CARTA AMARILLO","cantidad":1},{"codigo":"SP049","nombre":"FOLDER CARTA NARANJA","cantidad":1},{"codigo":"SP051","nombre":"FOLDER CARTA VERDE","cantidad":1},{"codigo":"SP048","nombre":"FOLDER CARTA AZUL","cantidad":1},{"codigo":"SP059","nombre":"GOMA EN BARRA 20 GR.","cantidad":1},{"codigo":"SP058","nombre":"GOMA BLANCA 8 ONZ.","cantidad":1},{"codigo":"SP060","nombre":"GOMA SILICON 100 ML","cantidad":1},{"codigo":"SP260","nombre":"HOJA DE ACETATO CARTA","cantidad":2},{"codigo":"SP063","nombre":"HOJAS BOND CARTA BLANCO (CIENTO)","cantidad":1},{"codigo":"SP066","nombre":"HOJAS CARTA 120 GR (CIENTO)","cantidad":1},{"codigo":"SP065","nombre":"HOJAS CARTA CUADRICULA GRANDE (CIENTO)","cantidad":1},{"codigo":"SP068","nombre":"HOJAS DE DOBLE LÍNEA TAMAÑO CARTA (CIENTO)","cantidad":1},{"codigo":"SP070","nombre":"HOJA FOAMY LISO","cantidad":1},{"codigo":"SP072","nombre":"HOJA FOAMY CON TEXTURA","cantidad":1},{"codigo":"SP082","nombre":"LAPIZ No. 2","cantidad":12},{"codigo":"SP077","nombre":"LANA EN BOLA","cantidad":1},{"codigo":"SP085","nombre":"LIMPIA PIPAS","cantidad":3},{"codigo":"SP086","nombre":"MARCADOR DELGADO 12 COLORES","cantidad":1},{"codigo":"SP261","nombre":"MARCADOR GRUESO PUNTA BISELADA 12 COLORES","cantidad":1},{"codigo":"SP086","nombre":"MARCADOR PERMANENTE DELGADO NEGRO SHARPIE","cantidad":1},{"codigo":"SP093","nombre":"MASKING TAPE DE 2 PULGADAS","cantidad":1},{"codigo":"SP094","nombre":"MELODICA","cantidad":1},{"codigo":"SP097","nombre":"MOCHILA DIFERENTES DISEÑOS","cantidad":1},{"codigo":"SP100","nombre":"PALETAS GRUESAS PAQUETE DE 50","cantidad":1},{"codigo":"SP103","nombre":"PAPEL ARIEL COVER BLOCK CARTA","cantidad":1},{"codigo":"SP105","nombre":"PAPEL CHINA PLIEGO COLORES","cantidad":10},{"codigo":"SP265","nombre":"PAPEL DE CHINA CON TEXTURA VISUAL","cantidad":1},{"codigo":"SP276","nombre":"PAQUETE DE FOAMY MOLDEABLE FAST 10G 24 COLORES","cantidad":1},{"codigo":"SP107","nombre":"PAPEL LUSTRE BLOCK","cantidad":1},{"codigo":"SP114","nombre":"PINCEL No. 4 PUNTA RENDONDA","cantidad":1},{"codigo":"SP116","nombre":"PINCEL No. 9 PUNTA REDONDA","cantidad":1},{"codigo":"SP112","nombre":"PINCEL No. 10 PUNTA CUADRADA","cantidad":1},{"codigo":"SP113","nombre":"PINCEL No. 4 PUNTA CUADRADA","cantidad":1},{"codigo":"SP118","nombre":"PLASTICINA BARRAS DIFERENTES COLORES - CAJA","cantidad":1},{"codigo":"SP266","nombre":"PLIEGO DE PAPEL ACUARELA","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLORES","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLOR NEGRO","cantidad":1},{"codigo":"SP261","nombre":"PLIEGO DE PAPEL KRAFT GRUESO","cantidad":3},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR VERDE","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR ROJO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR AZUL","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR MORADO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR NARANJA","cantidad":1},{"codigo":"SP263","nombre":"PLIEGO DE TEXCOTE FEDRIGONI 210G 72X102 CM BLANCO","cantidad":1},{"codigo":"SP175","nombre":"REGLA DE 30 CM","cantidad":1},{"codigo":"SP267","nombre":"SOBRE PLASTICO CON CIERRE TAMAÑ0 OFICIO","cantidad":1},{"codigo":"SP126","nombre":"SACAPUNTAS SENCILLO CON DEPOSITO","cantidad":1},{"codigo":"SP185","nombre":"TEMPERAS DE 12 COLORES","cantidad":1},{"codigo":"SP134","nombre":"TIJERAS PUNTA REDONDA","cantidad":1}],"requisitos":["iPAD 64 GB - 8a. GENERACION 10.2 PULGADAS - WIFI - (Mínimo)"]},"3 PRIMARIA":{"titulo":"3 PRIMARIA","libros":[{"codigo":"IS005","nombre":"ROBOTIC LEGO KITS","editorial":"M.C.","formato":"LABORATORIO"},{"codigo":"BK020","nombre":"EJERCICIOS DE CALIGRAFIA 3","editorial":"ALFA EDIC.","formato":"FISICO"},{"codigo":"BK074","nombre":"CIENCIAS SOCIALES 3 C0NECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK012","nombre":"COMUNICACION Y LENGUAJE 3 - CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK051","nombre":"HABILIDADES LECTORAS 3","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK155","nombre":"GRAMMAR RIGHT LEVEL C","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK156","nombre":"SOUNDS RIGHT C","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK130","nombre":"PHENOMENAL SCIENCE LEVEL 3: STUDENT BOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK175","nombre":"PHENOMENAL SCIENCE LEVEL 3: WORKBOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"IS004","nombre":"READING CORNER LIBRARY","editorial":"M.C.","formato":"FÍSICO"},{"codigo":"BK039","nombre":"ENVISION 2.0 -NUMERO 4 VOLUMEN 1 Y 2","editorial":"SAVVAS","formato":"FISICO"},{"codigo":"IS002A","nombre":"COMMUNICATION TOOLS / VIRTUAL LEARNING","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS003","nombre":"COMPUTER SOFTWARE","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS008","nombre":"TECHNOLOGY TOOLS","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"BK071C","nombre":"MATIFIC","editorial":"MATIFIC","formato":"DIGITAL"},{"codigo":"BK165C","nombre":"COMPETITIVIDAD DIGITAL CURSO I.A. 3","editorial":"IBERITEC","formato":"DIGITAL"}],"materiales":[{"codigo":"SP253","nombre":"ACUARELAS 12 COLORES FAST","cantidad":1},{"codigo":"SP002","nombre":"AGENDA ESCOLAR MONTANO COLLEGE","cantidad":1},{"codigo":"SP005","nombre":"AUDIFONOS CON DIADEMA","cantidad":1},{"codigo":"SP254","nombre":"BARRA DE CARBONCILLO","cantidad":1},{"codigo":"SP205","nombre":"BLOCK DOBLE OFICIO 120 GR SIN MARGEN 50 HOJAS","cantidad":1},{"codigo":"SP200","nombre":"BOLIGRAFO AZUL M.C.","cantidad":1},{"codigo":"SP192","nombre":"BOLIGRAFO NEGRO M.C.","cantidad":1},{"codigo":"SP201","nombre":"BOLIGRAFO ROJO M.C.","cantidad":1},{"codigo":"SP255","nombre":"BORRADOR DE CHICLE","cantidad":1},{"codigo":"SP013","nombre":"BORRADOR DE LAPIZ","cantidad":1},{"codigo":"SP256","nombre":"CANVA O LIENZO DE 40 X 50 CM","cantidad":1},{"codigo":"SP023","nombre":"CRAYON MADERA 12 COLORES","cantidad":1},{"codigo":"SP257","nombre":"CRAYONES OLEO PASTEL 12 COLORES","cantidad":1},{"codigo":"SP258","nombre":"CUADERNO LINEAS 40 HOJAS","cantidad":1},{"codigo":"SP026","nombre":"CUADERNO DOBLE LINEA CARTA 100 HOJAS","cantidad":4},{"codigo":"SP025","nombre":"CUADERNO CUADRICULA  CARTA 100 HOJAS","cantidad":1},{"codigo":"SP039","nombre":"ESTUCHE PLASTICO CON ZIPPER","cantidad":1},{"codigo":"SP138","nombre":"FASTENER PLASTICO","cantidad":6},{"codigo":"SP050","nombre":"FOLDER CARTA  ROJO","cantidad":1},{"codigo":"SP047","nombre":"FOLDER CARTA AMARILLO","cantidad":2},{"codigo":"SP049","nombre":"FOLDER CARTA NARANJA","cantidad":1},{"codigo":"SP051","nombre":"FOLDER CARTA VERDE","cantidad":1},{"codigo":"SP048","nombre":"FOLDER CARTA AZUL","cantidad":1},{"codigo":"SP059","nombre":"GOMA EN BARRA  20 GR.","cantidad":1},{"codigo":"SP058","nombre":"GOMA BLANCA 8 ONZ.","cantidad":1},{"codigo":"SP060","nombre":"GOMA SILICON 100 ML","cantidad":1},{"codigo":"SP260","nombre":"HOJA DE ACETATO CARTA","cantidad":2},{"codigo":"SP063","nombre":"HOJAS BOND CARTA BLANCO (CIENTO)","cantidad":1},{"codigo":"SP068","nombre":"HOJAS BOND CARTA DOBLE LINEA (CIENTO)","cantidad":1},{"codigo":"SP066","nombre":"HOJAS CARTA 120 GR (CIENTO)","cantidad":1},{"codigo":"SP065","nombre":"HOJAS CARTA CUADRICULA GRANDE (CIENTO)","cantidad":1},{"codigo":"SP070","nombre":"HOJA FOAMY LISO","cantidad":1},{"codigo":"SP072","nombre":"HOJA FOAMY CON TEXTURA","cantidad":1},{"codigo":"SP181","nombre":"JUEGO DE GEOMETRIA MEDIANO REGLA DE 30CM","cantidad":1},{"codigo":"SP077","nombre":"LANA EN BOLA","cantidad":1},{"codigo":"SP082","nombre":"LAPIZ No. 2","cantidad":12},{"codigo":"SP086","nombre":"MARCADOR DELGADO 12 COLORES","cantidad":1},{"codigo":"SP261","nombre":"MARCADOR GRUESO PUNTA BISELADA 12 COLORES","cantidad":1},{"codigo":"SP088","nombre":"MARCADOR PERMANENTE DELGADO NEGRO SHARPIE","cantidad":1},{"codigo":"SP093","nombre":"MASKING TAPE 2 PULGADAS","cantidad":1},{"codigo":"SP094","nombre":"MELODICA","cantidad":1},{"codigo":"SP097","nombre":"MOCHILA DIFERENTES DISEÑOS","cantidad":1},{"codigo":"SP103","nombre":"PAPEL ARIEL COVER BLOCK CARTA","cantidad":2},{"codigo":"SP105","nombre":"PAPEL CHINA PLIEGO COLORES","cantidad":3},{"codigo":"SP265","nombre":"PAPEL DE CHINA CON TEXTURA VISUAL","cantidad":1},{"codigo":"SP276","nombre":"PAQUETE DE FOAMY MOLDEABLE FAST 10G 24 COLORES","cantidad":1},{"codigo":"SP114","nombre":"PINCEL No. 4 PUNTA RENDONDA","cantidad":1},{"codigo":"SP116","nombre":"PINCEL No. 9 PUNTA REDONDA","cantidad":1},{"codigo":"SP112","nombre":"PINCEL No. 10 PUNTA CUADRADA","cantidad":1},{"codigo":"SP113","nombre":"PINCEL No. 4 PUNTA CUADRADA","cantidad":1},{"codigo":"SP119","nombre":"PLASTICINA BARRAS DIFERENTES COLORES - CAJA","cantidad":1},{"codigo":"SP266","nombre":"PLIEGO DE PAPEL ACUARELA","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLORES","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLOR NEGRO","cantidad":1},{"codigo":"SP261","nombre":"PLIEGO DE PAPEL KRAFT GRUESO","cantidad":3},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR VERDE","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR ROJO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR AZUL","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR MORADO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR NARANJA","cantidad":1},{"codigo":"SP263","nombre":"PLIEGO DE TEXCOTE FEDRIGONI 210G 72X102 CM BLANCO","cantidad":1},{"codigo":"SP126","nombre":"SACAPUNTAS SENCILLO CON DEPOSITO","cantidad":1},{"codigo":"SP267","nombre":"SOBRE PLASTICO CON CIERRE TAMAÑO OFICIO","cantidad":1},{"codigo":"SP185","nombre":"TEMPERAS DE 12 COLORES","cantidad":1},{"codigo":"SP134","nombre":"TIJERAS PUNTA REDONDA","cantidad":1}],"requisitos":["iPAD 64 GB - 8a. GENERACION 10.2 PULGADAS - WIFI - (Mínimo)"]},"4 PRIMARIA":{"titulo":"4 PRIMARIA","libros":[{"codigo":"IS005","nombre":"ROBOTIC LEGO KITS","editorial":"M.C.","formato":"LABORATORIO"},{"codigo":"BK021","nombre":"EJERCICIOS DE CALIGRAFIA 4","editorial":"ALFA EDIC.","formato":"FISICO"},{"codigo":"BK075","nombre":"CIENCIAS SOCIALES 4 CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK013","nombre":"COMUNICACION Y LENGUAJE 4 CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK052","nombre":"HABILIDADES LECTORAS 4","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK157","nombre":"GRAMMAR RIGHT LEVEL D","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK158","nombre":"SOUNDS RIGHT D","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK131","nombre":"PHENOMENAL SCIENCE LEVEL 4: STUDENT BOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK176","nombre":"PHENOMENAL SCIENCE LEVEL 4: WORKBOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"IS004","nombre":"READING CORNER LIBRARY","editorial":"M.C.","formato":"FÍSICO"},{"codigo":"BK040","nombre":"ENVISION 2.0 - NUMERO 5 VOLUMEN 1 Y 2","editorial":"SAVVAS","formato":"FISICO"},{"codigo":"IS002A","nombre":"COMMUNICATION TOOLS / VIRTUAL LEARNING","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS003","nombre":"COMPUTER SOFTWARE","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS008","nombre":"TECHNOLOGY TOOLS","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"BKO71D","nombre":"MATIFIC","editorial":"MATIFIC","formato":"DIGITAL"},{"codigo":"BK165D","nombre":"COMPETITIVIDAD DIGITAL CURSO I.A. 4","editorial":"IBERITEC","formato":"DIGITAL"}],"materiales":[{"codigo":"SP253","nombre":"ACUARELAS 12 COLORES","cantidad":1},{"codigo":"SP002","nombre":"AGENDA COCIDA ESCOLAR MONTANO COLLEGE","cantidad":1},{"codigo":"SP005","nombre":"AUDIFONOS CON DIADEMA","cantidad":1},{"codigo":"SP254","nombre":"BARRA DE CARBONCILLO","cantidad":1},{"codigo":"SP205","nombre":"BLOCK DOBLE OFICIO 120 GR SIN MARGEN 50 HOJAS","cantidad":1},{"codigo":"SP200","nombre":"BOLIGRAFO AZUL M.C.","cantidad":1},{"codigo":"SP192","nombre":"BOLIGRAFO NEGRO M.C.","cantidad":1},{"codigo":"SP201","nombre":"BOLIGRAFO ROJO M.C.","cantidad":1},{"codigo":"SP255","nombre":"BORRADOR DE CHICLE","cantidad":1},{"codigo":"SP013","nombre":"BORRADOR DE LAPIZ","cantidad":1},{"codigo":"SP256","nombre":"CANVA O LIENZO DE 40 X 50 CM","cantidad":1},{"codigo":"SP023","nombre":"CRAYON MADERA 12 COLORES","cantidad":1},{"codigo":"SP257","nombre":"CRAYONES OLEO PASTEL 12 COLORES","cantidad":1},{"codigo":"SP035","nombre":"CUADERNO DE SOLFA - MEDIA CARTA","cantidad":1},{"codigo":"SP026","nombre":"CUADERNO DOBLE LINEA CARTA 100 HOJAS","cantidad":4},{"codigo":"SP025","nombre":"CUADERNO CUADRICULA CARTA 100 HOJAS","cantidad":2},{"codigo":"SP039","nombre":"ESTUCHE PLASTICO CON ZIPPER","cantidad":1},{"codigo":"SP138","nombre":"FASTENER PLASTICO","cantidad":3},{"codigo":"SP042","nombre":"FICHAS MEDIA CARTA BLANCO X100","cantidad":1},{"codigo":"SP043","nombre":"FICHAS MEDIA CARTA LINEAS X100","cantidad":1},{"codigo":"SP050","nombre":"FOLDER CARTA ROJO","cantidad":1},{"codigo":"SP047","nombre":"FOLDER CARTA AMARILLO","cantidad":1},{"codigo":"SP049","nombre":"FOLDER CARTA  NARANJA","cantidad":1},{"codigo":"SP059","nombre":"GOMA EN BARRA 20 GR.","cantidad":1},{"codigo":"SP058","nombre":"GOMA BLANCA 8 ONZ.","cantidad":1},{"codigo":"SP060","nombre":"GOMA SILICON 100 ML","cantidad":1},{"codigo":"SP260","nombre":"HOJA DE ACETATO CARTA","cantidad":2},{"codigo":"SP063","nombre":"HOJAS BOND CARTA BLANCO (CIENTO)","cantidad":1},{"codigo":"SP064","nombre":"HOJAS BOND CARTA CON LINEAS (CIENTO)","cantidad":1},{"codigo":"SP066","nombre":"HOJAS CARTA 120 GR (CIENTO)","cantidad":1},{"codigo":"SP065","nombre":"HOJAS CARTA CUADRICULA GRANDE (CIENTO)","cantidad":1},{"codigo":"SP070","nombre":"HOJA FOAMY LISO","cantidad":1},{"codigo":"SP072","nombre":"HOJA FOAMY CON TEXTURA","cantidad":1},{"codigo":"SP181","nombre":"JUEGO DE GEOMETRIA MEDIANO REGLA DE 30 CM","cantidad":1},{"codigo":"SP082","nombre":"LAPIZ No. 2","cantidad":1},{"codigo":"SP077","nombre":"LANA EN BOLA","cantidad":1},{"codigo":"SP086","nombre":"MARCADOR DELGADO 12 COLORES","cantidad":1},{"codigo":"SP261","nombre":"MARCADOR GRUESO PUNTA BISELADA 12 COLORES","cantidad":1},{"codigo":"SP088","nombre":"MARCADOR PERMANENTE DELGADO NEGRO SHARPIE","cantidad":1},{"codigo":"SP093","nombre":"MASKING TAPE DE 2 PULGADAS","cantidad":1},{"codigo":"SP126","nombre":"MASKING TAPE 1 PULGADA","cantidad":1},{"codigo":"SP094","nombre":"MELODICA","cantidad":1},{"codigo":"SP097","nombre":"MOCHILA DIFERENTES DISEÑOS","cantidad":1},{"codigo":"SP103","nombre":"PAPEL ARIEL COVER BLOCK CARTA","cantidad":2},{"codigo":"SP105","nombre":"PAPEL CHINA PLIEGO COLORES","cantidad":1},{"codigo":"SP265","nombre":"PAPEL DE CHINA CON TEXTURA VISUAL","cantidad":1},{"codigo":"SP276","nombre":"PAQUETE DE FOAMY MOLDEABLE FAST 10G 24 COLORES","cantidad":1},{"codigo":"SP114","nombre":"PINCEL No. 4 PUNTA RENDONDA","cantidad":1},{"codigo":"SP116","nombre":"PINCEL No. 9 PUNTA REDONDA","cantidad":1},{"codigo":"SP112","nombre":"PINCEL No. 10 PUNTA CUADRADA","cantidad":1},{"codigo":"SP113","nombre":"PINCEL No. 4 PUNTA CUADRADA","cantidad":1},{"codigo":"SP118","nombre":"PLASTICINA BARRAS DIFERENTES COLORES - CAJA","cantidad":1},{"codigo":"SP266","nombre":"PLIEGO DE PAPEL ACUARELA","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLORES","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLOR NEGRO","cantidad":1},{"codigo":"SP261","nombre":"PLIEGO DE PAPEL KRAFT GRUESO","cantidad":3},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR AMARILLO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR VERDE","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR ROJO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR AZUL","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR MORADO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR NARANJA","cantidad":1},{"codigo":"SP263","nombre":"PLIEGO DE TEXCOTE FEDRIGONI 210G 72X102 CM BLANCO","cantidad":1},{"codigo":"SP176","nombre":"RESALTADOR AMARILLO","cantidad":1},{"codigo":"SP126","nombre":"SACAPUNTAS SENCILLO CON DEPOSITO","cantidad":1},{"codigo":"SP267","nombre":"SOBRE PLASTICO CON CIERRE TAMAÑO OFICIO","cantidad":1},{"codigo":"SP185","nombre":"TEMPERAS DE 12 COLORES","cantidad":1},{"codigo":"SP134","nombre":"TIJERAS PUNTA REDONDA","cantidad":1}],"requisitos":["iPAD 64 GB - 8a. GENERACION 10.2 PULGADAS - WIFI - (Mínimo)"]},"5 PRIMARIA":{"titulo":"5 PRIMARIA","libros":[{"codigo":"IS005","nombre":"ROBOTIC LEGO KITS","editorial":"M.C.","formato":"LABORATORIO"},{"codigo":"BK022","nombre":"EJERCICIOS DE CALIGRAFIA 5","editorial":"ALFA EDIC.","formato":"FISICO"},{"codigo":"BK014","nombre":"COMUNICACION Y LENGUAJE 5 CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK076","nombre":"CIENCIAS SOCIALE 5 -CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK159","nombre":"GRAMMAR RIGHT LEVEL E","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK160","nombre":"SOUNDS RIGHT  LEVEL E","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK132","nombre":"PHENOMENAL SCIENCE LEVEL 5: STUDENT BOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK177","nombre":"PHENOMENAL SCIENCE LEVEL 5: WORKBOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK004","nombre":"ACHIEVE TEENBIZ3000- INGLES-ESPAÑOL","editorial":"ACHIEVE","formato":"DIGITAL"},{"codigo":"BK041","nombre":"ENVISION 2.0 - NUMERO 6 VOLUMEN 1 Y 2","editorial":"SAVVAS","formato":"FISICO"},{"codigo":"IS002A","nombre":"COMMUNICATION TOOLS / VIRTUAL LEARNING","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS003","nombre":"COMPUTER SOFTWARE","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS008","nombre":"TECHNOLOGY TOOLS","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"BK071E","nombre":"MATIFIC","editorial":"MATIFIC","formato":"DIGITAL"},{"codigo":"BK165E","nombre":"COMPETITIVIDAD DIGITAL CURSO I.A. 5","editorial":"IBERITEC","formato":"DIGITAL"}],"materiales":[{"codigo":"SP253","nombre":"ACUARELAS 24 COLORES","cantidad":1},{"codigo":"SP002","nombre":"AGENDA ESCOLAR MONTANO COLLEGE","cantidad":1},{"codigo":"SP005","nombre":"AUDIFONOS  CON DIADEMA","cantidad":1},{"codigo":"SP254","nombre":"BARRA DE CARBONCILLO","cantidad":1},{"codigo":"SP205","nombre":"BLOCK DOBLE OFICIO 120 GR SIN MARGEN 50 HOJAS","cantidad":1},{"codigo":"SP200","nombre":"BOLIGRAFO AZUL M.C.","cantidad":1},{"codigo":"SP192","nombre":"BOLIGRAFO NEGRO M.C.","cantidad":1},{"codigo":"SP201","nombre":"BOLIGRAFO ROJO M.C.","cantidad":1},{"codigo":"SP255","nombre":"BORRADOR DE CHICLE","cantidad":1},{"codigo":"SP013","nombre":"BORRADOR DE LAPIZ","cantidad":1},{"codigo":"SP256","nombre":"CANVA O LIENZO DE 40 X 50 CM","cantidad":1},{"codigo":"SP173","nombre":"CANDADO DE COMBINACION","cantidad":1},{"codigo":"SP018","nombre":"CARTAPACIO 1\" DE TRES AGUJEROS","cantidad":1},{"codigo":"SP023","nombre":"CRAYON MADERA 12 COLORES","cantidad":1},{"codigo":"SP257","nombre":"CRAYONES OLEO PASTEL 24 COLORES","cantidad":1},{"codigo":"SP035","nombre":"CUADERNO DE SOLFA MEDIA CARTA","cantidad":1},{"codigo":"SP026","nombre":"CUADERNO DOBLE LINEA CARTA 100 HOJAS","cantidad":4},{"codigo":"SP025","nombre":"CUADERNO CUADRICULA MEDIANA CARTA 100 HOJAS","cantidad":2},{"codigo":"SP039","nombre":"ESTUCHE PLASTICO CON ZIPPER","cantidad":1},{"codigo":"SP059","nombre":"GOMA EN BARRA 20 GR.","cantidad":1},{"codigo":"SP058","nombre":"GOMA BLANCA 8 ONZ.","cantidad":1},{"codigo":"SP060","nombre":"GOMA SILICON 100 ML","cantidad":1},{"codigo":"SP260","nombre":"HOJA DE ACETATO CARTA","cantidad":2},{"codigo":"SP063","nombre":"HOJAS BOND CARTA BLANCO (CIENTO)","cantidad":1},{"codigo":"SP064","nombre":"HOJAS BOND CARTA CON LINEA (CIENTO)","cantidad":1},{"codigo":"SP066","nombre":"HOJAS CARTA 120 GR (CIENTO)","cantidad":1},{"codigo":"SP065","nombre":"HOJAS CARTA CUADRICULA GRANDE (CIENTO)","cantidad":1},{"codigo":"SP070","nombre":"HOJA FOAMY LISO","cantidad":1},{"codigo":"SP072","nombre":"HOJA FOAMY CON TEXTURA","cantidad":1},{"codigo":"SP181","nombre":"JUEGO DE GEOMETRIA MEDIANO REGLA DE 30 CM","cantidad":1},{"codigo":"SP082","nombre":"LAPIZ No. 2","cantidad":1},{"codigo":"SP077","nombre":"LANA EN BOLA","cantidad":1},{"codigo":"SP086","nombre":"MARCADOR DELGADO 12 COLORES","cantidad":1},{"codigo":"SP261","nombre":"MARCADOR GRUESO PUNTA BISELADA 12 COLORES","cantidad":1},{"codigo":"SP088","nombre":"MARCADOR PERMANENTE DELGADO NEGRO SHARPIE","cantidad":2},{"codigo":"SP093","nombre":"MASKING TAPE DE 2 PULGADAS","cantidad":1},{"codigo":"SP094","nombre":"MELODICA","cantidad":1},{"codigo":"SP097","nombre":"MOCHILA DIFERENTES DISEÑOS","cantidad":1},{"codigo":"SP103","nombre":"PAPEL ARIEL COVER BLOCK CARTA","cantidad":1},{"codigo":"SP105","nombre":"PAPEL CHINA PLIEGO COLORES","cantidad":1},{"codigo":"SP265","nombre":"PAPEL DE CHINA CON TEXTURA VISUAL","cantidad":1},{"codigo":"SP276","nombre":"PAQUETE DE FOAMY MOLDEABLE FAST 10G 24 COLORES","cantidad":1},{"codigo":"SP114","nombre":"PINCEL No. 4 PUNTA RENDONDA","cantidad":1},{"codigo":"SP116","nombre":"PINCEL No. 9 PUNTA REDONDA","cantidad":1},{"codigo":"SP112","nombre":"PINCEL No. 10 PUNTA CUADRADA","cantidad":1},{"codigo":"SP113","nombre":"PINCEL No. 4 PUNTA CUADRADA","cantidad":1},{"codigo":"SP118","nombre":"PLASTICINA BARRAS DIFERENTES COLORES - CAJA","cantidad":2},{"codigo":"SP266","nombre":"PLIEGO DE PAPEL ACUARELA","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLORES","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLOR NEGRO","cantidad":1},{"codigo":"SP261","nombre":"PLIEGO DE PAPEL KRAFT GRUESO","cantidad":3},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR AMARILLO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR VERDE","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR ROJO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR AZUL","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR MORADO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR NARANJA","cantidad":1},{"codigo":"SP263","nombre":"PLIEGO DE TEXCOTE FEDRIGONI 210G 72X102 CM BLANCO","cantidad":1},{"codigo":"SP116","nombre":"SACAPUNTAS SENCILLO CON DEPOSITO","cantidad":1},{"codigo":"SP182","nombre":"SEPARADOR PARA CARTAPACIO 3 AGUJEROS","cantidad":1},{"codigo":"SP267","nombre":"SOBRE PLASTICO CON CIERRE OFICIO","cantidad":1},{"codigo":"SP185","nombre":"TEMPERAS DE 12 COLORES","cantidad":1},{"codigo":"SP134","nombre":"TIJERAS DE 8\"","cantidad":1}],"requisitos":["iPAD 64 GB - 8a. GENERACION 10.2 PULGADAS - WIFI - (Mínimo)"]},"6 PRIMARIA":{"titulo":"6 PRIMARIA","libros":[{"codigo":"IS005","nombre":"ROBOTIC LEGO KITS","editorial":"M.C.","formato":"LABORATORIO"},{"codigo":"BK023","nombre":"EJERCICIOS DE CALIGRAFIA 6","editorial":"ALFA EDIC.","formato":"FISICO"},{"codigo":"BK077","nombre":"CIENCIAS SOCIALES 6 CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK015","nombre":"COMUNICACION Y LENGUAJE 6 CONECTA","editorial":"EDEBE","formato":"FISICO"},{"codigo":"BK161","nombre":"FOCUS ON GRAMMAR 1 (4TH EDITION) - WORKBOOK + EBOOK BUNDLE","editorial":"PEARSON","formato":"FISICO / VIRTUAL"},{"codigo":"BK133","nombre":"PHENOMENAL SCIENCE LEVEL 6: STUDENT BOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK178","nombre":"PHENOMENAL SCIENCE LEVEL 6: WORKBOOK","editorial":"PEARSON","formato":"FÍSICO"},{"codigo":"BK042","nombre":"ENVISION 2.0 - NUMERO 7 VOLUMEN 1 Y 2","editorial":"SAVVAS","formato":"FISICO"},{"codigo":"IS002A","nombre":"COMMUNICATION TOOLS / VIRTUAL LEARNING","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS003","nombre":"COMPUTER SOFTWARE","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"IS008","nombre":"TECHNOLOGY TOOLS","editorial":"M.C.","formato":"DIGITAL"},{"codigo":"BK004","nombre":"ACHIEVE TEENBIZ3000- INGLES/ESPAÑOL","editorial":"ACHIEVE","formato":"DIGITAL"},{"codigo":"BK071F","nombre":"MATIFIC","editorial":"MATIFIC","formato":"DIGITAL"},{"codigo":"BK165F","nombre":"COMPETITIVIDAD DIGITAL CURSO I.A. 6","editorial":"IBERITEC","formato":"DIGITAL"}],"materiales":[{"codigo":"SP253","nombre":"ACUARELAS 12 COLORES","cantidad":1},{"codigo":"SP002","nombre":"AGENDA ESCOLAR MONTANO COLLEGE","cantidad":1},{"codigo":"SP005","nombre":"AUDIFONOS  CON DIADEMA","cantidad":1},{"codigo":"SP254","nombre":"BARRA DE CARBONCILLO","cantidad":1},{"codigo":"SP205","nombre":"BLOCK DOBLE OFICIO 120 GR SIN MARGEN 50 HOJAS","cantidad":1},{"codigo":"SP200","nombre":"BOLIGRAFO AZUL M.C.","cantidad":1},{"codigo":"SP192","nombre":"BOLIGRAFO NEGRO M.C.","cantidad":1},{"codigo":"SP201","nombre":"BOLIGRAFO ROJO M.C.","cantidad":1},{"codigo":"SP255","nombre":"BORRADOR DE CHICLE","cantidad":1},{"codigo":"SP013","nombre":"BORRADOR DE LAPIZ","cantidad":1},{"codigo":"SP256","nombre":"CANVA O LIENZO DE 40 X 50 CM","cantidad":1},{"codigo":"SP173","nombre":"CANDADO DE COMBINACION","cantidad":1},{"codigo":"SP018","nombre":"CARTAPACIO DE 1\" DE 3 AGUJEROS","cantidad":1},{"codigo":"SP019","nombre":"COMPAS","cantidad":1},{"codigo":"SP023","nombre":"CRAYON MADERA 12 COLORES","cantidad":1},{"codigo":"SP257","nombre":"CRAYONES OLEO PASTEL 24 COLORES","cantidad":1},{"codigo":"SP025","nombre":"CUADERNO CUADRICULA CARTA 100 HOJAS","cantidad":2},{"codigo":"SP035","nombre":"CUADERNO DE SOLFA MEDIA CARTA","cantidad":1},{"codigo":"SP026","nombre":"CUADERNO DOBLE LINEA CARTA 100 HOJAS","cantidad":4},{"codigo":"SP039","nombre":"ESTUCHE PLASTICO CON ZIPPER TAMAÑO OFICIO","cantidad":1},{"codigo":"SP138","nombre":"FASTENER PLASTICO","cantidad":5},{"codigo":"SP049","nombre":"FOLDER CARTA  NARANJA","cantidad":1},{"codigo":"SP047","nombre":"FOLDER CARTA AMARILLO","cantidad":1},{"codigo":"SP048","nombre":"FOLDER CARTA AZUL","cantidad":1},{"codigo":"SP050","nombre":"FOLDER CARTA ROJO","cantidad":1},{"codigo":"SP051","nombre":"FOLDER CARTA VERDE","cantidad":1},{"codigo":"SP059","nombre":"GOMA EN BARRA 20 GR.","cantidad":1},{"codigo":"SP058","nombre":"GOMA BLANCA 8 ONZ.","cantidad":1},{"codigo":"SP060","nombre":"GOMA SILICON 100 ML","cantidad":1},{"codigo":"SP260","nombre":"HOJA DE ACETATO CARTA","cantidad":2},{"codigo":"SP063","nombre":"HOJAS BOND CARTA CON LINEAS (CIENTO)","cantidad":1},{"codigo":"SP065","nombre":"HOJAS BOND CARTA CUADRICULA GRANDE (CIENTO)","cantidad":1},{"codigo":"SP063","nombre":"HOJAS BOND CARTA BLANCO (CIENTO)","cantidad":1},{"codigo":"SP070","nombre":"HOJA FOAMY LISO","cantidad":1},{"codigo":"SP072","nombre":"HOJA FOAMY CON TEXTURA","cantidad":1},{"codigo":"SP181","nombre":"JUEGO DE GEOMETRIA MEDIANO REGLA DE 30 CM","cantidad":1},{"codigo":"SP077","nombre":"LANA EN BOLA","cantidad":2},{"codigo":"SP082","nombre":"LAPIZ No. 2","cantidad":1},{"codigo":"SP086","nombre":"MARCADOR DELGADO 12 COLORES","cantidad":1},{"codigo":"SP261","nombre":"MARCADOR GRUESO PUNTA BISELADA 12 COLORES","cantidad":1},{"codigo":"SP088","nombre":"MARCADOR PERMANENTE DELGADO NEGRO SHARPIE","cantidad":1},{"codigo":"SP093","nombre":"MASKING TAPE DE 2 PULGADAS","cantidad":1},{"codigo":"SP094","nombre":"MELODICA","cantidad":1},{"codigo":"SP097","nombre":"MOCHILA DIFERENTES DISEÑOS","cantidad":1},{"codigo":"SP104","nombre":"PAPEL CASCARA DE HUEVO BLOCK CARTA","cantidad":1},{"codigo":"SP103","nombre":"PAPEL ARIEL COVER BLOCK CARTA","cantidad":1},{"codigo":"SP105","nombre":"PAPEL CHINA PLIEGO COLORES","cantidad":1},{"codigo":"SP265","nombre":"PAPEL DE CHINA CON TEXTURA VISUAL","cantidad":1},{"codigo":"SP276","nombre":"PAQUETE DE FOAMY MOLDEABLE FAST 10G 24 COLORES","cantidad":1},{"codigo":"SP114","nombre":"PINCEL No. 4 PUNTA RENDONDA","cantidad":1},{"codigo":"SP116","nombre":"PINCEL No. 9 PUNTA REDONDA","cantidad":1},{"codigo":"SP112","nombre":"PINCEL No. 10 PUNTA CUADRADA","cantidad":1},{"codigo":"SP113","nombre":"PINCEL No. 4 PUNTA CUADRADA","cantidad":1},{"codigo":"SP118","nombre":"PLASTICINA BARRAS DIFERENTES COLORES - CAJA","cantidad":1},{"codigo":"SP266","nombre":"PLIEGO DE PAPEL ACUARELA","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLORES","cantidad":1},{"codigo":"SP195","nombre":"PLIEGO DE PAPEL ARIEL COVER COLOR NEGRO","cantidad":1},{"codigo":"SP261","nombre":"PLIEGO DE PAPEL KRAFT GRUESO","cantidad":3},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR AMARILLO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR VERDE","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR ROJO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR AZUL","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR MORADO","cantidad":1},{"codigo":"SP262","nombre":"PLIEGO DE PAPEL LUSTRE COLOR NARANJA","cantidad":1},{"codigo":"SP263","nombre":"PLIEGO DE TEXCOTE FEDRIGONI 210G 72X102 CM BLANCO","cantidad":1},{"codigo":"SP126","nombre":"SACAPUNTAS SENCILLO CON DEPOSITO","cantidad":1},{"codigo":"SP182","nombre":"SEPARADOR PARA CARTAPECIO 3 AGUJEROS","cantidad":1},{"codigo":"SP267","nombre":"SOBRE PLASTICO CON CIERRE TAMAÑO OFICIO","cantidad":1},{"codigo":"SP185","nombre":"TEMPERAS DE 12 COLORES","cantidad":1},{"codigo":"SP133","nombre":"TIJERAS DE 8\"","cantidad":1}],"requisitos":["iPAD 64 GB - 8a. GENERACION 10.2 PULGADAS - WIFI - (Mínimo)"]}};
+    const STORAGE_KEY = "colegio_mc_control_materiales_2027_v1";
 
-    const state = {
-      checkedLibros: new Set(),
-      checkedMateriales: new Set(),
-      checkedRequisitos: new Set(),
-      history: []
+    const estado = {
+      libros: new Set(),
+      materiales: new Set(),
+      requisitos: new Set(),
+      historial: [],
+      editandoId: null
     };
 
-    const el = {
-      teacherName: document.getElementById("teacherName"),
-      studentName: document.getElementById("studentName"),
-      gradeSelect: document.getElementById("gradeSelect"),
-      sectionSelect: document.getElementById("sectionSelect"),
-      checkDate: document.getElementById("checkDate"),
-      currentGradeLabel: document.getElementById("current-grade-label"),
-      librosTbody: document.getElementById("libros-tbody"),
-      materialesTbody: document.getElementById("materiales-tbody"),
-      requisitosBlock: document.getElementById("requisitos-block"),
-      requisitosTbody: document.getElementById("requisitos-tbody"),
-      counterPill: document.getElementById("counter-pill"),
-      progressSummary: document.getElementById("progress-summary"),
-      validationAlert: document.getElementById("validation-alert"),
-      summarySection: document.getElementById("summary-section"),
-      summaryMeta: document.getElementById("summary-meta"),
-      statusContainer: document.getElementById("status-message-container"),
-      broughtList: document.getElementById("brought-list"),
-      historyContainer: document.getElementById("history-container")
+    const dom = {
+      maestro: document.getElementById("nombreMaestro"),
+      alumno: document.getElementById("nombreAlumno"),
+      grado: document.getElementById("gradoSelect"),
+      seccion: document.getElementById("seccionSelect"),
+      fecha: document.getElementById("fechaRevision"),
+      etiquetaGrado: document.getElementById("etiqueta-grado"),
+      bannerEdicion: document.getElementById("banner-edicion"),
+      textoEditandoAlumno: document.getElementById("texto-editando-alumno"),
+      tbodyLibros: document.getElementById("tbody-libros"),
+      tbodyMateriales: document.getElementById("tbody-materiales"),
+      bloqueRequisitos: document.getElementById("bloque-requisitos"),
+      tbodyRequisitos: document.getElementById("tbody-requisitos"),
+      contadorMarcas: document.getElementById("contador-marcas"),
+      resumenConteo: document.getElementById("resumen-conteo"),
+      aviso: document.getElementById("aviso-validacion"),
+      vistaFinal: document.getElementById("vista-final"),
+      resumenMetadatos: document.getElementById("resumen-metadatos"),
+      bloqueFechasEdicion: document.getElementById("bloque-fechas-edicion"),
+      contenedorEstado: document.getElementById("contenedor-estado"),
+      listaTraidos: document.getElementById("lista-traidos"),
+      contenedorHistorial: document.getElementById("contenedor-historial"),
+      contenedorTodosGrados: document.getElementById("contenedor-todos-grados")
     };
 
-    function setTodayDate() {
-      const now = new Date();
-      const offset = now.getTimezoneOffset();
-      const localDate = new Date(now.getTime() - offset * 60000);
-      el.checkDate.value = localDate.toISOString().split("T")[0];
-    }
-
-    function formatDisplayDate(isoDate) {
-      if (!isoDate) return "";
-      const parts = isoDate.split("-");
-      if (parts.length !== 3) return isoDate;
-      return `${parts[2]}/${parts[1]}/${parts[0]}`;
-    }
-
-    function getCurrentGradeData() {
-      return LISTAS_2027[el.gradeSelect.value] || { libros: [], materiales: [], requisitos: [] };
-    }
-
-    function renderChecklist() {
-      const gradeKey = el.gradeSelect.value;
-      const gradeData = getCurrentGradeData();
-      el.currentGradeLabel.innerHTML = `<u>${escapeHtml(gradeKey)}</u>`;
-
-      state.checkedLibros.clear();
-      state.checkedMateriales.clear();
-      state.checkedRequisitos.clear();
-
-      el.librosTbody.innerHTML = "";
-      gradeData.libros.forEach((item, idx) => {
-        const tr = document.createElement("tr");
-        tr.dataset.type = "libro";
-        tr.dataset.index = idx;
-        tr.innerHTML = `
-          <td class="check-cell">
-            <input type="checkbox" class="item-check" data-type="libro" data-index="${idx}" aria-label="Trajo ${escapeHtml(item.nombre)}" />
-          </td>
-          <td><strong>${escapeHtml(item.codigo)}</strong></td>
-          <td>${escapeHtml(item.nombre)}</td>
-          <td><em>${escapeHtml(item.editorial || "-")}</em></td>
-          <td><span class="badge-format">${escapeHtml(item.formato || "-")}</span></td>
-        `;
-        el.librosTbody.appendChild(tr);
-      });
-
-      el.materialesTbody.innerHTML = "";
-      gradeData.materiales.forEach((item, idx) => {
-        const tr = document.createElement("tr");
-        tr.dataset.type = "material";
-        tr.dataset.index = idx;
-        tr.innerHTML = `
-          <td class="check-cell">
-            <input type="checkbox" class="item-check" data-type="material" data-index="${idx}" aria-label="Trajo ${escapeHtml(item.nombre)}" />
-          </td>
-          <td><strong>${escapeHtml(item.codigo)}</strong></td>
-          <td>${escapeHtml(item.nombre)}</td>
-          <td><strong>${escapeHtml(String(item.cantidad))}</strong></td>
-        `;
-        el.materialesTbody.appendChild(tr);
-      });
-
-      el.requisitosTbody.innerHTML = "";
-      if (gradeData.requisitos && gradeData.requisitos.length > 0) {
-        el.requisitosBlock.style.display = "block";
-        gradeData.requisitos.forEach((req, idx) => {
-          const tr = document.createElement("tr");
-          tr.dataset.type = "requisito";
-          tr.dataset.index = idx;
-          tr.innerHTML = `
-            <td class="check-cell">
-              <input type="checkbox" class="item-check" data-type="requisito" data-index="${idx}" aria-label="Cumple ${escapeHtml(req)}" />
-            </td>
-            <td><em>${escapeHtml(req)}</em></td>
-          `;
-          el.requisitosTbody.appendChild(tr);
-        });
-      } else {
-        el.requisitosBlock.style.display = "none";
-      }
-
-      attachCheckboxListeners();
-      updateCounters();
-    }
-
-    function attachCheckboxListeners() {
-      document.querySelectorAll("input.item-check").forEach((chk) => {
-        chk.addEventListener("change", (e) => {
-          const type = e.target.dataset.type;
-          const idx = Number(e.target.dataset.index);
-          const row = e.target.closest("tr");
-
-          const targetSet =
-            type === "libro"
-              ? state.checkedLibros
-              : type === "material"
-              ? state.checkedMateriales
-              : state.checkedRequisitos;
-
-          if (e.target.checked) {
-            targetSet.add(idx);
-            row.classList.add("checked-row");
-          } else {
-            targetSet.delete(idx);
-            row.classList.remove("checked-row");
-          }
-          updateCounters();
-        });
-      });
-    }
-
-    function updateCounters() {
-      const gradeData = getCurrentGradeData();
-      const totalLibros = gradeData.libros.length;
-      const totalMat = gradeData.materiales.length;
-      const totalReq = (gradeData.requisitos || []).length;
-      const totalAll = totalLibros + totalMat + totalReq;
-
-      const broughtLibros = state.checkedLibros.size;
-      const broughtMat = state.checkedMateriales.size;
-      const broughtReq = state.checkedRequisitos.size;
-      const broughtAll = broughtLibros + broughtMat + broughtReq;
-
-      const missingAll = totalAll - broughtAll;
-
-      el.counterPill.innerHTML = `<em>${broughtAll} / ${totalAll} marcados</em>`;
-      el.progressSummary.innerHTML = `
-        <strong>Libros:</strong> ${broughtLibros}/${totalLibros} |
-        <strong>Materiales:</strong> ${broughtMat}/${totalMat}${totalReq ? ` | <strong>Requisito:</strong> ${broughtReq}/${totalReq}` : ""} |
-        <strong>Faltantes:</strong> <u>${missingAll}</u>
-      `;
-    }
-
-    function validateInputs() {
-      const teacher = el.teacherName.value.trim();
-      const student = el.studentName.value.trim();
-      if (!teacher || !student) {
-        el.validationAlert.style.display = "block";
-        el.validationAlert.innerHTML = `
-          <strong><u>Atención:</u></strong> Por favor ingrese el <strong>nombre del maestro</strong> y el <strong>nombre del estudiante</strong> antes de generar la vista final.
-        `;
-        el.validationAlert.scrollIntoView({ behavior: "smooth", block: "center" });
-        return false;
-      }
-      el.validationAlert.style.display = "none";
-      return true;
-    }
-
-    function buildSummary() {
-      if (!validateInputs()) return;
-
-      const gradeKey = el.gradeSelect.value;
-      const gradeData = getCurrentGradeData();
-      const teacher = el.teacherName.value.trim();
-      const student = el.studentName.value.trim();
-      const section = el.sectionSelect.value;
-      const dateFormatted = formatDisplayDate(el.checkDate.value);
-
-      const missingLibros = [];
-      const broughtItems = [];
-      const missingMateriales = [];
-
-      gradeData.libros.forEach((libro, idx) => {
-        if (state.checkedLibros.has(idx)) {
-          broughtItems.push(`<strong>Libro:</strong> ${escapeHtml(libro.nombre)} <em>(${escapeHtml(libro.codigo)})</em>`);
-        } else {
-          missingLibros.push(libro);
-        }
-      });
-
-      gradeData.materiales.forEach((mat, idx) => {
-        if (state.checkedMateriales.has(idx)) {
-          broughtItems.push(`<strong>Material:</strong> ${escapeHtml(mat.nombre)} <em>(Cant. ${escapeHtml(String(mat.cantidad))})</em>`);
-        } else {
-          missingMateriales.push(mat);
-        }
-      });
-
-      (gradeData.requisitos || []).forEach((req, idx) => {
-        if (state.checkedRequisitos.has(idx)) {
-          broughtItems.push(`<strong>Requisito:</strong> <em>${escapeHtml(req)}</em>`);
-        } else {
-          missingMateriales.push({ codigo: "REQ", nombre: req, cantidad: 1, esRequisito: true });
-        }
-      });
-
-      el.summaryMeta.innerHTML = `
-        <div><strong>Estudiante:</strong> <u>${escapeHtml(student)}</u></div>
-        <div><strong>Grado y Sección:</strong> <strong>${escapeHtml(gradeKey)} — Sección ${escapeHtml(section)}</strong></div>
-        <div><strong>Maestro(a):</strong> <em>${escapeHtml(teacher)}</em></div>
-        <div><strong>Fecha:</strong> <u>${escapeHtml(dateFormatted)}</u></div>
-      `;
-
-      if (missingLibros.length === 0 && missingMateriales.length === 0) {
-        el.statusContainer.innerHTML = `
-          <div class="status-complete">
-            <strong><u>¡LISTA COMPLETA!</u></strong> El estudiante <strong>${escapeHtml(student)}</strong> trajo <strong>todos los materiales y libros</strong> correspondientes a <em>${escapeHtml(gradeKey)} (Sección ${escapeHtml(section)})</em>.
-          </div>
-        `;
-      } else {
-        const librosHtml = missingLibros.length
-          ? missingLibros
-              .map(
-                (l) =>
-                  `<li><strong>Falta este libro:</strong> <u>${escapeHtml(l.nombre)}</u> <em>(${escapeHtml(l.codigo)} — ${escapeHtml(l.formato || "FÍSICO")})</em></li>`
-              )
-              .join("")
-          : `<li><em>No faltan libros en este listado.</em></li>`;
-
-        const materialesHtml = missingMateriales.length
-          ? missingMateriales
-              .map((m) =>
-                m.esRequisito
-                  ? `<li><strong>Falta este requisito:</strong> <em>${escapeHtml(m.nombre)}</em></li>`
-                  : `<li><strong>Falta este material:</strong> <u>${escapeHtml(m.nombre)}</u> <em>(Cant.: <strong>${escapeHtml(String(m.cantidad))}</strong> | Cód.: ${escapeHtml(m.codigo)})</em></li>`
-              )
-              .join("")
-          : `<li><em>No faltan materiales en este listado.</em></li>`;
-
-        el.statusContainer.innerHTML = `
-          <div class="status-missing">
-            <div><strong><u>ATENCIÓN — MATERIALES Y/O LIBROS PENDIENTES</u></strong></div>
-            <div style="margin-top: 4px;"><em>El alumno <strong>${escapeHtml(student)}</strong> tiene <strong>${missingLibros.length + missingMateriales.length}</strong> ítem(s) pendiente(s).</em></div>
-            <div class="missing-columns">
-              <div class="missing-panel">
-                <h4><strong><u>Libros Faltantes (${missingLibros.length})</u></strong></h4>
-                <ul>${librosHtml}</ul>
-              </div>
-              <div class="missing-panel">
-                <h4><strong><u>Materiales Faltantes (${missingMateriales.length})</u></strong></h4>
-                <ul>${materialesHtml}</ul>
-              </div>
-            </div>
-          </div>
-        `;
-      }
-
-      el.broughtList.innerHTML = broughtItems.length
-        ? broughtItems.map((txt) => `<li>${txt}</li>`).join("")
-        : `<li><em>Ningún ítem marcado como entregado.</em></li>`;
-
-      el.summarySection.classList.add("active");
-      el.summarySection.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    function saveCurrentRecord() {
-      if (!validateInputs()) return false;
-      const gradeKey = el.gradeSelect.value;
-      const gradeData = getCurrentGradeData();
-      const missingLibrosCount = gradeData.libros.length - state.checkedLibros.size;
-      const missingMatCount =
-        gradeData.materiales.length -
-        state.checkedMateriales.size +
-        ((gradeData.requisitos || []).length - state.checkedRequisitos.size);
-
-      state.history.unshift({
-        id: Date.now(),
-        student: el.studentName.value.trim(),
-        teacher: el.teacherName.value.trim(),
-        grade: gradeKey,
-        section: el.sectionSelect.value,
-        date: formatDisplayDate(el.checkDate.value),
-        complete: missingLibrosCount === 0 && missingMatCount === 0,
-        missingLibros: missingLibrosCount,
-        missingMat: missingMatCount
-      });
-
-      renderHistory();
-      return true;
-    }
-
-    function renderHistory() {
-      if (!state.history.length) {
-        el.historyContainer.innerHTML = `<p style="color: var(--text-muted); margin: 0;"><em>Aún no se han guardado revisiones de alumnos en esta sesión.</em></p>`;
-        return;
-      }
-
-      el.historyContainer.innerHTML = state.history
-        .map(
-          (rec) => `
-          <div class="history-item">
-            <div>
-              <strong><u>${escapeHtml(rec.student)}</u></strong> — <em>${escapeHtml(rec.grade)} "${escapeHtml(rec.section)}"</em>
-              <span style="color: var(--text-muted);">| Maestro: ${escapeHtml(rec.teacher)} | ${escapeHtml(rec.date)}</span>
-            </div>
-            <div>
-              ${
-                rec.complete
-                  ? `<span style="color: var(--success-text); font-weight: 700;">✔ Completo</span>`
-                  : `<span style="color: var(--warn-text); font-weight: 700;">⚠ Faltan ${rec.missingLibros} libro(s) y ${rec.missingMat} material(es)</span>`
-              }
-            </div>
-          </div>
-        `
-        )
-        .join("");
-    }
-
-    function escapeHtml(str) {
-      return String(str)
+    function esc(texto) {
+      return String(texto ?? "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -936,58 +687,584 @@
         .replace(/'/g, "&#039;");
     }
 
-    el.gradeSelect.addEventListener("change", () => {
-      renderChecklist();
-      el.summarySection.classList.remove("active");
+    function ponerFechaHoy() {
+      const hoy = new Date();
+      const local = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000);
+      dom.fecha.value = local.toISOString().split("T")[0];
+    }
+
+    function formatearFecha(iso) {
+      if (!iso) return "";
+      const [y, m, d] = iso.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function fechaHoraActualLegible() {
+      const ahora = new Date();
+      const d = String(ahora.getDate()).padStart(2, "0");
+      const m = String(ahora.getMonth() + 1).padStart(2, "0");
+      const y = ahora.getFullYear();
+      const hh = String(ahora.getHours()).padStart(2, "0");
+      const mm = String(ahora.getMinutes()).padStart(2, "0");
+      return `${d}/${m}/${y} ${hh}:${mm}`;
+    }
+
+    function datosGradoActual() {
+      return LISTAS_2027[dom.grado.value] || { libros: [], materiales: [], requisitos: [] };
+    }
+
+    function guardarEnAlmacenamiento() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(estado.historial));
+      } catch (err) {
+        console.warn("No se pudo guardar en localStorage:", err);
+      }
+    }
+
+    function cargarDesdeAlmacenamiento() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            estado.historial = parsed;
+          }
+        }
+      } catch (err) {
+        console.warn("No se pudo leer localStorage:", err);
+      }
+    }
+
+    function sincronizarBannerEdicion() {
+      if (estado.editandoId !== null) {
+        const reg = estado.historial.find((r) => r.id === estado.editandoId);
+        if (reg) {
+          dom.bannerEdicion.classList.add("activo");
+          dom.textoEditandoAlumno.textContent = `${reg.alumno} (${reg.grado} - Sección ${reg.seccion})`;
+          return;
+        }
+      }
+      dom.bannerEdicion.classList.remove("activo");
+      dom.textoEditandoAlumno.textContent = "";
+    }
+
+    function cargarLista(seleccionPrevia = null) {
+      const claveGrado = dom.grado.value;
+      const lista = datosGradoActual();
+      dom.etiquetaGrado.innerHTML = `<u>${esc(claveGrado)}</u>`;
+
+      estado.libros.clear();
+      estado.materiales.clear();
+      estado.requisitos.clear();
+
+      if (seleccionPrevia) {
+        (seleccionPrevia.libros || []).forEach((i) => {
+          if (i >= 0 && i < lista.libros.length) estado.libros.add(Number(i));
+        });
+        (seleccionPrevia.materiales || []).forEach((i) => {
+          if (i >= 0 && i < lista.materiales.length) estado.materiales.add(Number(i));
+        });
+        (seleccionPrevia.requisitos || []).forEach((i) => {
+          if (i >= 0 && i < (lista.requisitos || []).length) estado.requisitos.add(Number(i));
+        });
+      }
+
+      dom.tbodyLibros.innerHTML = lista.libros.map((item, idx) => {
+        const checked = estado.libros.has(idx);
+        return `
+          <tr data-tipo="libros" data-idx="${idx}" class="${checked ? "marcado" : ""}">
+            <td class="col-check"><input type="checkbox" class="chk-item" data-tipo="libros" data-idx="${idx}" ${checked ? "checked" : ""} /></td>
+            <td><strong>${esc(item.codigo)}</strong></td>
+            <td>${esc(item.nombre)}</td>
+            <td><em>${esc(item.editorial || "-")}</em></td>
+            <td><strong>${esc(item.formato || "-")}</strong></td>
+          </tr>
+        `;
+      }).join("");
+
+      dom.tbodyMateriales.innerHTML = lista.materiales.map((item, idx) => {
+        const checked = estado.materiales.has(idx);
+        return `
+          <tr data-tipo="materiales" data-idx="${idx}" class="${checked ? "marcado" : ""}">
+            <td class="col-check"><input type="checkbox" class="chk-item" data-tipo="materiales" data-idx="${idx}" ${checked ? "checked" : ""} /></td>
+            <td><strong>${esc(item.codigo)}</strong></td>
+            <td>${esc(item.nombre)}</td>
+            <td><strong>${esc(item.cantidad)}</strong></td>
+          </tr>
+        `;
+      }).join("");
+
+      if (lista.requisitos && lista.requisitos.length > 0) {
+        dom.bloqueRequisitos.style.display = "block";
+        dom.tbodyRequisitos.innerHTML = lista.requisitos.map((req, idx) => {
+          const checked = estado.requisitos.has(idx);
+          return `
+            <tr data-tipo="requisitos" data-idx="${idx}" class="${checked ? "marcado" : ""}">
+              <td class="col-check"><input type="checkbox" class="chk-item" data-tipo="requisitos" data-idx="${idx}" ${checked ? "checked" : ""} /></td>
+              <td><em>${esc(req)}</em></td>
+            </tr>
+          `;
+        }).join("");
+      } else {
+        dom.bloqueRequisitos.style.display = "none";
+        dom.tbodyRequisitos.innerHTML = "";
+      }
+
+      document.querySelectorAll("input.chk-item").forEach((chk) => {
+        chk.addEventListener("change", (e) => {
+          const tipo = e.target.dataset.tipo;
+          const idx = Number(e.target.dataset.idx);
+          const fila = e.target.closest("tr");
+          if (e.target.checked) {
+            estado[tipo].add(idx);
+            fila.classList.add("marcado");
+          } else {
+            estado[tipo].delete(idx);
+            fila.classList.remove("marcado");
+          }
+          actualizarConteo();
+        });
+      });
+
+      actualizarConteo();
+      sincronizarBannerEdicion();
+    }
+
+    function actualizarConteo() {
+      const lista = datosGradoActual();
+      const totLibros = lista.libros.length;
+      const totMat = lista.materiales.length;
+      const totReq = (lista.requisitos || []).length;
+      const totAll = totLibros + totMat + totReq;
+
+      const marLibros = estado.libros.size;
+      const marMat = estado.materiales.size;
+      const marReq = estado.requisitos.size;
+      const marAll = marLibros + marMat + marReq;
+      const faltantes = totAll - marAll;
+
+      dom.contadorMarcas.innerHTML = `<em>${marAll} / ${totAll} marcados</em>`;
+      dom.resumenConteo.innerHTML = `
+        <strong>Libros:</strong> ${marLibros}/${totLibros} |
+        <strong>Materiales:</strong> ${marMat}/${totMat} |
+        <strong>Faltan:</strong> <u>${faltantes}</u>
+      `;
+    }
+
+    function validarCampos() {
+      const m = dom.maestro.value.trim();
+      const a = dom.alumno.value.trim();
+      if (!m || !a) {
+        dom.aviso.style.display = "block";
+        dom.aviso.innerHTML = `<strong><u>Atención:</u></strong> Escribe el <strong>nombre del maestro</strong> y el <strong>nombre del alumno</strong> antes de continuar.`;
+        dom.aviso.scrollIntoView({ behavior: "smooth", block: "center" });
+        return false;
+      }
+      dom.aviso.style.display = "none";
+      return true;
+    }
+
+    function construirRegistroActual(registroExistente = null) {
+      const lista = datosGradoActual();
+      const fLibros = lista.libros.length - estado.libros.size;
+      const fMat = (lista.materiales.length - estado.materiales.size) + ((lista.requisitos || []).length - estado.requisitos.size);
+      const fechaFormateada = formatearFecha(dom.fecha.value) || fechaHoraActualLegible().split(" ")[0];
+      const ahoraStr = fechaHoraActualLegible();
+
+      const edicionesPrevias = registroExistente && Array.isArray(registroExistente.ediciones)
+        ? [...registroExistente.ediciones]
+        : [];
+
+      if (registroExistente) {
+        edicionesPrevias.push({
+          fechaHora: ahoraStr,
+          maestro: dom.maestro.value.trim(),
+          marcasTotal: estado.libros.size + estado.materiales.size + estado.requisitos.size,
+          faltantesTotal: fLibros + fMat
+        });
+      }
+
+      return {
+        id: registroExistente ? registroExistente.id : ("reg_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7)),
+        alumno: dom.alumno.value.trim(),
+        maestro: dom.maestro.value.trim(),
+        grado: dom.grado.value,
+        seccion: dom.seccion.value,
+        fechaIso: dom.fecha.value,
+        fecha: fechaFormateada,
+        fechaCreacion: registroExistente ? (registroExistente.fechaCreacion || registroExistente.fecha) : ahoraStr,
+        ultimaEdicion: registroExistente ? ahoraStr : null,
+        ediciones: edicionesPrevias,
+        completo: fLibros === 0 && fMat === 0,
+        fLibros,
+        fMat,
+        seleccion: {
+          libros: Array.from(estado.libros),
+          materiales: Array.from(estado.materiales),
+          requisitos: Array.from(estado.requisitos)
+        }
+      };
+    }
+
+    function guardarEnHistorial() {
+      if (!validarCampos()) return null;
+
+      let registroGuardado;
+      if (estado.editandoId !== null) {
+        const idx = estado.historial.findIndex((r) => r.id === estado.editandoId);
+        if (idx !== -1) {
+          registroGuardado = construirRegistroActual(estado.historial[idx]);
+          estado.historial[idx] = registroGuardado;
+        }
+      }
+
+      if (!registroGuardado) {
+        registroGuardado = construirRegistroActual(null);
+        estado.historial.unshift(registroGuardado);
+      }
+
+      guardarEnAlmacenamiento();
+      dibujarHistorial();
+      return registroGuardado;
+    }
+
+    function renderizarVistaFinalDesdeDatos(datos) {
+      const gradoTxt = datos.grado;
+      const seccionTxt = datos.seccion;
+      const maestroTxt = datos.maestro;
+      const alumnoTxt = datos.alumno;
+      const fechaTxt = datos.fecha;
+      const lista = LISTAS_2027[gradoTxt] || { libros: [], materiales: [], requisitos: [] };
+
+      const setLibros = new Set(datos.seleccion?.libros || []);
+      const setMat = new Set(datos.seleccion?.materiales || []);
+      const setReq = new Set(datos.seleccion?.requisitos || []);
+
+      const faltanLibros = [];
+      const faltanMateriales = [];
+      const siTrajo = [];
+
+      lista.libros.forEach((libro, i) => {
+        if (setLibros.has(i)) {
+          siTrajo.push(`<strong>Libro:</strong> ${esc(libro.nombre)} <em>(${esc(libro.codigo)})</em>`);
+        } else {
+          faltanLibros.push(libro);
+        }
+      });
+
+      lista.materiales.forEach((mat, i) => {
+        if (setMat.has(i)) {
+          siTrajo.push(`<strong>Material:</strong> ${esc(mat.nombre)} <em>(Cant. ${esc(mat.cantidad)})</em>`);
+        } else {
+          faltanMateriales.push(mat);
+        }
+      });
+
+      (lista.requisitos || []).forEach((req, i) => {
+        if (setReq.has(i)) {
+          siTrajo.push(`<strong>Requisito:</strong> <em>${esc(req)}</em>`);
+        } else {
+          faltanMateriales.push({ codigo: "REQ", nombre: req, cantidad: 1, esReq: true });
+        }
+      });
+
+      dom.resumenMetadatos.innerHTML = `
+        <div><strong>Alumno:</strong> <u>${esc(alumnoTxt)}</u></div>
+        <div><strong>Grado y Sección:</strong> <strong>${esc(gradoTxt)} — Sección ${esc(seccionTxt)}</strong></div>
+        <div><strong>Maestro:</strong> <em>${esc(maestroTxt)}</em></div>
+        <div><strong>Fecha de revisión:</strong> <u>${esc(fechaTxt)}</u></div>
+      `;
+
+      const historialEdiciones = Array.isArray(datos.ediciones) ? datos.ediciones : [];
+      const itemsEdicionHtml = historialEdiciones.length
+        ? historialEdiciones.map((ed, n) =>
+            `<li><strong>Edición #${n + 1}:</strong> <u>${esc(ed.fechaHora)}</u> — <em>Actualizado por ${esc(ed.maestro)} (${ed.marcasTotal} marcados / ${ed.faltantesTotal} faltantes)</em></li>`
+          ).join("")
+        : `<li><em>Registro inicial sin ediciones posteriores (Creado: ${esc(datos.fechaCreacion || fechaTxt)}).</em></li>`;
+
+      dom.bloqueFechasEdicion.innerHTML = `
+        <div>
+          <strong><u>Control de Fechas y Ediciones del Listado:</u></strong>
+          <span><em>Registro original:</em> <strong>${esc(datos.fechaCreacion || fechaTxt)}</strong></span>
+          ${datos.ultimaEdicion ? ` | <span><em>Última actualización:</em> <strong><u>${esc(datos.ultimaEdicion)}</u></strong></span>` : ""}
+        </div>
+        <ul>${itemsEdicionHtml}</ul>
+      `;
+
+      if (faltanLibros.length === 0 && faltanMateriales.length === 0) {
+        dom.contenedorEstado.innerHTML = `
+          <div class="estado-completo">
+            <strong><u>¡TIENE TODOS LOS MATERIALES Y LIBROS!</u></strong> El alumno <strong>${esc(alumnoTxt)}</strong> trajo <strong>su lista completa</strong> de <em>${esc(gradoTxt)} (Sección ${esc(seccionTxt)})</em>.
+          </div>
+        `;
+      } else {
+        const htmlLibros = faltanLibros.length
+          ? faltanLibros.map((l) => `<li><strong>Falta este libro:</strong> <u>${esc(l.nombre)}</u> <em>(${esc(l.codigo)} — ${esc(l.formato || "FÍSICO")})</em></li>`).join("")
+          : `<li><em>No falta ningún libro.</em></li>`;
+
+        const htmlMat = faltanMateriales.length
+          ? faltanMateriales.map((m) => m.esReq
+              ? `<li><strong>Falta este material/requisito:</strong> <em>${esc(m.nombre)}</em></li>`
+              : `<li><strong>Falta este material:</strong> <u>${esc(m.nombre)}</u> <em>(Cant.: <strong>${esc(m.cantidad)}</strong> | Cód.: ${esc(m.codigo)})</em></li>`
+            ).join("")
+          : `<li><em>No falta ningún material.</em></li>`;
+
+        dom.contenedorEstado.innerHTML = `
+          <div class="estado-faltantes">
+            <div><strong><u>MATERIALES Y LIBROS FALTANTES (${faltanLibros.length + faltanMateriales.length})</u></strong></div>
+            <div class="grid-faltantes">
+              <div class="caja-faltantes">
+                <h4><strong><u>Libros faltantes (${faltanLibros.length})</u></strong></h4>
+                <ul>${htmlLibros}</ul>
+              </div>
+              <div class="caja-faltantes">
+                <h4><strong><u>Materiales faltantes (${faltanMateriales.length})</u></strong></h4>
+                <ul>${htmlMat}</ul>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      dom.listaTraidos.innerHTML = siTrajo.length
+        ? siTrajo.map((x) => `<li>${x}</li>`).join("")
+        : `<li><em>No se marcó ningún ítem como entregado.</em></li>`;
+
+      dom.vistaFinal.classList.add("visible");
+      dom.vistaFinal.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function mostrarVistaFinal() {
+      if (!validarCampos()) return;
+      const existente = estado.editandoId !== null
+        ? estado.historial.find((r) => r.id === estado.editandoId)
+        : null;
+      const borrador = construirRegistroActual(existente);
+      renderizarVistaFinalDesdeDatos(borrador);
+    }
+
+    function cargarRegistroParaEditar(id) {
+      const reg = estado.historial.find((r) => r.id === id);
+      if (!reg) return;
+
+      estado.editandoId = reg.id;
+      dom.maestro.value = reg.maestro || "";
+      dom.alumno.value = reg.alumno || "";
+      dom.grado.value = reg.grado || "1 PRIMARIA";
+      dom.seccion.value = reg.seccion || "A";
+      if (reg.fechaIso) {
+        dom.fecha.value = reg.fechaIso;
+      } else {
+        ponerFechaHoy();
+      }
+
+      cargarLista(reg.seleccion);
+      dom.vistaFinal.classList.remove("visible");
+      document.getElementById("seccion-datos").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function verPdfDeRegistro(id) {
+      const reg = estado.historial.find((r) => r.id === id);
+      if (!reg) return;
+      renderizarVistaFinalDesdeDatos(reg);
+      setTimeout(() => {
+        window.print();
+      }, 250);
+    }
+
+    function dibujarHistorial() {
+      if (!estado.historial.length) {
+        dom.contenedorHistorial.innerHTML = `<p style="color: var(--texto-suave); margin: 0;"><em>Aún no hay alumnos guardados.</em></p>`;
+        return;
+      }
+
+      dom.contenedorHistorial.innerHTML = estado.historial.map((r) => {
+        const totalEd = Array.isArray(r.ediciones) ? r.ediciones.length : 0;
+        const detalleEd = totalEd > 0
+          ? `<span>• <strong>${totalEd} edición(es)</strong> (Última: <u>${esc(r.ultimaEdicion)}</u>)</span>`
+          : `<span>• <em>Creado: ${esc(r.fechaCreacion || r.fecha)}</em></span>`;
+
+        return `
+          <div class="item-historial">
+            <div class="item-historial-principal" data-editar-id="${esc(r.id)}" title="Haz clic para cargar y editar este listado">
+              <div>
+                <strong><u>${esc(r.alumno)}</u></strong> — <em>${esc(r.grado)} "${esc(r.seccion)}"</em>
+                <span style="color: var(--texto-suave);">| Maestro: ${esc(r.maestro)} | Revisión: ${esc(r.fecha)}</span>
+              </div>
+              <div class="meta-ediciones">
+                ${detalleEd}
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              ${r.completo
+                ? `<span style="color: var(--verde-texto); font-weight: 700;">✔ Completo</span>`
+                : `<span style="color: var(--rojo-texto); font-weight: 700;">⚠ Faltan ${r.fLibros} libro(s) y ${r.fMat} material(es)</span>`
+              }
+              <button type="button" class="btn-claro" data-editar-id="${esc(r.id)}" style="padding: 6px 11px; font-size: 0.82rem;">Editar / Actualizar</button>
+              <button type="button" class="btn-verde" data-pdf-id="${esc(r.id)}" style="padding: 6px 11px; font-size: 0.82rem;">PDF</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      dom.contenedorHistorial.querySelectorAll("[data-editar-id]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          cargarRegistroParaEditar(el.dataset.editarId);
+        });
+      });
+
+      dom.contenedorHistorial.querySelectorAll("[data-pdf-id]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          verPdfDeRegistro(el.dataset.pdfId);
+        });
+      });
+    }
+
+    function renderizarTodosLosGrados() {
+      const grados = Object.keys(LISTAS_2027);
+      dom.contenedorTodosGrados.innerHTML = grados.map((g, idx) => {
+        const d = LISTAS_2027[g];
+        const librosHtml = d.libros.map((l) =>
+          `<li><strong>${esc(l.codigo)}</strong> — ${esc(l.nombre)} <em>(${esc(l.editorial || "-")}, ${esc(l.formato || "-")})</em></li>`
+        ).join("");
+        const matHtml = d.materiales.map((m) =>
+          `<li><strong>${esc(m.codigo)}</strong> — ${esc(m.nombre)} <strong>(Cant.: ${esc(m.cantidad)})</strong></li>`
+        ).join("");
+        const reqHtml = (d.requisitos || []).map((r) => `<li><em>${esc(r)}</em></li>`).join("");
+
+        return `
+          <div class="acordeon-grado ${idx === 0 ? "abierto" : ""}" id="grado-box-${idx}">
+            <button type="button" class="acordeon-cabecera" data-target="grado-box-${idx}">
+              <span><strong><u>${esc(g)}</u></strong> — <em>${d.libros.length} libros, ${d.materiales.length} materiales</em></span>
+              <span class="btn-claro" data-seleccionar-grado="${esc(g)}" style="padding: 5px 10px; font-size: 0.82rem;">Usar este grado para llenar</span>
+            </button>
+            <div class="acordeon-cuerpo">
+              <strong><u>Libros y Programas:</u></strong>
+              <ul>${librosHtml}</ul>
+              <strong><u>Materiales:</u></strong>
+              <ul>${matHtml}</ul>
+              ${reqHtml ? `<strong><u>Requisito:</u></strong><ul>${reqHtml}</ul>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      dom.contenedorTodosGrados.querySelectorAll(".acordeon-cabecera").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          const gradoBtn = e.target.closest("[data-seleccionar-grado]");
+          if (gradoBtn) {
+            e.stopPropagation();
+            estado.editandoId = null;
+            dom.grado.value = gradoBtn.dataset.seleccionarGrado;
+            dom.vistaFinal.classList.remove("visible");
+            cargarLista();
+            document.getElementById("seccion-lista").scrollIntoView({ behavior: "smooth" });
+            return;
+          }
+          const box = document.getElementById(btn.dataset.target);
+          if (box) box.classList.toggle("abierto");
+        });
+      });
+    }
+
+    dom.grado.addEventListener("change", () => {
+      dom.vistaFinal.classList.remove("visible");
+      cargarLista();
     });
 
-    document.getElementById("btnCheckAll").addEventListener("click", () => {
-      document.querySelectorAll("input.item-check").forEach((chk) => {
-        if (!chk.checked) {
-          chk.checked = true;
-          chk.dispatchEvent(new Event("change"));
+    document.getElementById("btnCancelarEdicion").addEventListener("click", () => {
+      estado.editandoId = null;
+      dom.alumno.value = "";
+      ponerFechaHoy();
+      cargarLista();
+    });
+
+    document.getElementById("btnMarcarTodos").addEventListener("click", () => {
+      document.querySelectorAll("input.chk-item").forEach((c) => {
+        if (!c.checked) {
+          c.checked = true;
+          c.dispatchEvent(new Event("change"));
         }
       });
     });
 
-    document.getElementById("btnUncheckAll").addEventListener("click", () => {
-      document.querySelectorAll("input.item-check").forEach((chk) => {
-        if (chk.checked) {
-          chk.checked = false;
-          chk.dispatchEvent(new Event("change"));
+    document.getElementById("btnLimpiar").addEventListener("click", () => {
+      document.querySelectorAll("input.chk-item").forEach((c) => {
+        if (c.checked) {
+          c.checked = false;
+          c.dispatchEvent(new Event("change"));
         }
       });
     });
 
-    document.getElementById("btnShowSummary").addEventListener("click", buildSummary);
-    document.getElementById("btnShowSummaryBottom").addEventListener("click", buildSummary);
-
-    document.getElementById("btnBackToEdit").addEventListener("click", () => {
-      el.summarySection.classList.remove("active");
-      document.getElementById("checklist-section").scrollIntoView({ behavior: "smooth" });
-    });
-
-    document.getElementById("btnDownloadPdf").addEventListener("click", () => {
-      window.print();
-    });
-
-    document.getElementById("btnSaveAndNext").addEventListener("click", () => {
-      if (saveCurrentRecord()) {
-        el.studentName.value = "";
-        el.summarySection.classList.remove("active");
-        renderChecklist();
-        el.studentName.focus();
-        document.getElementById("datos-section").scrollIntoView({ behavior: "smooth" });
+    document.getElementById("btnGuardarDirecto").addEventListener("click", () => {
+      const guardado = guardarEnHistorial();
+      if (guardado) {
+        estado.editandoId = guardado.id;
+        sincronizarBannerEdicion();
+        document.getElementById("seccion-historial").scrollIntoView({ behavior: "smooth" });
       }
     });
 
-    document.getElementById("btnClearHistory").addEventListener("click", () => {
-      state.history = [];
-      renderHistory();
+    document.getElementById("btnVerFinal").addEventListener("click", mostrarVistaFinal);
+    document.getElementById("btnVerFinalAbajo").addEventListener("click", mostrarVistaFinal);
+
+    document.getElementById("btnEditar").addEventListener("click", () => {
+      dom.vistaFinal.classList.remove("visible");
+      document.getElementById("seccion-lista").scrollIntoView({ behavior: "smooth" });
     });
 
-    setTodayDate();
-    renderChecklist();
+    document.getElementById("btnPdf").addEventListener("click", () => {
+      guardarEnHistorial();
+      window.print();
+    });
+
+    document.getElementById("btnGuardarSiguiente").addEventListener("click", () => {
+      const guardado = guardarEnHistorial();
+      if (guardado) {
+        estado.editandoId = null;
+        dom.alumno.value = "";
+        ponerFechaHoy();
+        dom.vistaFinal.classList.remove("visible");
+        cargarLista();
+        dom.alumno.focus();
+        document.getElementById("seccion-datos").scrollIntoView({ behavior: "smooth" });
+      }
+    });
+
+    document.getElementById("btnExportarRespaldo").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(estado.historial, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "historial_control_materiales_2027.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btnBorrarHistorial").addEventListener("click", () => {
+      estado.historial = [];
+      estado.editandoId = null;
+      guardarEnAlmacenamiento();
+      dibujarHistorial();
+      sincronizarBannerEdicion();
+    });
+
+    document.getElementById("btnExpandirTodo").addEventListener("click", () => {
+      dom.contenedorTodosGrados.querySelectorAll(".acordeon-grado").forEach((b) => b.classList.add("abierto"));
+    });
+
+    document.getElementById("btnColapsarTodo").addEventListener("click", () => {
+      dom.contenedorTodosGrados.querySelectorAll(".acordeon-grado").forEach((b) => b.classList.remove("abierto"));
+    });
+
+    ponerFechaHoy();
+    cargarDesdeAlmacenamiento();
+    cargarLista();
+    dibujarHistorial();
+    renderizarTodosLosGrados();
   </script>
 </body>
 </html>
